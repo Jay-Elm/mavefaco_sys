@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
-import LogoutConfirmModal from '@/components/LogoutConfirmModal'
 import { MenuDot, NavBadge, useNavBadges } from '@/components/NavBadge'
 import { Loader2, LayoutDashboard, Package, ShoppingCart, User, Sprout, MessageCircle, Menu, TrendingUp } from 'lucide-react'
 
@@ -19,11 +18,10 @@ const NAV = [
 ]
 
 export default function FarmerLayout({ children }: { children: React.ReactNode }) {
-  const { user, isAuthenticated, loading, logout } = useAuth()
+  const { user, isAuthenticated, loading } = useAuth()
   const router = useRouter()
   const pathname = usePathname()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false)
   const badges = useNavBadges()
 
   // Close sidebar on route change (mobile). Adjusted during render rather
@@ -91,16 +89,7 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
             )
           })}
         </nav>
-
-        <div className="px-4 py-3 border-t border-white/10">
-          <p className="text-xs text-white/60 truncate">{user.name}</p>
-          <button
-            onClick={() => setShowLogoutConfirm(true)}
-            className="mt-1 text-xs text-white/60 hover:text-white transition-colors"
-          >
-            Log out
-          </button>
-        </div>
+        {/* Log out is in the account menu at the top right (the name). */}
       </aside>
 
       {/* Main content */}
@@ -120,14 +109,6 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
 
         {children}
       </div>
-
-      {showLogoutConfirm && (
-        <LogoutConfirmModal
-          role={user.role}
-          onConfirm={() => { setShowLogoutConfirm(false); logout(); router.push('/') }}
-          onCancel={() => setShowLogoutConfirm(false)}
-        />
-      )}
     </div>
   )
 }

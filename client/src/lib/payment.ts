@@ -15,7 +15,9 @@ export const PAYMENT_STATUSES = ['unpaid', 'submitted', 'rejected', 'confirmed',
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number]
 
 export const PAYMENT_METHOD_LABELS: Record<string, string> = {
-  cod: 'Cash on Delivery',
+  // Stored as "cod"; named just "Cash" because pickup orders are paid in
+  // cash at pickup, not on delivery.
+  cod: 'Cash',
   gcash: 'GCash',
   // No longer offered; old orders keep their label.
   bank_transfer: 'Bank Transfer',
@@ -72,6 +74,14 @@ export function normalizeMobile(raw: string): string | null {
 export function normalizeReference(raw: string): string | null {
   const digits = raw.replace(/\s/g, '')
   return /^\d{13}$/.test(digits) ? digits : null
+}
+
+/**
+ * What a reference box keeps while someone types: digits only, at most 13,
+ * so a longer number (or a pasted one with spaces) can't be entered.
+ */
+export function referenceInput(raw: string): string {
+  return raw.replace(/\D/g, '').slice(0, 13)
 }
 
 /** 0917 123 4567 */

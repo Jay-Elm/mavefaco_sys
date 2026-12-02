@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { AlertTriangle, CheckCircle, Clock, Loader2, Undo2 } from 'lucide-react'
-import { CAN_SUBMIT, PAYABLE_ORDER_STATUSES, fmtMobile } from '@/lib/payment'
+import { CAN_SUBMIT, PAYABLE_ORDER_STATUSES, fmtMobile, referenceInput } from '@/lib/payment'
 import { CopyButton, QrViewer } from '@/components/PayHelpers'
 
 export interface PayableOrder {
@@ -155,8 +155,10 @@ export default function GcashPayPanel({
           <div className="flex flex-col sm:flex-row gap-2">
             <label className="flex-1 text-xs text-gray-600">
               Reference number
-              <input value={reference} onChange={e => setReference(e.target.value)} required inputMode="numeric" autoComplete="off" placeholder="1234 567 891234"
+              <input value={reference} onChange={e => setReference(referenceInput(e.target.value))} required inputMode="numeric" autoComplete="off"
+                pattern="\d{13}" title="The 13-digit reference number" placeholder="1234567891234" aria-describedby={`ref-count-${order.id}`}
                 className="mt-0.5 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-paddy" />
+              <span id={`ref-count-${order.id}`} className="mt-0.5 block text-gray-500 tabular">{reference.length} of 13 digits</span>
             </label>
             <div className="flex items-end">
               <button type="submit" disabled={sending}

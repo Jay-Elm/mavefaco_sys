@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Sprout } from 'lucide-react'
-import { fmtWindow } from '@/components/cropDisplay'
+import { fmtDay, fmtWindow } from '@/components/cropDisplay'
 
 export interface Product {
   id: number
@@ -39,8 +39,9 @@ const BODY_PAD: Record<ProductCardSize, string> = {
 
 // Stock state, worded the same everywhere a product shows.
 function stockBadge(product: Product) {
+  // Out of stock with a harvest on the way: when it should be back.
   if (product.stock === 0 && product.comingSoon)
-    return { label: 'Coming soon', className: 'bg-calamansi text-soil', icon: true }
+    return { label: `Restock ${fmtDay(product.comingSoon.harvestStart)}`, className: 'bg-calamansi text-soil', icon: true }
   if (product.stock === 0) return { label: 'Out of stock', className: 'bg-white text-red-700 border border-red-200', icon: false }
   if (product.stock <= 5) return { label: 'Low stock', className: 'bg-amber-100 text-amber-900', icon: false }
   return null

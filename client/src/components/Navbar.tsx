@@ -107,7 +107,11 @@ export default function Navbar() {
           { href: '/customer/messages', label: 'Messages', icon: MessageCircle },
           { href: '/customer/profile', label: 'Profile', icon: UserCircle },
         ]
-      : []
+      : user?.role === 'farmer'
+        ? [{ href: '/farmer/profile', label: 'Profile', icon: UserCircle }]
+        : []
+  // Under the name, so it's clear who is signed in and as what.
+  const roleLabel = { admin: 'Administrator', manager: 'Manager', farmer: 'Farmer' }[user?.role ?? ''] ?? null
   const portal = isStaff
     ? { href: '/dashboard', label: 'Dashboard' }
     : user?.role === 'farmer'
@@ -178,7 +182,10 @@ export default function Navbar() {
                   >
                     <MenuDot badges={badges} />
                     <UserCircle size={18} aria-hidden="true" />
-                    <span className="max-w-[140px] truncate">{user?.name}</span>
+                    <span className="flex flex-col items-start leading-tight min-w-0">
+                      <span className="max-w-[160px] truncate">{user?.name}</span>
+                      {roleLabel && <span className="text-[11px] font-normal text-white/65">{roleLabel}</span>}
+                    </span>
                     <ChevronDown size={15} aria-hidden="true" className={`transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {menuOpen && (
@@ -252,7 +259,7 @@ export default function Navbar() {
             {isAuthenticated ? (
               <>
                 <div className="border-t border-white/10 my-3" />
-                <p className="px-4 pb-1 text-sm text-white/60 truncate">Signed in as {user?.name}</p>
+                <p className="px-4 pb-1 text-sm text-white/60 truncate">Signed in as {user?.name}{roleLabel && ` (${roleLabel})`}</p>
                 {accountLinks.map(({ href, label, icon: Icon }) => (
                   <Link key={href} href={href} className={mobileLinkCls}><Icon size={18} />{label}<NavBadge count={badges[href]} /></Link>
                 ))}

@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       if (paymentMethod === 'gcash') {
         const farmer = await tx.user.findUnique({ where: { id: products[0].farmerId }, select: { gcashName: true, gcashNumber: true } })
         if (!farmer?.gcashName || !farmer.gcashNumber)
-          throw new Error("GCash is unavailable: this farmer hasn't set up GCash. Choose Cash on Delivery.")
+          throw new Error("GCash is unavailable: this farmer hasn't set up GCash. Choose Cash.")
       }
 
       // Delivery goes to the customer's saved spot, which must be in the area.

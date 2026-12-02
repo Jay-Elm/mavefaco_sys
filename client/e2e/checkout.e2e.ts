@@ -11,6 +11,17 @@ async function farmerId(page: import("@playwright/test").Page) {
 
 // One story, in order: the same order moves from customer to farmer.
 test.describe.serial("GCash order, paid and shipped", () => {
+  test("Buy Now opens a dialog with only Buy", async ({ page }) => {
+    await signIn(page, SEED.customer.email);
+    await page.goto("/products");
+    await page.getByRole("link", { name: SEED.product }).first().click();
+    await page.getByRole("button", { name: "Buy Now" }).click();
+    const dialog = page.getByRole("dialog", { name: `Choose how much ${SEED.product}` });
+    await expect(dialog.getByRole("button", { name: "Buy", exact: true })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Add to Cart" })).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Close" }).click();
+  });
+
   test("a guest can browse the shop", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: "All Products" }).first()).toBeVisible();
@@ -38,7 +49,11 @@ test.describe.serial("GCash order, paid and shipped", () => {
     await expect(page.getByRole("button", { name: "Copy number" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Copy amount" })).toBeVisible();
 
-    await page.getByLabel("Reference number").fill("1234 567 891234");
+    // Pasted with spaces it keeps all 13 digits; extra digits are dropped.
+    const reference = page.getByLabel("Reference number");
+    await reference.fill("1234 567 891234 99");
+    await expect(reference).toHaveValue("1234567891234");
+    await expect(page.getByText("13 of 13 digits")).toBeVisible();
     await page.getByLabel("Your GCash name").fill(SEED.customer.name);
     await page.getByLabel("Paid from number").fill("0917 123 4567");
     await page.getByRole("button", { name: "I've paid" }).click();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fmtMobile, normalizeMobile, normalizeReference, paymentAfterCancel, paymentAfterReopen, shipBlockedReason } from './payment'
+import { fmtMobile, normalizeMobile, normalizeReference, paymentAfterCancel, referenceInput, paymentAfterReopen, shipBlockedReason } from './payment'
 
 describe('normalizeMobile', () => {
   it('accepts the usual ways of writing a PH mobile number', () => {
@@ -17,6 +17,15 @@ describe('normalizeReference', () => {
     expect(normalizeReference('1234 567 891234')).toBe('1234567891234')
     expect(normalizeReference('123456789123')).toBeNull()
     expect(normalizeReference('12345678912a4')).toBeNull()
+  })
+})
+
+describe('referenceInput', () => {
+  it('keeps digits only and stops at 13', () => {
+    expect(referenceInput('1234 567 891234')).toBe('1234567891234')
+    expect(referenceInput('12345678912345678')).toBe('1234567891234')
+    expect(referenceInput('12a-3')).toBe('123')
+    expect(referenceInput('')).toBe('')
   })
 })
 

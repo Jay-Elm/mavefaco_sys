@@ -36,6 +36,8 @@ export async function addToCart(page: Page, productName: string) {
   await page.getByRole("link", { name: productName }).first().click();
   await page.getByRole("button", { name: "Add to Cart" }).first().click();
   const dialog = page.getByRole("dialog", { name: `Choose how much ${productName}` });
+  // Opened with Add to Cart, the dialog offers only that, not Buy.
+  await expect(dialog.getByRole("button", { name: "Buy" })).toHaveCount(0);
   await dialog.getByRole("button", { name: "Add to Cart" }).click();
   await expect(dialog).toBeHidden();
 }

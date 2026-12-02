@@ -8,7 +8,7 @@ import AddToCartButton from '@/components/AddToCartButton'
 import ReviewsSection from '@/components/ReviewsSection'
 import { redirectRoles } from '@/lib/serverSession'
 import { withComingSoon } from '@/lib/comingSoon'
-import { fmtWindow } from '@/components/cropDisplay'
+import { fmtDay, fmtWindow } from '@/components/cropDisplay'
 
 export default async function ProductDetailPage({
   params,
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({
             <div className="mt-6 rounded-lg bg-calamansi/25 border border-calamansi px-4 py-3 text-sm flex items-start gap-2">
               <Sprout size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
               <p>
-                <span className="font-semibold">Coming soon.</span> Expected harvest {fmtWindow(comingSoon.harvestStart, comingSoon.harvestEnd)}.
+                <span className="font-semibold">Expected restock: {fmtDay(comingSoon.harvestStart)}.</span> The farmer expects to harvest {fmtWindow(comingSoon.harvestStart, comingSoon.harvestEnd)}.
               </p>
             </div>
           )}

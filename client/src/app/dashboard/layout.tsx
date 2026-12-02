@@ -151,8 +151,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Menu size={20} />
             <MenuDot badges={badges} />
           </button>
-          <span className="text-sm font-semibold text-soil">
-            {user.role === 'admin' ? 'Administrator' : 'Manager'} dashboard
+          <span className="text-sm font-semibold text-soil truncate">
+            {user.role === 'admin' ? 'Administrator' : 'Manager'}: {user.name}
           </span>
         </div>
 

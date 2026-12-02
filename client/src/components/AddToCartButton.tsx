@@ -88,7 +88,6 @@ export default function AddToCartButton({ product }: Props) {
   function handleConfirm(mode: Mode) {
     const result = doAdd(quantity)
     if (result === 'conflict') {
-      setPendingMode(mode)
       setShowConflict(true)
       return
     }
@@ -251,23 +250,18 @@ export default function AddToCartButton({ product }: Props) {
                   <span className="font-display text-3xl font-bold tabular">₱{subtotal.toFixed(2)}</span>
                 </div>
 
-                {/* Action buttons */}
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => handleConfirm('cart')}
-                    className="btn btn-primary flex-1"
-                  >
+                {/* One action: the one the customer opened this with. */}
+                {pendingMode === 'buy' ? (
+                  <button onClick={() => handleConfirm('buy')} className="btn btn-primary w-full">
+                    <Zap size={15} />
+                    Buy
+                  </button>
+                ) : (
+                  <button onClick={() => handleConfirm('cart')} className="btn btn-primary w-full">
                     <ShoppingCart size={15} />
                     Add to Cart
                   </button>
-                  <button
-                    onClick={() => handleConfirm('buy')}
-                    className="btn btn-outline flex-1"
-                  >
-                    <Zap size={15} />
-                    Buy Now
-                  </button>
-                </div>
+                )}
               </>
             )}
           </div>

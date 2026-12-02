@@ -58,7 +58,7 @@ const sections: LegalSection[] = [
           <li><strong>Verify your identity.</strong> Choose one of ten accepted government IDs (RSBSA ID, PhilSys, driver&apos;s license, UMID, passport, PRC, postal, voter&apos;s, senior citizen or PWD ID). Take photos of the front and back (not for a passport) and a selfie holding the ID. Staff approve or reject it with reasons, or verify you in person at the cooperative office.</li>
           <li><strong>List what you grow.</strong> Each listing needs a true name, category, unit, price per unit, available stock and, ideally, a photo of the actual produce. Link it to its crop so its sales count on the Market page.</li>
           <li><strong>Wait for review.</strong> A listing goes live once staff approve it. Changing a listing&apos;s details sends it back for review; changing only the stock does not.</li>
-          <li><strong>Keep stock and prices honest.</strong> Sell only produce you have or will have, at the price shown. Produce marked &ldquo;coming soon&rdquo; cannot be ordered until you restock it.</li>
+          <li><strong>Keep stock and prices honest.</strong> Sell only produce you have or will have, at the price shown. Produce shown with an expected restock date cannot be ordered until you restock it.</li>
         </ol>
         <p><strong>Suspension.</strong> Staff may suspend a listing for an incorrect price, an unclear or missing photo, an inaccurate name or description, the wrong category or unit, a prohibited or non-agricultural item, a duplicate, or another stated reason. You are told by notice and email. Fix and resubmit it within 7 days, or it is deleted; a listing with past orders is archived instead.</p>
         <p><strong>Not allowed:</strong> items that are not farm produce of the cooperative&apos;s members, anything illegal to sell in the Philippines, and listings that copy another farmer&apos;s photos or descriptions.</p>
@@ -73,7 +73,7 @@ const sections: LegalSection[] = [
         <p>An order is an agreement between you and one farmer; the cooperative records it but never holds or moves the money.</p>
         <ul>
           <li><strong>One farmer per order.</strong> Prices are in Philippine pesos, with no service fees, taxes added, discounts or vouchers. Produce sold by the kilo or liter is bought in steps of 0.25; other units in whole numbers.</li>
-          <li><strong>Cash on delivery,</strong> paid to the farmer on delivery or pickup.</li>
+          <li><strong>Cash,</strong> paid to the farmer on delivery or at pickup.</li>
           <li><strong>GCash, paid straight to the farmer&apos;s own GCash account.</strong> Pay the exact amount, then enter the 13-digit reference number. The farmer checks their GCash and confirms or rejects it, and a GCash order is not shipped until the farmer confirms the money arrived. Entering a reference for a payment you did not make is fraud and ends your account.</li>
           <li><strong>Delivery or pickup.</strong> Delivery is only within Tabaco City, Malinao, Malilipot, Ligao City and Oas, to the spot you save on the map; elsewhere, choose pickup. The farmer arranges the delivery. There is no courier, delivery fee, schedule or live tracking.</li>
           <li><strong>Order statuses:</strong> pending, confirmed, shipped, delivered and cancelled. You are told of each change by a message from the farmer in the app.</li>
@@ -108,7 +108,7 @@ const sections: LegalSection[] = [
       <>
         <p>The marketplace&apos;s market and crop information is a guide for planning, not advice you can rely on as certain.</p>
         <ul>
-          <li><strong>Expected harvests and &ldquo;coming soon&rdquo; dates</strong> are estimates from farmers&apos; own records and typical growing times taken from Department of Agriculture guides.</li>
+          <li><strong>Expected harvests and restock dates</strong> are estimates from farmers&apos; own records and typical growing times taken from Department of Agriculture guides.</li>
           <li><strong>Market signals</strong> (demand against planned supply, alerts, crops worth planting) are calculated from the marketplace&apos;s own sales of the last eight weeks and the plantings members recorded. They cover only this marketplace.</li>
           <li><strong>Farmgate prices and production volumes</strong> come from the Philippine Statistics Authority&apos;s OpenSTAT, which runs about two months behind. They are a reference; each farmer sets their own price.</li>
           <li><strong>The AI crop report</strong> for staff is written by Google Gemini from farmers&apos; crop-log notes. It is not expert agronomic advice and does not recommend pesticides or doses; staff review it before posting anything.</li>

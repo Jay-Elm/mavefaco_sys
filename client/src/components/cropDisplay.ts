@@ -74,6 +74,11 @@ export function fmtWindow(start: string, end: string) {
   return `${s.toLocaleDateString('en-PH', opts)} – ${e.toLocaleDateString('en-PH', opts)}, ${year}`
 }
 
+/** A single day without the year ("Dec 12"), for short labels. */
+export function fmtDay(date: string) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+}
+
 export const fmtKg = (n: number | null) =>
   n === null ? '—' : `${n.toLocaleString('en-PH', { maximumFractionDigits: 1 })} kg`
 

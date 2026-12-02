@@ -9,7 +9,7 @@ import { downloadCSV } from '@/lib/csv'
 import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import ListToolbar from '@/components/ListToolbar'
-import { PAYMENT_METHOD_LABELS, fmtMobile, shipBlockedReason } from '@/lib/payment'
+import { PAYMENT_METHOD_LABELS, fmtMobile, referenceInput, shipBlockedReason } from '@/lib/payment'
 import { CopyButton, QrViewer } from '@/components/PayHelpers'
 
 interface OrderRow {
@@ -463,10 +463,10 @@ export default function FarmerOrdersPage() {
                                   Refund reference number <span className="text-gray-500">(optional, shown to the customer)</span>
                                   <input
                                     value={refundRefs[order.id] ?? ''}
-                                    onChange={(e) => setRefundRefs((prev) => ({ ...prev, [order.id]: e.target.value }))}
+                                    onChange={(e) => setRefundRefs((prev) => ({ ...prev, [order.id]: referenceInput(e.target.value) }))}
                                     inputMode="numeric"
                                     autoComplete="off"
-                                    placeholder="1234 567 891234"
+                                    placeholder="1234567891234"
                                     className="mt-0.5 w-full max-w-xs px-3 py-2 border border-gray-300 rounded-lg text-sm font-mono bg-white focus:outline-none focus:ring-2 focus:ring-paddy"
                                   />
                                 </label>

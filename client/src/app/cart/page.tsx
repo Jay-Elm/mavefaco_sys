@@ -10,6 +10,7 @@ import { useCart } from '@/contexts/CartContext'
 import { fmtQty, maxBuyable, unitStep } from '@/lib/units'
 import { DELIVERY_AREA_TEXT } from '@/lib/deliveryArea'
 import LocationPicker, { type SavedLocation } from '@/components/LocationPicker'
+import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
 
 const DELIVERY_METHODS = [
   { value: 'pickup', label: 'Pickup' },
@@ -282,7 +283,7 @@ export default function CartPage() {
                 onChange={e => setPaymentMethod(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-paddy"
               >
-                <option value="cod">Cash on Delivery</option>
+                <option value="cod">{PAYMENT_METHOD_LABELS.cod}</option>
                 <option value="gcash" disabled={!gcashOk}>
                   {gcashOk === false ? 'GCash (unavailable)' : 'GCash'}
                 </option>
