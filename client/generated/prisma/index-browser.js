@@ -140,6 +140,8 @@ exports.Prisma.UserScalarFieldEnum = {
   gcashNumber: 'gcashNumber',
   gcashQrUrl: 'gcashQrUrl',
   gcashQrPath: 'gcashQrPath',
+  farmLocation: 'farmLocation',
+  farmAbout: 'farmAbout',
   termsAcceptedAt: 'termsAcceptedAt',
   deliveryLat: 'deliveryLat',
   deliveryLng: 'deliveryLng',

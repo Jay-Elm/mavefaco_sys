@@ -13,7 +13,7 @@ import { withComingSoon } from "@/lib/comingSoon";
 import BannerList from "@/components/BannerList";
 import { addDays, harvestBoard, toDateString, todayPH, weekStart } from "@/lib/planting";
 
-const WRAP = "mx-auto max-w-[1200px] px-6";
+const WRAP = "mx-auto max-w-[1400px] px-6";
 
 // CC BY-SA 4.0 requires the credit, a licence link and a note that it was cropped.
 const HERO_PHOTO = {

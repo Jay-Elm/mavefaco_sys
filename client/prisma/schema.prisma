@@ -55,6 +55,10 @@ model User {
   // A customer's own GCash QR (optional), kept private (src/lib/privateImages.ts):
   // shown only to the farmer of an order that owes them a refund.
   gcashQrPath String?
+  // A farmer's public profile (Farmers page): where the farm is, and a
+  // short note about it. Both optional, written by the farmer.
+  farmLocation String?
+  farmAbout    String?
   // When the person ticked "I am 18 or older and agree to the Terms of
   // Service and Privacy Policy" at registration (null: registered before it).
   termsAcceptedAt DateTime?

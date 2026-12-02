@@ -2,18 +2,19 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import ProductCard from '@/components/ProductCard'
-import { ShieldCheck, ShieldAlert, CalendarDays, Package, ArrowLeft, Star } from 'lucide-react'
+import { ShieldCheck, ShieldAlert, CalendarDays, Package, ArrowLeft, Star, MapPin } from 'lucide-react'
 import { redirectRoles } from '@/lib/serverSession'
 import MessageFarmerLink from '@/components/MessageFarmerLink'
 import { withComingSoon } from '@/lib/comingSoon'
+import { memberSince, publicFarmer } from '@/lib/farmers'
 
 export default async function SellerPage({
   params,
 }: {
   params: Promise<{ id: string }>
 }) {
-  // The storefront is for shoppers; staff work from the dashboard.
-  await redirectRoles(['admin', 'manager'])
+  // The storefront is for shoppers; staff and farmers work from their dashboards.
+  await redirectRoles(['admin', 'manager', 'farmer'])
   const { id } = await params
   const farmerId = Number(id)
   if (isNaN(farmerId)) notFound()
@@ -29,7 +30,7 @@ export default async function SellerPage({
         where: { approved: true, archivedAt: null },
         include: {
           category: true,
-          farmer: { select: { id: true, name: true, email: true } },
+          farmer: { select: { id: true, name: true } },
           reviews: { select: { rating: true } },
         },
         orderBy: { createdAt: 'desc' },
@@ -38,25 +39,22 @@ export default async function SellerPage({
   })
 
   if (!farmer) notFound()
+  const profile = await publicFarmer(farmer.id)
 
   const allRatings = farmer.products.flatMap((p) => p.reviews.map((r) => r.rating))
   const avgRating = allRatings.length
     ? allRatings.reduce((s, r) => s + r, 0) / allRatings.length
     : null
 
-  const memberSince = new Intl.DateTimeFormat('en-PH', {
-    year: 'numeric',
-    month: 'long',
-  }).format(new Date(farmer.createdAt))
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 py-8">
+    <div className="max-w-[1400px] mx-auto px-6 py-8">
       <Link
-        href="/products"
+        href="/sellers"
         className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-paddy mb-6 transition-colors"
       >
         <ArrowLeft size={16} aria-hidden="true" />
-        All products
+        All farmers
       </Link>
 
       {/* Seller header */}
@@ -72,6 +70,12 @@ export default async function SellerPage({
             </span>
           )}
           <h1 className="mt-3 font-display text-5xl sm:text-6xl font-extrabold leading-[0.95]">{farmer.name}</h1>
+          {profile?.farmLocation && (
+            <p className="mt-2 flex items-center gap-1.5 text-gray-700">
+              <MapPin size={16} aria-hidden="true" className="shrink-0" />
+              {profile.farmLocation}
+            </p>
+          )}
           <div className="flex items-center gap-x-5 gap-y-1 mt-3 text-sm text-gray-600 flex-wrap">
             <span className="flex items-center gap-1.5 tabular">
               <Package size={14} aria-hidden="true" />
@@ -85,12 +89,33 @@ export default async function SellerPage({
             )}
             <span className="flex items-center gap-1.5">
               <CalendarDays size={14} aria-hidden="true" />
-              Member since {memberSince}
+              Member since {memberSince(farmer.createdAt)}
             </span>
           </div>
         </div>
         <MessageFarmerLink farmerId={farmer.id} />
       </div>
+
+      {profile && (profile.farmAbout || profile.crops.length > 0) && (
+        <div className="mb-10 grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          {profile.farmAbout && (
+            <section>
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-2">About the farm</h2>
+              <p className="text-[1.05rem] leading-relaxed text-gray-700 whitespace-pre-wrap max-w-[60ch]">{profile.farmAbout}</p>
+            </section>
+          )}
+          {profile.crops.length > 0 && (
+            <section>
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-2">Crops</h2>
+              <ul className="flex flex-wrap gap-1.5">
+                {profile.crops.map((c) => (
+                  <li key={c} className="text-sm bg-white border border-gray-200 rounded-full px-3 py-1 text-soil">{c}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
 
       <h2 className="font-display text-4xl font-bold mb-6">Their products</h2>
 

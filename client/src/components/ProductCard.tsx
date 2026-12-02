@@ -12,7 +12,8 @@ export interface Product {
   unit: string
   imageUrl: string | null
   category: { id: number; name: string }
-  farmer: { id: number; name: string; email: string }
+  // Never the farmer's email: product cards reach the browser.
+  farmer: { id: number; name: string }
   // Out of stock, with a harvest on the way (src/lib/comingSoon.ts).
   comingSoon?: { harvestStart: string; harvestEnd: string } | null
 }

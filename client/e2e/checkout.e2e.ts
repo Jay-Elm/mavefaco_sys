@@ -94,8 +94,10 @@ test.describe.serial("GCash order, paid and shipped", () => {
 
     // Accepted, paid and shipped each arrived as an "Order update" in the chat.
     await page.goto(`/customer/messages/${await farmerId(page)}`);
-    await expect(page.getByText("Order update")).toHaveCount(3);
-    await expect(page.getByText("Order #1 is ready for pickup.")).toBeVisible();
+    // The open chat (the conversation list beside it shows the last message too).
+    const chat = page.locator("section");
+    await expect(chat.getByText("Order update")).toHaveCount(3);
+    await expect(chat.getByText("Order #1 is ready for pickup.")).toBeVisible();
   });
 });
 

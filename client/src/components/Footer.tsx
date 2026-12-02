@@ -24,7 +24,7 @@ export default async function Footer() {
 
   return (
     <footer className="shrink-0 bg-soil text-white/70">
-      <div className="max-w-[1200px] mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
+      <div className="max-w-[1400px] mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
         <div>
           <div className="flex items-center gap-2 text-white">
             <Logo variant="light" height={34} />
@@ -39,6 +39,7 @@ export default async function Footer() {
           <h2 className="font-semibold text-white mb-4">Marketplace</h2>
           <ul className="space-y-3">
             <li><Link href="/products" className={linkCls}>Browse products</Link></li>
+            <li><Link href="/sellers" className={linkCls}>Our farmers</Link></li>
             <li><Link href="/about" className={linkCls}>About the cooperative</Link></li>
             <li><Link href="/register" className={linkCls}>Create an account</Link></li>
             <li><Link href="/login" className={linkCls}>Log in</Link></li>
@@ -83,7 +84,7 @@ export default async function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-[1200px] mx-auto px-6 py-5 text-sm text-white/50 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div className="max-w-[1400px] mx-auto px-6 py-5 text-sm text-white/50 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <span>© {new Date().getFullYear()} {name}</span>
           <span className="flex gap-5">
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

@@ -73,7 +73,7 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 - `ConversationHide` — userId + otherId (composite key), hiddenAt: a conversation the user removed from their own list; their messages up to hiddenAt stay hidden for them only
 - `Notice` — id, title, body, read, createdAt, recipientId, productId (set null if the listing is deleted), resolvedAt, resolution (`resubmitted` | `removed`) — one-way system notices, e.g. a listing suspension
 
-**Migrations applied (50, in order):** `init` → `update_user_model` → `cooperative_marketplace_models` → `add_user_suspended` → `add_user_id_verification` → `add_order_payment_delivery` → `add_product_approval` → `add_announcements` → `add_site_content` → `add_reviews` → `add_crop_monitoring` → `add_messages` → `add_unit_float_stock_quantity` → `add_token_version` → `rename_id_image_url_to_path` → `add_password_reset_token` → `add_email_verification` → `price_and_total_amount_to_decimal` → `add_totp_mfa` → `add_id_image_verified_at` → `add_totp_last_step` → `add_product_archived_at` → `add_user_deleted_at` → `add_email_change_token` → `add_indexes` → `add_product_suspension` → `add_notice_resolution` → `add_plantings` (moves crop fields and logs off `Product` into `Planting`, seeds `CropType`) → `add_id_submissions` (moves `User.idImagePath` into `IdSubmission`) → `normalize_order_audit_names` → `close_id_submissions_verified_in_person` → `announcement_audience` → `renumber_faq_banner_order` → `order_updated_at` → `conversation_hide` → `simplify_crop_monitoring` → `ai_report` → `gcash_and_delivery` → `crop_type_sources` (DA growing times + `CropType.source`) → `rate_limit` → `product_crop_type` (`Product.cropTypeId`, filled in by listing name, then by linked planting) → `psa_market` (`MarketPrice`, `MarketProduction`) → `crop_catalogue` (143 Bicol crops; `CropType.category/aliases/psa*`, optional growing times; `Product.notACrop`) → `link_listings_by_name` → `add_garlic` (Garlic joins the catalogue) → `order_updates` (`Message.kind/orderId`; `Order.customerNotifiedAt/customerSeenAt`) → `images_and_refunds` (`Message.imagePath`, `User.gcashQrPath`, `Order.refundReference`) → `terms_accepted` (`User.termsAcceptedAt`) → `more_growing_times` (13 crops' DA/PhilRice growing times) → `announcement_pin` (`Announcement.pinnedAt`).
+**Migrations applied (51, in order):** `init` → `update_user_model` → `cooperative_marketplace_models` → `add_user_suspended` → `add_user_id_verification` → `add_order_payment_delivery` → `add_product_approval` → `add_announcements` → `add_site_content` → `add_reviews` → `add_crop_monitoring` → `add_messages` → `add_unit_float_stock_quantity` → `add_token_version` → `rename_id_image_url_to_path` → `add_password_reset_token` → `add_email_verification` → `price_and_total_amount_to_decimal` → `add_totp_mfa` → `add_id_image_verified_at` → `add_totp_last_step` → `add_product_archived_at` → `add_user_deleted_at` → `add_email_change_token` → `add_indexes` → `add_product_suspension` → `add_notice_resolution` → `add_plantings` (moves crop fields and logs off `Product` into `Planting`, seeds `CropType`) → `add_id_submissions` (moves `User.idImagePath` into `IdSubmission`) → `normalize_order_audit_names` → `close_id_submissions_verified_in_person` → `announcement_audience` → `renumber_faq_banner_order` → `order_updated_at` → `conversation_hide` → `simplify_crop_monitoring` → `ai_report` → `gcash_and_delivery` → `crop_type_sources` (DA growing times + `CropType.source`) → `rate_limit` → `product_crop_type` (`Product.cropTypeId`, filled in by listing name, then by linked planting) → `psa_market` (`MarketPrice`, `MarketProduction`) → `crop_catalogue` (143 Bicol crops; `CropType.category/aliases/psa*`, optional growing times; `Product.notACrop`) → `link_listings_by_name` → `add_garlic` (Garlic joins the catalogue) → `order_updates` (`Message.kind/orderId`; `Order.customerNotifiedAt/customerSeenAt`) → `images_and_refunds` (`Message.imagePath`, `User.gcashQrPath`, `Order.refundReference`) → `terms_accepted` (`User.termsAcceptedAt`) → `more_growing_times` (13 crops' DA/PhilRice growing times) → `announcement_pin` (`Announcement.pinnedAt`) → `farm_profile` (`User.farmLocation`, `User.farmAbout`).
 
 **Infra note:** `DIRECT_URL` cannot use Supabase's true direct-connection endpoint (`db.<ref>.supabase.co:5432`) — neither locally nor from Vercel's build infra can reach it (`P1001`), almost certainly Supabase's IPv6-only requirement for that endpoint. Fixed by pointing `DIRECT_URL` at the **Session pooler** instead (distinct from the Transaction pooler `DATABASE_URL` uses) — still holds `prisma migrate deploy`'s advisory lock, and is IPv4-compatible.
 
@@ -83,9 +83,10 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 
 ### Public Pages
 - `/` — Hero with a temporary photo of Mayon (credited, CC BY-SA 4.0) and the "This week's harvest" board over its sky on wide screens; active Banners; Announcements for everyone/customers; one horizontal shelf per category (newest 10, "See all" → `/products?categoryId=…`); How It Works; real 4–5 star reviews
-- `/products` — Product listing with category/search/price filters (Server Component, URL-based); approved only; titled with the category when one is chosen
+- `/products` — Product listing with category/search/price filters (Server Component, URL-based); approved only; titled with the category when one is chosen; 24 at a time (`src/lib/storeProducts.ts`), "Load more" fetches the next 24 with the same filters (`GET /api/products/browse`); farmers and staff are redirected to their dashboards (also from `/products/[id]` and `/sellers`)
 - `/products/[id]` — Product detail; 404 if not approved; Add to Cart; farmer name links to seller page; Reviews section
-- `/sellers/[id]` — Public seller profile: name, verified badge, member since, avg rating, all approved products; "Message Farmer" button
+- `/sellers` — Farmers page: every farmer not deleted (`farmerDirectory()` in `src/lib/farmers.ts`), verified and busiest first, as cards (location, note, up to 5 crops, products, member since); GET-form search over name, farm location, listing names and crop names (`?q=`); linked in the navbar between All Products and About
+- `/sellers/[id]` — Public farmer page: name, verified badge, farm location, "About the farm", crops (linked listings + growing plantings), member since, avg rating, all approved products; "Message Farmer" button
 - `/about` — Cooperative info page: name, about, mission/vision, FAQ accordion, contact details (all editable by admin)
 - `/login` — role-based redirect after login; suspension error on 403; branches into MFA setup/verify for admin/manager
 - `/register` — role selector (Customer / Farmer); registration blocked until email is verified
@@ -97,7 +98,7 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 - `/cart` — item list, qty controls, payment/delivery method, Place Order
 - `/customer/orders` — order history, expandable items; **Cancel** (pending → cancelled, stock restored); **Confirm Received** (shipped → delivered); GCash orders show where to pay (farmer's name, number, optional QR) and take the 13-digit reference (`GcashPayPanel`), then the farmer's answer or a refund due
 - `/customer/profile` — edit name/email (email change requires re-entering current password, kills the session); GCash name/number (prefills payments); delivery location on a Leaflet + OpenStreetMap map with the delivery area drawn (`LocationPicker`); change password; self-service account deletion (password-gated, blocked while an active order exists)
-- `/customer/messages` — conversation inbox with the same search and delete as the farmer's (`src/components/ConversationList.tsx`); `/customer/messages/[farmerId]` — message thread with farmer (polls every 8s)
+- `/customer/messages` — two panes like a chat app (`src/components/MessagesShell.tsx` in `messages/layout.tsx`): the conversations (`ConversationList`, same search and delete as the farmer's) on the left, the open thread on the right filling the screen; on phones the list and the thread take turns with a back link; `/customer/messages/[farmerId]` — the thread (polls every 8s)
 
 ### Ratings & Reviews
 - Customers with a **delivered** order containing the product can leave one review (rating 1–5 + optional comment)
@@ -112,13 +113,13 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 - `categories/` — list with product count; inline add/delete
 - `products/` — all products; Approve (pending) / View / Suspend with reasons / Delete (suspended only) / Restore (archived); Suspended status filter; sorting + filtering + CSV export
 - `products/[id]` — read-only listing view, with suspension reasons and deadline
-- `orders/` — all orders; expandable; status management; CSV export
+- `orders/` — all orders; expandable; status management; search, status and month/year filters (Philippine time); CSV export
 - `audit-logs/` — last 100 entries; search + action/entity type filters; CSV export
 - `announcements/` — post/delete announcements (info/alert/advisory types) for everyone, farmers only or customers only; pin/unpin (pinned shown first, newest pin first)
 - `crop-types/` — add/edit/delete crop types and their approximate growing times (delete refused while plantings use one); audit logged
 - `supply/` — Upcoming Supply: expected kg per crop per week for 8 weeks (heat grid, hover details, expandable planting lists), 3+ farms in a week flagged as possible oversupply, overdue plantings listed separately; CSV export
 - `advisory/` — Crop Advisory: the 7-day forecast for Tabaco City, then the same grouped community advisory farmers see (last 30 days, by crop and kind of problem, farms counted not named), with a link to post an announcement; **AI crop report** panel on top (`AiReportPanel`): Google Gemini writes an overview, per-problem reading, suggested actions, a draft advisory ("Edit and post it" hands it to Announcements through sessionStorage) and English versions of non-English notes, shown under each note
-- `reports/` — Sales, Crop Demand, Users, Farmers tabs; CSS bar charts; per-section CSV + full report export; print button
+- `reports/` — Sales, Crop Demand, Users, Farmers tabs; CSS bar charts; per-section CSV + full report export; print button; a Period dropdown (all time, each year, each month with orders) limits the order figures, and "Purchases, <period>" downloads every item bought in it (the yearly purchase record; nothing is ever deleted)
 - `site/` — **Admin only**: 3-tab CMS:
   - **Banners** — add/toggle/delete homepage banners (5 color themes, CTA link); move up/down to order them
   - **Cooperative Info** — edit name, about, mission, vision, contact email/phone/address, Facebook URL
@@ -134,7 +135,7 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 - `crops/` — Crop Monitor (search, filters by state and crop, sort): "Needs attention" (harvest window open, overdue, pest/weather/damage report in 14 days), growing plantings with a Growing / Ready to harvest / Overdue badge and progress to harvest, past seasons with expected vs actual yield; expected income from growing crops (estimate), per planting and in a summary card; the planting page has an Expected income card (own price and PSA farmgate price)
 - `crops/new/` — record a planting (crop type, date, optional area, expected yield, linked listing); previews the harvest window
 - `crops/[id]/` — planting detail: season bar (growing, then the harvest window, with today marked), record harvest (optionally adding to the linked listing's stock) or mark failed, edit details/harvest window, crop log (type, date seen, note), delete
-- `messages/` — conversation inbox (`src/components/ConversationList.tsx`, shared with customers) with unread counts, a search over names and message text, and a delete button per conversation, plus a "MaVeFaCo notices" entry pinned first (can't be deleted); `/farmer/messages/notices` — one-way system notices (no reply); an open suspension notice links to the listing's edit page, and once resolved (`Notice.resolvedAt`/`resolution`: resubmitted, or removed by a delete or the 7-day cleanup) it shows that outcome instead; `/farmer/messages/[userId]` — message thread
+- `messages/` — conversation inbox (`src/components/ConversationList.tsx`, shared with customers) with unread counts, a search over names and message text, and a delete button per conversation, plus a "MaVeFaCo notices" entry pinned first (can't be deleted); `/farmer/messages/notices` — one-way system notices (no reply); an open suspension notice links to the listing's edit page, and once resolved (`Notice.resolvedAt`/`resolution`: resubmitted, or removed by a delete or the 7-day cleanup) it shows that outcome instead; `/farmer/messages/[userId]` — message thread. Same two-pane `MessagesShell` as customers (list and notices left, thread or notices right)
 - `profile/` — edit name/email; ID verification status and the camera capture flow (`components/idVerification/`); change password
 
 ### Customer Pages
@@ -173,6 +174,7 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 | POST | `/api/auth/resend-verification` | public | anti-enumeration, same pattern as forgot-password |
 | GET | `/api/products` | public | `?categoryId=` `?farmerId=` `?search=` `?minPrice=` `?maxPrice=`; approved:true unless farmerId |
 | POST | `/api/products` | farmer/admin/manager | farmer must be verified |
+| GET | `/api/products/browse` | public | `?skip=` + the All Products filters; `{ products, total }`, 24 per page, newest first (id breaks ties); no farmer emails |
 | GET | `/api/products/[id]` | public | unapproved: owner + admin/manager only |
 | PATCH | `/api/products/[id]` | farmer(own) | content edits reset approval; on a suspended listing they resubmit it (suspension cleared, back to pending, audit `RESUBMIT_PRODUCT`) |
 | DELETE | `/api/products/[id]` | farmer(own)/admin/manager | staff: suspended listings only (409 otherwise); blocked if active orders; archives when the product has history |
@@ -195,7 +197,8 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 | POST | `/api/admin/products/[id]/suspend` | admin/manager | `{ reasons[], note }`; hides the listing, sends the farmer a notice + email, audit `SUSPEND_PRODUCT` |
 | GET | `/api/admin/farmer-stats` | admin/manager | per-farmer metrics |
 | GET | `/api/admin/audit-logs` | admin | |
-| GET | `/api/admin/reports` | admin/manager | aggregated sales/crop/user/farmer data |
+| GET | `/api/admin/reports` | admin/manager | aggregated sales/crop/user/farmer data; `?period=2026` or `2026-11` limits order figures to that year/month (Philippine time, `src/lib/period.ts`); returns `period` and `orderMonths` |
+| GET | `/api/admin/reports/purchases` | admin/manager | `?period=` (required): every item bought in that year/month, one row each, names only (Reports → "Purchases, <period>" CSV) |
 | GET | `/api/admin/site-content` | admin | all key-value site content |
 | PUT | `/api/admin/site-content` | admin | upsert multiple keys |
 | GET | `/api/admin/faqs` | admin | all FAQs |
@@ -231,6 +234,7 @@ Single Next.js app (`/proj/client/`) — API routes and frontend pages colocated
 | GET | `/api/cron/psa-market` | Vercel Cron (CRON_SECRET) | weekly, Monday 04:00 UTC: copy PSA farmgate prices and production (`src/lib/psa.ts`) |
 | GET | `/api/market` | admin, manager, farmer | market signals per crop (`src/lib/market.ts`, `src/lib/marketQuery.ts`): last-8-week demand vs next-8-week planned supply, signal, rising demand, selling price by month, alerts, suggested crops; totals only |
 | PUT/DELETE | `/api/users/me/gcash` | farmer, customer | GCash name/number (+ QR for farmers) |
+| PUT | `/api/users/me/farm` | farmer | `{ location, about }` (≤100 / ≤500, empty clears): shown on `/sellers` |
 | PUT/DELETE | `/api/users/me/location` | customer | delivery pin + address; server works out the delivery-area town (`src/lib/deliveryArea.ts`) |
 | GET | `/api/farmer/plantings` | farmer | own plantings with computed attention/progress, the latest pest/weather/damage report and an income estimate (`income`; every planting response carries it) |
 | POST | `/api/farmer/plantings` | farmer | record a planting; harvest window from the crop type |
@@ -379,7 +383,7 @@ Vitest (`npm test`, or `npm run test:watch`) covers `src/validators/` (auth/orde
 | Product images orphaned by edits aren't cleaned up | Low | Replaced product photos stay in the public bucket |
 | Messaging is polling, not WebSocket | Low | 8s interval; acceptable for the cooperative's use |
 | A resubmitted listing keeps no record of its previous details | Low | The audit log records the suspension and resubmission (who, when) and the notice keeps the reasons, but not the before/after values |
-| End-to-end tests cover a few flows | Low | `npm run test:e2e` (Playwright, 15 tests) covers browsing, the GCash order from payment to shipping with the customer's update messages and badges, the delivery area, the Add Product crop guess, and staff Crop Types, Products (icons, crop linking) and the Market pages; photos in Messages need Supabase storage and are covered by integration tests only |
+| End-to-end tests cover a few flows | Low | `npm run test:e2e` (Playwright, 18 tests) covers browsing, the Buy Now dialog, the Farmers page and farmers being sent away from store pages, the GCash order from payment to shipping with the customer's update messages and badges, the delivery area, the Add Product crop guess, and staff Crop Types, Products (icons, crop linking) and the Market pages; photos in Messages need Supabase storage and are covered by integration tests only |
 
 Every finding from `SECURITY_REVIEW.md` (through 2026-09-08), the 10-item gap list, and the 2026-10-03 whole-project review (`PROJECT_REVIEW.md`) is fixed. L4 (per-instance rate limiting) was fixed on 2026-11-07 by counting in Postgres (`RateLimit` table, `src/lib/rateLimit.ts`) instead of adding Upstash.
 

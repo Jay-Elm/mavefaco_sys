@@ -23,3 +23,15 @@ export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 export const currentPasswordSchema = z.object({
   currentPassword: requiredString(z.string().min(1, "Current password is required").max(MAX.password, tooLong("Password", MAX.password))),
 });
+
+// PUT /api/users/me/farm — a farmer's public profile. Empty clears a field.
+const optionalText = (field: string, max: number) =>
+  z.preprocess(
+    (v) => (typeof v === "string" ? v.trim() || null : v ?? null),
+    z.string().max(max, tooLong(field, max)).nullable(),
+  );
+
+export const farmProfileSchema = z.object({
+  location: optionalText("Farm location", MAX.farmLocation),
+  about: optionalText("About your farm", MAX.farmAbout),
+});

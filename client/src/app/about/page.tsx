@@ -26,13 +26,13 @@ export default async function AboutPage() {
   return (
     <div>
       <section className="bg-soil text-white">
-        <div className="max-w-[1200px] mx-auto px-6 py-14 lg:py-20">
+        <div className="max-w-[1400px] mx-auto px-6 py-14 lg:py-20">
           <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.95] max-w-[18ch]">{name}</h1>
           <p className="mt-6 text-lg leading-relaxed text-white/80 max-w-[60ch] whitespace-pre-wrap">{about}</p>
         </div>
       </section>
 
-      <div className="max-w-[1200px] mx-auto px-6 py-14 space-y-14">
+      <div className="max-w-[1400px] mx-auto px-6 py-14 space-y-14">
         {(mission || vision) && (
           <section className="grid gap-10 md:grid-cols-2">
             {mission && (

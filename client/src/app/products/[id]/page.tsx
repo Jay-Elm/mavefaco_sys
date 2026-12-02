@@ -15,8 +15,8 @@ export default async function ProductDetailPage({
 }: {
   params: Promise<{ id: string }>
 }) {
-  // The storefront is for shoppers; staff work from the dashboard.
-  await redirectRoles(['admin', 'manager'])
+  // The storefront is for shoppers; staff and farmers work from their dashboards.
+  await redirectRoles(['admin', 'manager', 'farmer'])
   const { id } = await params
   const productId = Number(id)
 
@@ -42,7 +42,7 @@ export default async function ProductDetailPage({
   }).format(new Date(product.createdAt))
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 py-8">
+    <div className="max-w-[1400px] mx-auto px-6 py-8">
       <Link
         href="/products"
         className="inline-flex items-center gap-1 text-sm text-gray-600 hover:text-paddy mb-6 transition-colors"

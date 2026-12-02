@@ -16,6 +16,7 @@ import { GET as supply } from "./admin/supply/route";
 import { GET as advisory } from "./admin/advisory/route";
 import { GET as aiReport } from "./admin/advisory/report/route";
 import { GET as reports } from "./admin/reports/route";
+import { GET as purchases } from "./admin/reports/purchases/route";
 import { GET as farmerStats } from "./admin/farmer-stats/route";
 import { GET as users } from "./admin/users/route";
 import { PATCH as editUser } from "./admin/users/[id]/route";
@@ -66,6 +67,8 @@ const calls: Record<string, () => Promise<Call>> = {
   "crop advisory": async () => (as) => advisory(request("/api/admin/advisory", { as })),
   "AI report status": async () => (as) => aiReport(request("/api/admin/advisory/report", { as })),
   "sales reports": async () => (as) => reports(request("/api/admin/reports", { as })),
+  "sales reports for a month": async () => (as) => reports(request("/api/admin/reports?period=2026-11", { as })),
+  "a year's purchases": async () => (as) => purchases(request("/api/admin/reports/purchases?period=2026", { as })),
   "farmer performance": async () => (as) => farmerStats(request("/api/admin/farmer-stats", { as })),
   "user list": async () => (as) => users(request("/api/admin/users", { as })),
   "suspend a customer": async () => {

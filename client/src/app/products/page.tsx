@@ -5,49 +5,27 @@ import ProductGrid from '@/components/ProductGrid'
 import ProductFilters from '@/components/ProductFilters'
 import { Suspense } from 'react'
 import { redirectRoles } from '@/lib/serverSession'
-import { withComingSoon } from '@/lib/comingSoon'
+import { parseStoreFilters, storeProductsPage } from '@/lib/storeProducts'
 
 export default async function ProductsPage({
   searchParams,
 }: {
   searchParams: Promise<{ categoryId?: string; search?: string; minPrice?: string; maxPrice?: string }>
 }) {
-  // The storefront is for shoppers; staff work from the dashboard.
-  await redirectRoles(['admin', 'manager'])
-  const { categoryId, search, minPrice, maxPrice } = await searchParams
+  // The storefront is for shoppers; staff and farmers work from their dashboards.
+  await redirectRoles(['admin', 'manager', 'farmer'])
+  const sp = await searchParams
+  const filters = parseStoreFilters((k) => sp[k as keyof typeof sp])
+  const activeCategoryId = filters.categoryId
 
-  const activeCategoryId = categoryId ? Number(categoryId) : null
-  const minPriceNum = minPrice ? Number(minPrice) : null
-  const maxPriceNum = maxPrice ? Number(maxPrice) : null
-
-  const [products, categories] = await Promise.all([
-    prisma.product.findMany({
-      where: {
-        approved: true,
-        archivedAt: null,
-        ...(activeCategoryId ? { categoryId: activeCategoryId } : {}),
-        ...(search ? { name: { contains: search, mode: 'insensitive' } } : {}),
-        ...(minPriceNum !== null || maxPriceNum !== null
-          ? {
-              price: {
-                ...(minPriceNum !== null ? { gte: minPriceNum } : {}),
-                ...(maxPriceNum !== null ? { lte: maxPriceNum } : {}),
-              },
-            }
-          : {}),
-      },
-      include: {
-        category: true,
-        farmer: { select: { id: true, name: true, email: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-    }),
+  const [{ products, total }, categories] = await Promise.all([
+    storeProductsPage(filters, 0),
     prisma.category.findMany({ orderBy: { name: 'asc' } }),
   ])
   const activeCategory = categories.find((c) => c.id === activeCategoryId) ?? null
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 py-10">
+    <div className="max-w-[1400px] mx-auto px-6 py-10">
       <div className="mb-6">
         {/* Arriving from a home page shelf, the page is named after its category. */}
         {activeCategory && (
@@ -73,7 +51,8 @@ export default async function ProductsPage({
           <p className="mt-2 text-gray-600">Try another search, a different category or a wider price range.</p>
         </div>
       ) : (
-        <ProductGrid products={await withComingSoon(products.map((p) => ({ ...p, price: Number(p.price) })))} />
+        // A new search or filter starts the list again from the first page.
+        <ProductGrid key={JSON.stringify(filters)} products={products} total={total} filters={filters} />
       )}
     </div>
   )

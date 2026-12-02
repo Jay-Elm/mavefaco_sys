@@ -3,8 +3,7 @@ import { getActiveAuthUser } from "@/lib/getActiveAuthUser";
 import { authorize } from "@/lib/authorize";
 import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
-
-const PH_OFFSET_MS = 8 * 60 * 60 * 1000;
+import { parsePeriod, phMonthKey } from "@/lib/period";
 
 export async function GET(req: NextRequest) {
   try {
@@ -13,11 +12,19 @@ export async function GET(req: NextRequest) {
     if (!authorize(actor, [ROLES.ADMIN, ROLES.MANAGER]))
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-    const [rawOrders, rawOrderItems, users, products] = await Promise.all([
+    // ?period=2026 or ?period=2026-11 limits the order figures to that year
+    // or month (Philippine time); without it, all time. Users and products
+    // are always counted as they are now.
+    const period = parsePeriod(new URL(req.url).searchParams.get("period"));
+    const inPeriod = period ? { createdAt: { gte: period.from, lt: period.to } } : {};
+
+    const [rawOrders, rawOrderItems, users, products, allOrderDates] = await Promise.all([
       prisma.order.findMany({
+        where: inPeriod,
         select: { id: true, totalAmount: true, status: true, createdAt: true },
       }),
       prisma.orderItem.findMany({
+        where: { order: inPeriod },
         select: {
           quantity: true,
           price: true,
@@ -43,6 +50,8 @@ export async function GET(req: NextRequest) {
         where: { archivedAt: null },
         select: { id: true, approved: true, farmerId: true },
       }),
+      // For the period dropdown: every month that has orders.
+      prisma.order.findMany({ select: { createdAt: true } }),
     ]);
 
     // Convert money fields from Prisma's Decimal to plain numbers once, at
@@ -77,7 +86,7 @@ export async function GET(req: NextRequest) {
     for (const o of orders) {
       // Bucket by the month in the Philippines (UTC+8, no DST), not UTC:
       // an order placed before 8am on the 1st belongs to the new month.
-      const key = new Date(o.createdAt.getTime() + PH_OFFSET_MS).toISOString().slice(0, 7);
+      const key = phMonthKey(o.createdAt);
       const entry = monthMap.get(key) ?? { orders: 0, revenue: 0 };
       entry.orders += 1;
       if (o.status === "delivered") entry.revenue += o.totalAmount;
@@ -162,7 +171,11 @@ export async function GET(req: NextRequest) {
       .map((f) => ({ ...f, productCount: farmerProductCounts.get(f.id) ?? 0 }))
       .sort((a, b) => b.revenue - a.revenue);
 
+    const orderMonths = [...new Set(allOrderDates.map((o) => phMonthKey(o.createdAt)))].sort().reverse();
+
     return NextResponse.json({
+      period: period?.key ?? null,
+      orderMonths,
       summary,
       ordersByStatus,
       salesByMonth,

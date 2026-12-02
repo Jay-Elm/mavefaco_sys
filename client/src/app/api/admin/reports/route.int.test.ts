@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { GET } from "./route";
+import { GET as purchases } from "./purchases/route";
 import { DELETE as deleteCategory } from "@/app/api/categories/[id]/route";
 import { GET as advisory } from "@/app/api/farmer/advisory/route";
 import { GET as staffAdvisory } from "@/app/api/admin/advisory/route";
@@ -144,5 +145,64 @@ describe("POST /api/upload (L5)", () => {
     const calls = fakeStorage();
     expect((await send(await createUser())).status).toBe(403);
     expect(calls).toEqual([]);
+  });
+});
+
+describe("Reports by month or year", () => {
+  // Nov 30, 11 p.m. and Dec 1, 7 a.m. in the Philippines (UTC+8).
+  const LATE_NOV = new Date("2026-11-30T15:00:00Z");
+  const EARLY_DEC = new Date("2026-11-30T23:00:00Z");
+
+  async function setup() {
+    const admin = await createUser({ role: "admin" });
+    const farmer = await createUser({ role: "farmer" });
+    const customer = await createUser({ name: "Liza Santos" });
+    const product = await createProduct(farmer.id, { name: "Sitaw" });
+    await order(customer.id, product.id, 2, "delivered", LATE_NOV);
+    await order(customer.id, product.id, 3, "delivered", EARLY_DEC);
+    await order(customer.id, product.id, 4, "delivered", new Date("2025-06-15T04:00:00Z"));
+    return { admin, farmer, customer };
+  }
+  type Filtered = Report & { period: string | null; orderMonths: string[]; summary: { totalOrders: number; totalRevenue: number } };
+  const get = async (as: SessionUser, period: string) =>
+    (await (await GET(request(`/api/admin/reports?period=${period}`, { as }))).json()) as Filtered;
+
+  it("counts only the chosen month, in Philippine time", async () => {
+    const { admin } = await setup();
+    const nov = await get(admin, "2026-11");
+    expect(nov.period).toBe("2026-11");
+    expect(nov.summary.totalOrders).toBe(1);
+    expect(nov.summary.totalRevenue).toBe(20);
+    expect(nov.topProducts[0].unitsSold).toBe(2);
+    expect((await get(admin, "2026-12")).summary.totalOrders).toBe(1);
+    expect((await get(admin, "2026")).summary.totalOrders).toBe(2);
+  });
+
+  it("all time when the period is missing or not a month, with every month that has orders", async () => {
+    const { admin } = await setup();
+    for (const p of ["", "all", "2026-13"]) {
+      const r = await get(admin, p);
+      expect(r.period).toBeNull();
+      expect(r.summary.totalOrders).toBe(3);
+    }
+    expect((await get(admin, "2026-11")).orderMonths).toEqual(["2026-12", "2026-11", "2025-06"]);
+  });
+
+  it("downloads a year's purchases, one row per item, names only", async () => {
+    const { admin, farmer } = await setup();
+    const res = await purchases(request("/api/admin/reports/purchases?period=2026", { as: admin }));
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.period).toBe("2026");
+    expect(body.rows).toHaveLength(2);
+    expect(body.rows[0]).toMatchObject({ customer: "Liza Santos", farmer: farmer.name, product: "Sitaw", quantity: 2, unitPrice: 10, lineTotal: 20, status: "delivered" });
+    expect(JSON.stringify(body)).not.toMatch(/@test\.local/);
+  });
+
+  it("purchases need a period and staff", async () => {
+    const { admin, customer, farmer } = await setup();
+    expect((await purchases(request("/api/admin/reports/purchases", { as: admin }))).status).toBe(400);
+    for (const as of [customer, farmer])
+      expect((await purchases(request("/api/admin/reports/purchases?period=2026", { as }))).status).toBe(403);
   });
 });

@@ -3594,6 +3594,8 @@ export namespace Prisma {
     gcashNumber: string | null
     gcashQrUrl: string | null
     gcashQrPath: string | null
+    farmLocation: string | null
+    farmAbout: string | null
     termsAcceptedAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
@@ -3623,6 +3625,8 @@ export namespace Prisma {
     gcashNumber: string | null
     gcashQrUrl: string | null
     gcashQrPath: string | null
+    farmLocation: string | null
+    farmAbout: string | null
     termsAcceptedAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
@@ -3652,6 +3656,8 @@ export namespace Prisma {
     gcashNumber: number
     gcashQrUrl: number
     gcashQrPath: number
+    farmLocation: number
+    farmAbout: number
     termsAcceptedAt: number
     deliveryLat: number
     deliveryLng: number
@@ -3699,6 +3705,8 @@ export namespace Prisma {
     gcashNumber?: true
     gcashQrUrl?: true
     gcashQrPath?: true
+    farmLocation?: true
+    farmAbout?: true
     termsAcceptedAt?: true
     deliveryLat?: true
     deliveryLng?: true
@@ -3728,6 +3736,8 @@ export namespace Prisma {
     gcashNumber?: true
     gcashQrUrl?: true
     gcashQrPath?: true
+    farmLocation?: true
+    farmAbout?: true
     termsAcceptedAt?: true
     deliveryLat?: true
     deliveryLng?: true
@@ -3757,6 +3767,8 @@ export namespace Prisma {
     gcashNumber?: true
     gcashQrUrl?: true
     gcashQrPath?: true
+    farmLocation?: true
+    farmAbout?: true
     termsAcceptedAt?: true
     deliveryLat?: true
     deliveryLng?: true
@@ -3873,6 +3885,8 @@ export namespace Prisma {
     gcashNumber: string | null
     gcashQrUrl: string | null
     gcashQrPath: string | null
+    farmLocation: string | null
+    farmAbout: string | null
     termsAcceptedAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
@@ -3921,6 +3935,8 @@ export namespace Prisma {
     gcashNumber?: boolean
     gcashQrUrl?: boolean
     gcashQrPath?: boolean
+    farmLocation?: boolean
+    farmAbout?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -3966,6 +3982,8 @@ export namespace Prisma {
     gcashNumber?: boolean
     gcashQrUrl?: boolean
     gcashQrPath?: boolean
+    farmLocation?: boolean
+    farmAbout?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -3995,6 +4013,8 @@ export namespace Prisma {
     gcashNumber?: boolean
     gcashQrUrl?: boolean
     gcashQrPath?: boolean
+    farmLocation?: boolean
+    farmAbout?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -4024,6 +4044,8 @@ export namespace Prisma {
     gcashNumber?: boolean
     gcashQrUrl?: boolean
     gcashQrPath?: boolean
+    farmLocation?: boolean
+    farmAbout?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -4033,7 +4055,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "suspended" | "verified" | "verifiedAt" | "verifiedInPersonAt" | "emailVerifiedAt" | "tokenVersion" | "deletedAt" | "totpSecret" | "totpEnabled" | "totpLastStep" | "gcashName" | "gcashNumber" | "gcashQrUrl" | "gcashQrPath" | "termsAcceptedAt" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "suspended" | "verified" | "verifiedAt" | "verifiedInPersonAt" | "emailVerifiedAt" | "tokenVersion" | "deletedAt" | "totpSecret" | "totpEnabled" | "totpLastStep" | "gcashName" | "gcashNumber" | "gcashQrUrl" | "gcashQrPath" | "farmLocation" | "farmAbout" | "termsAcceptedAt" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | User$productsArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
@@ -4094,6 +4116,8 @@ export namespace Prisma {
       gcashNumber: string | null
       gcashQrUrl: string | null
       gcashQrPath: string | null
+      farmLocation: string | null
+      farmAbout: string | null
       termsAcceptedAt: Date | null
       deliveryLat: number | null
       deliveryLng: number | null
@@ -4558,6 +4582,8 @@ export namespace Prisma {
     readonly gcashNumber: FieldRef<"User", 'String'>
     readonly gcashQrUrl: FieldRef<"User", 'String'>
     readonly gcashQrPath: FieldRef<"User", 'String'>
+    readonly farmLocation: FieldRef<"User", 'String'>
+    readonly farmAbout: FieldRef<"User", 'String'>
     readonly termsAcceptedAt: FieldRef<"User", 'DateTime'>
     readonly deliveryLat: FieldRef<"User", 'Float'>
     readonly deliveryLng: FieldRef<"User", 'Float'>
@@ -34101,6 +34127,8 @@ export namespace Prisma {
     gcashNumber: 'gcashNumber',
     gcashQrUrl: 'gcashQrUrl',
     gcashQrPath: 'gcashQrPath',
+    farmLocation: 'farmLocation',
+    farmAbout: 'farmAbout',
     termsAcceptedAt: 'termsAcceptedAt',
     deliveryLat: 'deliveryLat',
     deliveryLng: 'deliveryLng',
@@ -34625,6 +34653,8 @@ export namespace Prisma {
     gcashNumber?: StringNullableFilter<"User"> | string | null
     gcashQrUrl?: StringNullableFilter<"User"> | string | null
     gcashQrPath?: StringNullableFilter<"User"> | string | null
+    farmLocation?: StringNullableFilter<"User"> | string | null
+    farmAbout?: StringNullableFilter<"User"> | string | null
     termsAcceptedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     deliveryLat?: FloatNullableFilter<"User"> | number | null
     deliveryLng?: FloatNullableFilter<"User"> | number | null
@@ -34669,6 +34699,8 @@ export namespace Prisma {
     gcashNumber?: SortOrderInput | SortOrder
     gcashQrUrl?: SortOrderInput | SortOrder
     gcashQrPath?: SortOrderInput | SortOrder
+    farmLocation?: SortOrderInput | SortOrder
+    farmAbout?: SortOrderInput | SortOrder
     termsAcceptedAt?: SortOrderInput | SortOrder
     deliveryLat?: SortOrderInput | SortOrder
     deliveryLng?: SortOrderInput | SortOrder
@@ -34716,6 +34748,8 @@ export namespace Prisma {
     gcashNumber?: StringNullableFilter<"User"> | string | null
     gcashQrUrl?: StringNullableFilter<"User"> | string | null
     gcashQrPath?: StringNullableFilter<"User"> | string | null
+    farmLocation?: StringNullableFilter<"User"> | string | null
+    farmAbout?: StringNullableFilter<"User"> | string | null
     termsAcceptedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     deliveryLat?: FloatNullableFilter<"User"> | number | null
     deliveryLng?: FloatNullableFilter<"User"> | number | null
@@ -34760,6 +34794,8 @@ export namespace Prisma {
     gcashNumber?: SortOrderInput | SortOrder
     gcashQrUrl?: SortOrderInput | SortOrder
     gcashQrPath?: SortOrderInput | SortOrder
+    farmLocation?: SortOrderInput | SortOrder
+    farmAbout?: SortOrderInput | SortOrder
     termsAcceptedAt?: SortOrderInput | SortOrder
     deliveryLat?: SortOrderInput | SortOrder
     deliveryLng?: SortOrderInput | SortOrder
@@ -34797,6 +34833,8 @@ export namespace Prisma {
     gcashNumber?: StringNullableWithAggregatesFilter<"User"> | string | null
     gcashQrUrl?: StringNullableWithAggregatesFilter<"User"> | string | null
     gcashQrPath?: StringNullableWithAggregatesFilter<"User"> | string | null
+    farmLocation?: StringNullableWithAggregatesFilter<"User"> | string | null
+    farmAbout?: StringNullableWithAggregatesFilter<"User"> | string | null
     termsAcceptedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     deliveryLat?: FloatNullableWithAggregatesFilter<"User"> | number | null
     deliveryLng?: FloatNullableWithAggregatesFilter<"User"> | number | null
@@ -36669,6 +36707,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -36713,6 +36753,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -36756,6 +36798,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -36800,6 +36844,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -36844,6 +36890,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -36872,6 +36920,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -36901,6 +36951,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -39045,6 +39097,8 @@ export namespace Prisma {
     gcashNumber?: SortOrder
     gcashQrUrl?: SortOrder
     gcashQrPath?: SortOrder
+    farmLocation?: SortOrder
+    farmAbout?: SortOrder
     termsAcceptedAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
@@ -39082,6 +39136,8 @@ export namespace Prisma {
     gcashNumber?: SortOrder
     gcashQrUrl?: SortOrder
     gcashQrPath?: SortOrder
+    farmLocation?: SortOrder
+    farmAbout?: SortOrder
     termsAcceptedAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
@@ -39111,6 +39167,8 @@ export namespace Prisma {
     gcashNumber?: SortOrder
     gcashQrUrl?: SortOrder
     gcashQrPath?: SortOrder
+    farmLocation?: SortOrder
+    farmAbout?: SortOrder
     termsAcceptedAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
@@ -43466,6 +43524,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43509,6 +43569,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43567,6 +43629,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -43610,6 +43674,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -43652,6 +43718,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43695,6 +43763,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43753,6 +43823,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -43796,6 +43868,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -43838,6 +43912,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43881,6 +43957,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43939,6 +44017,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -43982,6 +44062,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44024,6 +44106,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44067,6 +44151,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44125,6 +44211,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44168,6 +44256,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44285,6 +44375,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44328,6 +44420,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44564,6 +44658,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44607,6 +44703,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -45038,6 +45136,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -45081,6 +45181,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -45258,6 +45360,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -45301,6 +45405,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -45559,6 +45665,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -45602,6 +45710,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -45714,6 +45824,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -45757,6 +45869,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46055,6 +46169,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46098,6 +46214,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46156,6 +46274,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46199,6 +46319,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46241,6 +46363,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46284,6 +46408,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46396,6 +46522,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46439,6 +46567,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46593,6 +46723,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46636,6 +46768,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46683,6 +46817,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46726,6 +46862,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46842,6 +46980,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46885,6 +47025,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46938,6 +47080,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46981,6 +47125,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47023,6 +47169,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47066,6 +47214,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47178,6 +47328,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47221,6 +47373,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47323,6 +47477,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47366,6 +47522,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47424,6 +47582,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47467,6 +47627,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47509,6 +47671,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47552,6 +47716,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47610,6 +47776,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47653,6 +47821,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47695,6 +47865,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47738,6 +47910,8 @@ export namespace Prisma {
     gcashNumber?: string | null
     gcashQrUrl?: string | null
     gcashQrPath?: string | null
+    farmLocation?: string | null
+    farmAbout?: string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47796,6 +47970,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47839,6 +48015,8 @@ export namespace Prisma {
     gcashNumber?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrUrl?: NullableStringFieldUpdateOperationsInput | string | null
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
+    farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null

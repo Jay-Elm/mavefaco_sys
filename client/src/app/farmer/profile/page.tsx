@@ -10,6 +10,7 @@ import PasswordInput, { useNoAutofill } from '@/components/PasswordInput'
 import RevealForm from '@/components/RevealForm'
 import { maskEmail } from '@/lib/maskEmail'
 import ProfilePaymentSections from '@/components/ProfilePaymentSections'
+import FarmProfileSection from '@/components/FarmProfileSection'
 
 
 export default function FarmerProfilePage() {
@@ -186,6 +187,8 @@ export default function FarmerProfilePage() {
           </div>
         </form>
       </div>
+
+      <FarmProfileSection token={token} />
 
       <ProfilePaymentSections token={token} forFarmer={true} />
 

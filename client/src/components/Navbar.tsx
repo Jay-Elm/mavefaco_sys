@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
 import LogoutConfirmModal from '@/components/LogoutConfirmModal'
 import {
-  ShoppingBag, LogIn, LogOut, ChevronDown,
+  ShoppingBag, LogIn, LogOut, ChevronDown, Tractor,
   LayoutDashboard, ShoppingCart, ClipboardList, UserCircle,
   Info, MessageCircle, Menu, X,
 } from 'lucide-react'
@@ -87,7 +87,7 @@ export default function Navbar() {
   }
 
   // Shopping is for customers (and guests, who sign in as customers to buy).
-  // Staff don't browse the storefront at all; farmers browse but don't buy.
+  // Staff and farmers don't browse the storefront; they have their own portals.
   const isStaff = user?.role === 'admin' || user?.role === 'manager'
   const canShop = !isAuthenticated || user?.role === 'customer'
 
@@ -133,7 +133,7 @@ export default function Navbar() {
         } ${navHidden ? '-translate-y-full' : 'translate-y-0'}`}
       >
         {/* Full width over the dashboards, so the logo lines up with their sidebar. */}
-        <div className={`${isDashboardStyle ? 'px-5' : 'max-w-[1200px] mx-auto px-6'} w-full flex items-center justify-between gap-6`}>
+        <div className={`${isDashboardStyle ? 'px-5' : 'max-w-[1400px] mx-auto px-6'} w-full flex items-center justify-between gap-6`}>
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 min-w-0" aria-label="MaVeFaCo home">
@@ -159,6 +159,7 @@ export default function Navbar() {
               <>
                 {portal && <Link href={portal.href} className={linkCls}>{portal.label}</Link>}
                 {!isStaff && <Link href="/products" className={linkCls}>All Products</Link>}
+                {!isStaff && <Link href="/sellers" className={linkCls}>Farmers</Link>}
                 <Link href="/about" className={linkCls}>About</Link>
               </>
             )}
@@ -252,6 +253,7 @@ export default function Navbar() {
               <>
                 {portal && <Link href={portal.href} className={mobileLinkCls}><LayoutDashboard size={18} />{portal.label}</Link>}
                 {!isStaff && <Link href="/products" className={mobileLinkCls}><ShoppingBag size={18} />All Products</Link>}
+                {!isStaff && <Link href="/sellers" className={mobileLinkCls}><Tractor size={18} />Farmers</Link>}
                 <Link href="/about" className={mobileLinkCls}><Info size={18} />About</Link>
               </>
             )}

@@ -145,6 +145,8 @@ export async function deleteUserAccount(userId: number): Promise<DeleteAccountRe
         gcashNumber: null,
         gcashQrUrl: null,
         gcashQrPath: null,
+        farmLocation: null,
+        farmAbout: null,
         deliveryLat: null,
         deliveryLng: null,
         deliveryAddress: null,

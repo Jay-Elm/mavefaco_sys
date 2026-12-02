@@ -2,12 +2,18 @@
 
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
-import { Loader2, TrendingUp, Leaf, Users, BarChart2, Download, Printer } from 'lucide-react'
+import { Loader2, TrendingUp, Leaf, Users, BarChart2, Download, Printer, CalendarDays, FileSpreadsheet } from 'lucide-react'
 import { downloadCSV } from '@/lib/csv'
+import { periodLabel, periodOptions } from '@/lib/period'
+import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface ReportData {
+  /** The year or month shown ("2026", "2026-11"), or null for all time. */
+  period: string | null
+  /** Every month with orders, newest first, for the period dropdown. */
+  orderMonths: string[]
   summary: {
     totalRevenue: number
     totalOrders: number
@@ -24,6 +30,24 @@ interface ReportData {
 }
 
 type Tab = 'sales' | 'products' | 'users' | 'farmers'
+
+interface PurchaseRow {
+  orderId: number
+  placedAt: string
+  customer: string
+  farmer: string
+  product: string
+  category: string
+  quantity: number
+  unit: string
+  unitPrice: number
+  lineTotal: number
+  status: string
+  paymentMethod: string
+  paymentStatus: string
+  deliveryMethod: string
+  deliveryTown: string | null
+}
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -61,6 +85,7 @@ function downloadFullReport(data: ReportData) {
     ? (deliveredCount / data.summary.totalOrders) * 100 : 0
 
   lines.push(row('Mayon Vegetable Farmers Agriculture Cooperative (MaVeFaCo) — Full Report', `Generated: ${new Date().toLocaleDateString('en-PH')}`))
+  lines.push(row('Orders from', data.period ? periodLabel(data.period) : 'All time'))
   lines.push('')
 
   lines.push(e('SALES SUMMARY'))
@@ -107,7 +132,7 @@ function downloadFullReport(data: ReportData) {
   for (const f of data.farmerPerformance)
     lines.push(row(f.name, f.email, f.productCount, f.unitsSold, f.revenue.toFixed(2)))
 
-  triggerDownload(`mavefaco-report-${new Date().toISOString().slice(0, 10)}.csv`, lines.join('\n'))
+  triggerDownload(`mavefaco-report-${data.period ?? 'all-time'}.csv`, lines.join('\n'))
 }
 
 // ─── Bar row component ────────────────────────────────────────────────────────
@@ -183,15 +208,52 @@ export default function ReportsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError]   = useState('')
   const [tab, setTab]       = useState<Tab>('sales')
+  // "" = all time; else a year ("2026") or a month ("2026-11").
+  const [period, setPeriod] = useState('')
+  const [refreshing, setRefreshing] = useState(false)
+  const [archiving, setArchiving] = useState(false)
+  const [archiveError, setArchiveError] = useState('')
 
   useEffect(() => {
     if (!token) return
-    fetch('/api/admin/reports', { headers: { Authorization: `Bearer ${token}` } })
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setRefreshing(true)
+    fetch(`/api/admin/reports${period ? `?period=${period}` : ''}`, { headers: { Authorization: `Bearer ${token}` } })
       .then((r) => r.json())
       .then((d) => (d.error ? setError(d.error) : setData(d)))
       .catch(() => setError('Failed to load reports'))
-      .finally(() => setLoading(false))
-  }, [token])
+      .finally(() => { setLoading(false); setRefreshing(false) })
+  }, [token, period])
+
+  /** Every item bought in the chosen year or month, as a spreadsheet. */
+  async function downloadPurchases() {
+    if (!period || !token) return
+    setArchiving(true)
+    setArchiveError('')
+    try {
+      const res = await fetch(`/api/admin/reports/purchases?period=${period}`, { headers: { Authorization: `Bearer ${token}` } })
+      const d = await res.json()
+      if (!res.ok) throw new Error(d.error)
+      const rows = (d.rows as PurchaseRow[]).map((r) => [
+        r.orderId,
+        new Date(r.placedAt).toLocaleString('en-PH', { timeZone: 'Asia/Manila' }),
+        r.customer, r.farmer, r.product, r.category,
+        r.quantity, r.unit, r.unitPrice.toFixed(2), r.lineTotal.toFixed(2),
+        r.status, PAYMENT_METHOD_LABELS[r.paymentMethod] ?? r.paymentMethod,
+        r.paymentMethod === 'gcash' ? r.paymentStatus : '',
+        r.deliveryMethod, r.deliveryTown ?? '',
+      ])
+      downloadCSV(
+        `mavefaco-purchases-${period}.csv`,
+        ['Order #', 'Placed (PH time)', 'Customer', 'Farmer', 'Product', 'Category', 'Quantity', 'Unit', 'Unit price (PHP)', 'Line total (PHP)', 'Order status', 'Payment', 'GCash status', 'Pickup / delivery', 'Delivery town'],
+        rows,
+      )
+    } catch (e) {
+      setArchiveError(e instanceof Error && e.message ? e.message : 'Could not download the purchases')
+    } finally {
+      setArchiving(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -221,6 +283,31 @@ export default function ReportsPage() {
       <div className="flex flex-wrap items-center gap-3 mb-6">
         <h1 className="text-2xl font-bold text-soil mr-auto">Reports</h1>
         <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex items-center gap-2 text-sm text-gray-600">
+            <CalendarDays size={14} aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">Period</span>
+            <select
+              value={period}
+              onChange={(e) => setPeriod(e.target.value)}
+              aria-label="Period"
+              className="px-3 py-2 border border-gray-300 rounded-lg text-sm text-soil focus:outline-none focus:ring-2 focus:ring-paddy"
+            >
+              <option value="">All time</option>
+              {periodOptions(data.orderMonths).map((o) => (
+                <option key={o.key} value={o.key}>{o.label}</option>
+              ))}
+            </select>
+          </label>
+          {refreshing && <Loader2 size={16} className="animate-spin text-gray-400" aria-label="Loading" />}
+          <button
+            onClick={downloadPurchases}
+            disabled={!period || archiving}
+            title={period ? undefined : 'Choose a year or a month first'}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {archiving ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}
+            {period ? `Purchases, ${periodLabel(period)}` : 'Purchases (choose a period)'}
+          </button>
           <button
             onClick={() => downloadFullReport(data)}
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-paddy hover:bg-paddy-deep text-white rounded-lg transition-colors"
@@ -237,6 +324,12 @@ export default function ReportsPage() {
           </button>
         </div>
       </div>
+
+      <p className="-mt-3 mb-5 text-sm text-gray-500">
+        {data.period ? <>Orders and sales from <strong className="text-soil">{periodLabel(data.period)}</strong>.</> : 'Orders and sales from all time.'}{' '}
+        Users and product counts are as they are today. Every purchase stays on record; choose a year or month to download its purchases.
+      </p>
+      {archiveError && <p role="alert" className="-mt-3 mb-5 text-sm text-red-600">{archiveError}</p>}
 
       {/* Tabs */}
       <div className="overflow-x-auto mb-6">

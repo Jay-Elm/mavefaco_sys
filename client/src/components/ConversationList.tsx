@@ -48,6 +48,8 @@ export default function ConversationList({
   basePath,
   empty,
   above,
+  activeId = null,
+  variant = 'card',
 }: {
   /** Where a conversation opens, e.g. /farmer/messages (the other user's id is appended). */
   basePath: string
@@ -55,6 +57,10 @@ export default function ConversationList({
   empty: ReactNode
   /** Pinned first in the list, under the search box (the farmer's notices). */
   above?: ReactNode
+  /** The conversation open beside the list, highlighted. */
+  activeId?: number | null
+  /** "pane": flush rows for the left column of the Messages screen. */
+  variant?: 'card' | 'pane'
 }) {
   const { token } = useAuth()
   const live = useLiveVersion()
@@ -152,10 +158,21 @@ export default function ConversationList({
               {convs.length} conversation{convs.length === 1 ? '' : 's'} mention “{searched}”
             </p>
           )}
-          <ul className="bg-white rounded-lg border border-gray-200 shadow-sm divide-y divide-gray-100">
+          <ul className={variant === 'pane' ? 'space-y-1' : 'bg-white rounded-lg border border-gray-200 shadow-sm divide-y divide-gray-100'}>
             {convs.map((c) => (
-              <li key={c.user.id} className="group relative flex items-center hover:bg-gray-50 transition-colors">
-                <Link href={`${basePath}/${c.user.id}`} className="flex-1 min-w-0 flex items-center gap-4 pl-5 pr-2 py-4">
+              <li
+                key={c.user.id}
+                className={`group relative flex items-center transition-colors ${
+                  variant === 'pane'
+                    ? `rounded-lg border ${c.user.id === activeId ? 'bg-shoot/50 border-paddy/30' : 'border-transparent hover:bg-gray-50 hover:border-gray-200'}`
+                    : 'hover:bg-gray-50'
+                }`}
+              >
+                <Link
+                  href={`${basePath}/${c.user.id}`}
+                  aria-current={c.user.id === activeId ? 'page' : undefined}
+                  className={`flex-1 min-w-0 flex items-center gap-3 pr-2 ${variant === 'pane' ? 'pl-3 py-3' : 'gap-4 pl-5 py-4'}`}
+                >
                   <div className="w-10 h-10 rounded-full bg-field flex items-center justify-center shrink-0">
                     <User size={18} className="text-paddy" />
                   </div>
@@ -163,7 +180,7 @@ export default function ConversationList({
                     <div className="flex items-center gap-2">
                       <p className={`text-sm text-soil ${c.unread > 0 ? 'font-bold' : 'font-medium'}`}>{c.user.name}</p>
                       {/* Always the other side (farmer or customer); not worth the room on a phone */}
-                      <span className="max-sm:hidden text-xs text-gray-500 capitalize">{c.user.role}</span>
+                      {variant === 'card' && <span className="max-sm:hidden text-xs text-gray-500 capitalize">{c.user.role}</span>}
                       {c.unread > 0 && (
                         <span className="ml-auto bg-paddy text-white text-xs font-bold px-2 py-0.5 rounded-full">{c.unread}</span>
                       )}
@@ -180,7 +197,7 @@ export default function ConversationList({
                   disabled={removing === c.user.id}
                   aria-label={`Delete conversation with ${c.user.name}`}
                   title="Delete conversation"
-                  className="shrink-0 mr-3 p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40"
+                  className={`shrink-0 p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40 ${variant === 'pane' ? 'mr-1' : 'mr-3'}`}
                 >
                   {removing === c.user.id ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
                 </button>

@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { Loader2 } from 'lucide-react'
 import ProductCard, { type Product, type ProductCardSize } from '@/components/ProductCard'
+import type { StoreFilters } from '@/lib/storeProducts'
 
 const GRID_CLASSES: Record<ProductCardSize, string> = {
   large: 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6',
@@ -12,8 +14,45 @@ const GRID_CLASSES: Record<ProductCardSize, string> = {
 const SIZES: ProductCardSize[] = ['small', 'medium', 'large']
 const STORAGE_KEY = 'products_card_size'
 
-export default function ProductGrid({ products }: { products: Product[] }) {
+/**
+ * The All Products grid: the first page comes with the page; "Load more"
+ * fetches the next one with the same filters (/api/products/browse), so
+ * the browser never holds every listing at once.
+ */
+export default function ProductGrid({
+  products: firstPage,
+  total,
+  filters,
+}: {
+  products: Product[]
+  total: number
+  filters: StoreFilters
+}) {
   const [size, setSize] = useState<ProductCardSize>('medium')
+  const [products, setProducts] = useState(firstPage)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [loadError, setLoadError] = useState('')
+
+  async function loadMore() {
+    setLoadingMore(true)
+    setLoadError('')
+    const qs = new URLSearchParams({ skip: String(products.length) })
+    for (const [k, v] of Object.entries(filters)) if (v !== null) qs.set(k, String(v))
+    try {
+      const res = await fetch(`/api/products/browse?${qs}`)
+      if (!res.ok) throw new Error()
+      const data: { products: Product[] } = await res.json()
+      // A listing added meanwhile shifts the pages; skip any already shown.
+      setProducts((prev) => {
+        const seen = new Set(prev.map((p) => p.id))
+        return [...prev, ...data.products.filter((p) => !seen.has(p.id))]
+      })
+    } catch {
+      setLoadError('Could not load more products. Please try again.')
+    } finally {
+      setLoadingMore(false)
+    }
+  }
 
   // Restore the visitor's last choice, if any — falls back to the medium
   // default silently if storage is unavailable or empty.
@@ -36,7 +75,8 @@ export default function ProductGrid({ products }: { products: Product[] }) {
     <>
       <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
         <p className="text-sm text-gray-500">
-          {products.length} product{products.length !== 1 ? 's' : ''} found
+          {total} product{total !== 1 ? 's' : ''} found
+          {products.length < total && <span className="tabular"> · showing {products.length}</span>}
         </p>
         <div className="flex items-center gap-1 bg-gray-100 rounded-lg p-1" role="group" aria-label="Card size">
           {SIZES.map((s) => (
@@ -60,6 +100,17 @@ export default function ProductGrid({ products }: { products: Product[] }) {
           <ProductCard key={product.id} product={product} size={size} />
         ))}
       </div>
+
+      {products.length < total && (
+        <div className="mt-8 flex flex-col items-center gap-2">
+          <button type="button" onClick={loadMore} disabled={loadingMore} className="btn btn-outline min-w-48">
+            {loadingMore && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
+            {loadingMore ? 'Loading…' : 'Load more'}
+          </button>
+          <p className="text-xs text-gray-500 tabular">{products.length} of {total}</p>
+          {loadError && <p role="alert" className="text-sm text-red-600">{loadError}</p>}
+        </div>
+      )}
     </>
   )
 }

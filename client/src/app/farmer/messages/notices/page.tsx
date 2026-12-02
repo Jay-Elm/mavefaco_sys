@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
-import { ArrowLeft, Bell, CheckCircle, Loader2, Pencil, Trash2 } from 'lucide-react'
+import { Bell, CheckCircle, Loader2, Pencil, Trash2 } from 'lucide-react'
 import { refreshNavBadges } from '@/components/NavBadge'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 
@@ -54,10 +54,8 @@ export default function FarmerNoticesPage() {
   )
 
   return (
-    <div className="p-4 sm:p-8 max-w-3xl">
-      <Link href="/farmer/messages" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-paddy mb-6 transition-colors">
-        <ArrowLeft size={16} /> Back to Messages
-      </Link>
+    // The right side of Messages; scrolls on its own.
+    <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
       <div className="flex items-center gap-3 mb-6">
         <Bell size={22} className="text-paddy" />
         <h1 className="text-2xl font-bold text-soil">MaVeFaCo notices</h1>
