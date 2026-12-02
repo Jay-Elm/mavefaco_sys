@@ -26,3 +26,10 @@ test("store pages send a farmer to their dashboard", async ({ page }) => {
     await expect(page).toHaveURL(/\/farmer$/);
   }
 });
+
+test("store pages never send a farmer's email to the browser", async ({ page }) => {
+  for (const path of ["/", "/products", "/sellers"]) {
+    const html = await (await page.request.get(path)).text();
+    for (const email of [SEED.farmer.email, SEED.farmerNoGcash.email]) expect(html, `${path} leaks ${email}`).not.toContain(email);
+  }
+});

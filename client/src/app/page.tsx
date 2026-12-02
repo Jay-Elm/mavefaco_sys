@@ -34,7 +34,8 @@ const SHELF_SELECT = {
   unit: true,
   imageUrl: true,
   category: { select: { id: true, name: true } },
-  farmer: { select: { id: true, name: true, email: true } },
+  // Never the email: shelves are sent to the browser.
+  farmer: { select: { id: true, name: true } },
 } as const;
 
 const SHELF_SIZE = 10;

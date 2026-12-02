@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { Loader2, TrendingUp, Leaf, Users, BarChart2, Download, Printer, CalendarDays, FileSpreadsheet } from 'lucide-react'
-import { downloadCSV } from '@/lib/csv'
+import { csvCell, csvRow, downloadCSV } from '@/lib/csv'
 import { periodLabel, periodOptions } from '@/lib/period'
 import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
 
@@ -74,8 +74,8 @@ function triggerDownload(filename: string, csv: string) {
 }
 
 function downloadFullReport(data: ReportData) {
-  const e = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`
-  const row = (...cells: (string | number)[]) => cells.map(e).join(',')
+  const e = csvCell
+  const row = (...cells: (string | number)[]) => csvRow(cells)
   const lines: string[] = []
 
   const avgOrder = data.summary.totalOrders > 0

@@ -26,7 +26,7 @@ export default async function ProductDetailPage({
     where: { id: productId },
     include: {
       category: true,
-      farmer: { select: { id: true, name: true, email: true } },
+      farmer: { select: { id: true, name: true } },
     },
   })
 
