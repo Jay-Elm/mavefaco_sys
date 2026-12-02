@@ -201,6 +201,12 @@ model Product {
   cropType      CropType?   @relation(fields: [cropTypeId], references: [id], onDelete: SetNull)
   // Not a farm crop at all (processed goods, fish...): no crop to link.
   notACrop      Boolean     @default(false)
+  // Optional details the farmer adds: a "Seasonal" tag, how long it keeps
+  // (shown on the product page), and the least a customer can order, in
+  // the listing's unit (null: one step of the unit, see src/lib/units.ts).
+  seasonal      Boolean     @default(false)
+  storageNote   String?
+  minOrder      Float?
 
   orderItems    OrderItem[]
   reviews       Review[]
@@ -332,6 +338,9 @@ model Order {
   // or staff made, and when the customer last opened My Orders.
   customerNotifiedAt DateTime?
   customerSeenAt     DateTime  @default(now())
+  // The day the farmer expects the order to be ready for pickup or
+  // delivered; set by the farmer while it is pending or accepted.
+  expectedOn         DateTime? @db.Date
 
   customerId    Int
   customer      User         @relation(fields: [customerId], references: [id])

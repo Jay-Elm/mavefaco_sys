@@ -18,6 +18,14 @@ export async function signIn(page: Page, email: string) {
  * would also ask for an authenticator code, which the MFA tests cover.)
  */
 export async function signInStaff(page: Page, email: string) {
+  return signInBySession(page, email);
+}
+
+/**
+ * Any account, by session cookie. The login form allows 10 tries per 10
+ * minutes from one address, so tests that aren't about logging in use this.
+ */
+export async function signInBySession(page: Page, email: string) {
   const db = new Client({ connectionString: e2eDbUrl() });
   await db.connect();
   const { rows } = await db.query(`SELECT id, email, role, "tokenVersion" FROM "User" WHERE email = $1`, [email]);

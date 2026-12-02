@@ -75,6 +75,7 @@ export async function storeProductsPage(f: StoreFilters, skip: number) {
       stock: p.stock,
       unit: p.unit,
       imageUrl: p.imageUrl,
+      seasonal: p.seasonal,
       category: p.category,
       farmer: p.farmer,
     })),

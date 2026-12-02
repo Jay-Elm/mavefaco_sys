@@ -61,6 +61,11 @@ export default async function globalSetup() {
       );
     await product(farmer, SEED.product);
     await product(farmer2, SEED.productNoGcash);
+    await product(farmer2, SEED.productDetails);
+    await db.query(
+      `UPDATE "Product" SET seasonal = true, "storageNote" = '3 days in the fridge', "minOrder" = 2 WHERE name = $1`,
+      [SEED.productDetails],
+    );
   } finally {
     await db.end();
   }

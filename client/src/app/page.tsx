@@ -33,6 +33,7 @@ const SHELF_SELECT = {
   stock: true,
   unit: true,
   imageUrl: true,
+  seasonal: true,
   category: { select: { id: true, name: true } },
   // Never the email: shelves are sent to the browser.
   farmer: { select: { id: true, name: true } },

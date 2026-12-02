@@ -19,7 +19,9 @@ export type OrderEvent =
   | "reopened"
   | "payment_confirmed"
   | "payment_rejected"
-  | "refunded";
+  | "refunded"
+  | "expected"
+  | "expected_cleared";
 
 /** The optional note a farmer adds for the customer when changing an order. */
 export const NOTE_MAX = 300;
@@ -41,6 +43,18 @@ export interface UpdateContext {
   orderCancelled?: boolean;
   /** For refunded: the refund's GCash reference, when the farmer gave it. */
   refundReference?: string | null;
+  /** For expected: the day the farmer expects it ready or delivered, "YYYY-MM-DD". */
+  expectedOn?: string | null;
+}
+
+/** "2026-12-05" as "Sat, Dec 5". */
+export function fmtExpected(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-PH", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 /** The message text for one change. */
@@ -60,6 +74,12 @@ export function orderUpdateText(event: OrderEvent, ctx: UpdateContext, note?: st
     payment_rejected: ctx.orderCancelled
       ? `No GCash payment for order ${n} arrived, so there is nothing to refund.`
       : `The farmer couldn't find your GCash payment for order ${n}. Check the reference number and enter it again in My Orders.`,
+    expected: ctx.expectedOn
+      ? pickup
+        ? `Order ${n} should be ready for pickup on ${fmtExpected(ctx.expectedOn)}.`
+        : `Order ${n} should arrive on ${fmtExpected(ctx.expectedOn)}.`
+      : `The expected date for order ${n} was removed.`,
+    expected_cleared: `The expected date for order ${n} was removed.`,
     refunded: ctx.refundReference
       ? `Your GCash refund for order ${n} was sent (reference ${ctx.refundReference}). Check your GCash app.`
       : `Your GCash refund for order ${n} was sent. Check your GCash app.`,
@@ -87,6 +107,7 @@ export async function notifyCustomer(
       deliveryMethod: true,
       paymentStatus: true,
       refundReference: true,
+      expectedOn: true,
       items: { take: 1, select: { product: { select: { farmerId: true } } } },
     },
   });
@@ -100,6 +121,7 @@ export async function notifyCustomer(
       byStaff,
       orderCancelled: order.status === "cancelled",
       refundReference: order.refundReference,
+      expectedOn: order.expectedOn ? order.expectedOn.toISOString().slice(0, 10) : null,
     },
     note,
   );

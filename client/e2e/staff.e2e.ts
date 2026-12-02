@@ -21,8 +21,8 @@ test.describe.serial("Staff: crops, products and the Market", () => {
     await signInStaff(page, SEED.manager.email);
     await page.goto("/dashboard/products");
 
-    // Both seeded listings start without a crop.
-    await page.getByRole("button", { name: "2 not linked to a crop" }).click();
+    // The seeded listings start without a crop.
+    await page.getByRole("button", { name: "3 not linked to a crop" }).click();
     const row = page.getByRole("row", { name: new RegExp(SEED.product) });
     await expect(row.getByRole("img", { name: "Approved" })).toBeVisible();
     const suspend = row.getByRole("button", { name: "Suspend" });
@@ -35,7 +35,7 @@ test.describe.serial("Staff: crops, products and the Market", () => {
     await crop.click();
     await crop.fill("talong");
     await page.getByRole("option", { name: /^Eggplant/ }).click();
-    await expect(page.getByRole("button", { name: "1 not linked to a crop" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "2 not linked to a crop" })).toBeVisible();
   });
 
   test("Market: the linked crop shows for staff and farmers", async ({ page }) => {

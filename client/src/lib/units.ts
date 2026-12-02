@@ -32,16 +32,38 @@ export function maxBuyable(stock: number, unit: string): number {
 }
 
 /**
- * Snaps a typed amount to the nearest step, kept between one step and
- * what's in stock. Returns null when nothing can be bought.
+ * The least a customer can buy: the farmer's minimum order if they set one,
+ * otherwise one step of the unit.
  */
-export function snapQuantity(value: number, stock: number, unit: string): number | null {
+export function minBuyable(unit: string, minOrder?: number | null): number {
   const step = unitStep(unit)
+  if (!minOrder || minOrder <= step) return step
+  return Math.round(Math.ceil(minOrder / step - 1e-9) * step * 100) / 100
+}
+
+/**
+ * Snaps a typed amount to the nearest step, kept between the minimum order
+ * (one step if none) and what's in stock. Returns null when nothing can be
+ * bought, including when less than the minimum order is left.
+ */
+export function snapQuantity(value: number, stock: number, unit: string, minOrder?: number | null): number | null {
+  const step = unitStep(unit)
+  const min = minBuyable(unit, minOrder)
   const max = maxBuyable(stock, unit)
-  if (max < step) return null
-  if (!Number.isFinite(value)) return step
+  if (max < min - 1e-9) return null
+  if (!Number.isFinite(value)) return min
   const snapped = Math.round(value / step) * step
-  return Math.round(Math.min(Math.max(snapped, step), max) * 100) / 100
+  return Math.round(Math.min(Math.max(snapped, min), max) * 100) / 100
+}
+
+/** Why a minimum order doesn't suit the unit, or null if it does (or there is none). */
+export function minOrderError(minOrder: number | null | undefined, unit: string): string | null {
+  if (minOrder == null) return null
+  if (!isValidQuantity(minOrder, unit))
+    return unitStep(unit) === 1
+      ? `The minimum order for a listing sold by the ${unit} must be a whole number`
+      : `The minimum order must be in steps of ${unitStep(unit)} ${unit}`
+  return null
 }
 
 /** Why a stock amount doesn't suit the unit, or null if it does. */

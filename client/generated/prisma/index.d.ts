@@ -10921,6 +10921,7 @@ export namespace Prisma {
     farmerId: number | null
     categoryId: number | null
     cropTypeId: number | null
+    minOrder: number | null
   }
 
   export type ProductSumAggregateOutputType = {
@@ -10931,6 +10932,7 @@ export namespace Prisma {
     farmerId: number | null
     categoryId: number | null
     cropTypeId: number | null
+    minOrder: number | null
   }
 
   export type ProductMinAggregateOutputType = {
@@ -10952,6 +10954,9 @@ export namespace Prisma {
     categoryId: number | null
     cropTypeId: number | null
     notACrop: boolean | null
+    seasonal: boolean | null
+    storageNote: string | null
+    minOrder: number | null
   }
 
   export type ProductMaxAggregateOutputType = {
@@ -10973,6 +10978,9 @@ export namespace Prisma {
     categoryId: number | null
     cropTypeId: number | null
     notACrop: boolean | null
+    seasonal: boolean | null
+    storageNote: string | null
+    minOrder: number | null
   }
 
   export type ProductCountAggregateOutputType = {
@@ -10995,6 +11003,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId: number
     notACrop: number
+    seasonal: number
+    storageNote: number
+    minOrder: number
     _all: number
   }
 
@@ -11007,6 +11018,7 @@ export namespace Prisma {
     farmerId?: true
     categoryId?: true
     cropTypeId?: true
+    minOrder?: true
   }
 
   export type ProductSumAggregateInputType = {
@@ -11017,6 +11029,7 @@ export namespace Prisma {
     farmerId?: true
     categoryId?: true
     cropTypeId?: true
+    minOrder?: true
   }
 
   export type ProductMinAggregateInputType = {
@@ -11038,6 +11051,9 @@ export namespace Prisma {
     categoryId?: true
     cropTypeId?: true
     notACrop?: true
+    seasonal?: true
+    storageNote?: true
+    minOrder?: true
   }
 
   export type ProductMaxAggregateInputType = {
@@ -11059,6 +11075,9 @@ export namespace Prisma {
     categoryId?: true
     cropTypeId?: true
     notACrop?: true
+    seasonal?: true
+    storageNote?: true
+    minOrder?: true
   }
 
   export type ProductCountAggregateInputType = {
@@ -11081,6 +11100,9 @@ export namespace Prisma {
     categoryId?: true
     cropTypeId?: true
     notACrop?: true
+    seasonal?: true
+    storageNote?: true
+    minOrder?: true
     _all?: true
   }
 
@@ -11190,6 +11212,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId: number | null
     notACrop: boolean
+    seasonal: boolean
+    storageNote: string | null
+    minOrder: number | null
     _count: ProductCountAggregateOutputType | null
     _avg: ProductAvgAggregateOutputType | null
     _sum: ProductSumAggregateOutputType | null
@@ -11231,6 +11256,9 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: boolean
+    minOrder?: boolean
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     cropType?: boolean | Product$cropTypeArgs<ExtArgs>
@@ -11261,6 +11289,9 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: boolean
+    minOrder?: boolean
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     cropType?: boolean | Product$cropTypeArgs<ExtArgs>
@@ -11286,6 +11317,9 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: boolean
+    minOrder?: boolean
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     cropType?: boolean | Product$cropTypeArgs<ExtArgs>
@@ -11311,9 +11345,12 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: boolean
+    minOrder?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "price" | "stock" | "unit" | "imageUrl" | "approved" | "archivedAt" | "suspendedAt" | "suspensionReasons" | "suspensionNote" | "suspendedById" | "createdAt" | "updatedAt" | "farmerId" | "categoryId" | "cropTypeId" | "notACrop", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "price" | "stock" | "unit" | "imageUrl" | "approved" | "archivedAt" | "suspendedAt" | "suspensionReasons" | "suspensionNote" | "suspendedById" | "createdAt" | "updatedAt" | "farmerId" | "categoryId" | "cropTypeId" | "notACrop" | "seasonal" | "storageNote" | "minOrder", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
@@ -11366,6 +11403,9 @@ export namespace Prisma {
       categoryId: number
       cropTypeId: number | null
       notACrop: boolean
+      seasonal: boolean
+      storageNote: string | null
+      minOrder: number | null
     }, ExtArgs["result"]["product"]>
     composites: {}
   }
@@ -11815,6 +11855,9 @@ export namespace Prisma {
     readonly categoryId: FieldRef<"Product", 'Int'>
     readonly cropTypeId: FieldRef<"Product", 'Int'>
     readonly notACrop: FieldRef<"Product", 'Boolean'>
+    readonly seasonal: FieldRef<"Product", 'Boolean'>
+    readonly storageNote: FieldRef<"Product", 'String'>
+    readonly minOrder: FieldRef<"Product", 'Float'>
   }
     
 
@@ -16102,6 +16145,7 @@ export namespace Prisma {
     updatedAt: Date | null
     customerNotifiedAt: Date | null
     customerSeenAt: Date | null
+    expectedOn: Date | null
     customerId: number | null
   }
 
@@ -16125,6 +16169,7 @@ export namespace Prisma {
     updatedAt: Date | null
     customerNotifiedAt: Date | null
     customerSeenAt: Date | null
+    expectedOn: Date | null
     customerId: number | null
   }
 
@@ -16148,6 +16193,7 @@ export namespace Prisma {
     updatedAt: number
     customerNotifiedAt: number
     customerSeenAt: number
+    expectedOn: number
     customerId: number
     _all: number
   }
@@ -16189,6 +16235,7 @@ export namespace Prisma {
     updatedAt?: true
     customerNotifiedAt?: true
     customerSeenAt?: true
+    expectedOn?: true
     customerId?: true
   }
 
@@ -16212,6 +16259,7 @@ export namespace Prisma {
     updatedAt?: true
     customerNotifiedAt?: true
     customerSeenAt?: true
+    expectedOn?: true
     customerId?: true
   }
 
@@ -16235,6 +16283,7 @@ export namespace Prisma {
     updatedAt?: true
     customerNotifiedAt?: true
     customerSeenAt?: true
+    expectedOn?: true
     customerId?: true
     _all?: true
   }
@@ -16345,6 +16394,7 @@ export namespace Prisma {
     updatedAt: Date
     customerNotifiedAt: Date | null
     customerSeenAt: Date
+    expectedOn: Date | null
     customerId: number
     _count: OrderCountAggregateOutputType | null
     _avg: OrderAvgAggregateOutputType | null
@@ -16387,6 +16437,7 @@ export namespace Prisma {
     updatedAt?: boolean
     customerNotifiedAt?: boolean
     customerSeenAt?: boolean
+    expectedOn?: boolean
     customerId?: boolean
     customer?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
@@ -16414,6 +16465,7 @@ export namespace Prisma {
     updatedAt?: boolean
     customerNotifiedAt?: boolean
     customerSeenAt?: boolean
+    expectedOn?: boolean
     customerId?: boolean
     customer?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
@@ -16438,6 +16490,7 @@ export namespace Prisma {
     updatedAt?: boolean
     customerNotifiedAt?: boolean
     customerSeenAt?: boolean
+    expectedOn?: boolean
     customerId?: boolean
     customer?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
@@ -16462,10 +16515,11 @@ export namespace Prisma {
     updatedAt?: boolean
     customerNotifiedAt?: boolean
     customerSeenAt?: boolean
+    expectedOn?: boolean
     customerId?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "status" | "paymentMethod" | "deliveryMethod" | "paymentStatus" | "gcashReference" | "payerName" | "payerNumber" | "paidAt" | "refundReference" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt" | "customerNotifiedAt" | "customerSeenAt" | "customerId", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "status" | "paymentMethod" | "deliveryMethod" | "paymentStatus" | "gcashReference" | "payerName" | "payerNumber" | "paidAt" | "refundReference" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt" | "customerNotifiedAt" | "customerSeenAt" | "expectedOn" | "customerId", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
@@ -16506,6 +16560,7 @@ export namespace Prisma {
       updatedAt: Date
       customerNotifiedAt: Date | null
       customerSeenAt: Date
+      expectedOn: Date | null
       customerId: number
     }, ExtArgs["result"]["order"]>
     composites: {}
@@ -16952,6 +17007,7 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"Order", 'DateTime'>
     readonly customerNotifiedAt: FieldRef<"Order", 'DateTime'>
     readonly customerSeenAt: FieldRef<"Order", 'DateTime'>
+    readonly expectedOn: FieldRef<"Order", 'DateTime'>
     readonly customerId: FieldRef<"Order", 'Int'>
   }
     
@@ -34217,7 +34273,10 @@ export namespace Prisma {
     farmerId: 'farmerId',
     categoryId: 'categoryId',
     cropTypeId: 'cropTypeId',
-    notACrop: 'notACrop'
+    notACrop: 'notACrop',
+    seasonal: 'seasonal',
+    storageNote: 'storageNote',
+    minOrder: 'minOrder'
   };
 
   export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
@@ -34293,6 +34352,7 @@ export namespace Prisma {
     updatedAt: 'updatedAt',
     customerNotifiedAt: 'customerNotifiedAt',
     customerSeenAt: 'customerSeenAt',
+    expectedOn: 'expectedOn',
     customerId: 'customerId'
   };
 
@@ -35162,6 +35222,9 @@ export namespace Prisma {
     categoryId?: IntFilter<"Product"> | number
     cropTypeId?: IntNullableFilter<"Product"> | number | null
     notACrop?: BoolFilter<"Product"> | boolean
+    seasonal?: BoolFilter<"Product"> | boolean
+    storageNote?: StringNullableFilter<"Product"> | string | null
+    minOrder?: FloatNullableFilter<"Product"> | number | null
     farmer?: XOR<UserScalarRelationFilter, UserWhereInput>
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     cropType?: XOR<CropTypeNullableScalarRelationFilter, CropTypeWhereInput> | null
@@ -35191,6 +35254,9 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrderInput | SortOrder
     notACrop?: SortOrder
+    seasonal?: SortOrder
+    storageNote?: SortOrderInput | SortOrder
+    minOrder?: SortOrderInput | SortOrder
     farmer?: UserOrderByWithRelationInput
     category?: CategoryOrderByWithRelationInput
     cropType?: CropTypeOrderByWithRelationInput
@@ -35223,6 +35289,9 @@ export namespace Prisma {
     categoryId?: IntFilter<"Product"> | number
     cropTypeId?: IntNullableFilter<"Product"> | number | null
     notACrop?: BoolFilter<"Product"> | boolean
+    seasonal?: BoolFilter<"Product"> | boolean
+    storageNote?: StringNullableFilter<"Product"> | string | null
+    minOrder?: FloatNullableFilter<"Product"> | number | null
     farmer?: XOR<UserScalarRelationFilter, UserWhereInput>
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     cropType?: XOR<CropTypeNullableScalarRelationFilter, CropTypeWhereInput> | null
@@ -35252,6 +35321,9 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrderInput | SortOrder
     notACrop?: SortOrder
+    seasonal?: SortOrder
+    storageNote?: SortOrderInput | SortOrder
+    minOrder?: SortOrderInput | SortOrder
     _count?: ProductCountOrderByAggregateInput
     _avg?: ProductAvgOrderByAggregateInput
     _max?: ProductMaxOrderByAggregateInput
@@ -35282,6 +35354,9 @@ export namespace Prisma {
     categoryId?: IntWithAggregatesFilter<"Product"> | number
     cropTypeId?: IntNullableWithAggregatesFilter<"Product"> | number | null
     notACrop?: BoolWithAggregatesFilter<"Product"> | boolean
+    seasonal?: BoolWithAggregatesFilter<"Product"> | boolean
+    storageNote?: StringNullableWithAggregatesFilter<"Product"> | string | null
+    minOrder?: FloatNullableWithAggregatesFilter<"Product"> | number | null
   }
 
   export type CropTypeWhereInput = {
@@ -35581,6 +35656,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     customerNotifiedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     customerSeenAt?: DateTimeFilter<"Order"> | Date | string
+    expectedOn?: DateTimeNullableFilter<"Order"> | Date | string | null
     customerId?: IntFilter<"Order"> | number
     customer?: XOR<UserScalarRelationFilter, UserWhereInput>
     items?: OrderItemListRelationFilter
@@ -35607,6 +35683,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     customerNotifiedAt?: SortOrderInput | SortOrder
     customerSeenAt?: SortOrder
+    expectedOn?: SortOrderInput | SortOrder
     customerId?: SortOrder
     customer?: UserOrderByWithRelationInput
     items?: OrderItemOrderByRelationAggregateInput
@@ -35636,6 +35713,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     customerNotifiedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     customerSeenAt?: DateTimeFilter<"Order"> | Date | string
+    expectedOn?: DateTimeNullableFilter<"Order"> | Date | string | null
     customerId?: IntFilter<"Order"> | number
     customer?: XOR<UserScalarRelationFilter, UserWhereInput>
     items?: OrderItemListRelationFilter
@@ -35662,6 +35740,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     customerNotifiedAt?: SortOrderInput | SortOrder
     customerSeenAt?: SortOrder
+    expectedOn?: SortOrderInput | SortOrder
     customerId?: SortOrder
     _count?: OrderCountOrderByAggregateInput
     _avg?: OrderAvgOrderByAggregateInput
@@ -35693,6 +35772,7 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
     customerNotifiedAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
     customerSeenAt?: DateTimeWithAggregatesFilter<"Order"> | Date | string
+    expectedOn?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
     customerId?: IntWithAggregatesFilter<"Order"> | number
   }
 
@@ -37257,6 +37337,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -37286,6 +37369,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -37308,6 +37394,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -37337,6 +37426,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -37363,6 +37455,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
   }
 
   export type ProductUpdateManyMutationInput = {
@@ -37381,6 +37476,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type ProductUncheckedUpdateManyInput = {
@@ -37403,6 +37501,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type CropTypeCreateInput = {
@@ -37718,6 +37819,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     customer: UserCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
     messages?: MessageCreateNestedManyWithoutOrderInput
@@ -37743,6 +37845,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     customerId: number
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     messages?: MessageUncheckedCreateNestedManyWithoutOrderInput
@@ -37767,6 +37870,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customer?: UserUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     messages?: MessageUpdateManyWithoutOrderNestedInput
@@ -37792,6 +37896,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerId?: IntFieldUpdateOperationsInput | number
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     messages?: MessageUncheckedUpdateManyWithoutOrderNestedInput
@@ -37817,6 +37922,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     customerId: number
   }
 
@@ -37839,6 +37945,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type OrderUncheckedUpdateManyInput = {
@@ -37861,6 +37968,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerId?: IntFieldUpdateOperationsInput | number
   }
 
@@ -39555,6 +39663,9 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrder
     notACrop?: SortOrder
+    seasonal?: SortOrder
+    storageNote?: SortOrder
+    minOrder?: SortOrder
   }
 
   export type ProductAvgOrderByAggregateInput = {
@@ -39565,6 +39676,7 @@ export namespace Prisma {
     farmerId?: SortOrder
     categoryId?: SortOrder
     cropTypeId?: SortOrder
+    minOrder?: SortOrder
   }
 
   export type ProductMaxOrderByAggregateInput = {
@@ -39586,6 +39698,9 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrder
     notACrop?: SortOrder
+    seasonal?: SortOrder
+    storageNote?: SortOrder
+    minOrder?: SortOrder
   }
 
   export type ProductMinOrderByAggregateInput = {
@@ -39607,6 +39722,9 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrder
     notACrop?: SortOrder
+    seasonal?: SortOrder
+    storageNote?: SortOrder
+    minOrder?: SortOrder
   }
 
   export type ProductSumOrderByAggregateInput = {
@@ -39617,6 +39735,7 @@ export namespace Prisma {
     farmerId?: SortOrder
     categoryId?: SortOrder
     cropTypeId?: SortOrder
+    minOrder?: SortOrder
   }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -39879,6 +39998,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     customerNotifiedAt?: SortOrder
     customerSeenAt?: SortOrder
+    expectedOn?: SortOrder
     customerId?: SortOrder
   }
 
@@ -39910,6 +40030,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     customerNotifiedAt?: SortOrder
     customerSeenAt?: SortOrder
+    expectedOn?: SortOrder
     customerId?: SortOrder
   }
 
@@ -39933,6 +40054,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     customerNotifiedAt?: SortOrder
     customerSeenAt?: SortOrder
+    expectedOn?: SortOrder
     customerId?: SortOrder
   }
 
@@ -42556,6 +42678,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
@@ -42583,6 +42708,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -42618,6 +42746,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     items?: OrderItemCreateNestedManyWithoutOrderInput
     messages?: MessageCreateNestedManyWithoutOrderInput
   }
@@ -42642,6 +42771,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     messages?: MessageUncheckedCreateNestedManyWithoutOrderInput
   }
@@ -43082,6 +43212,9 @@ export namespace Prisma {
     categoryId?: IntFilter<"Product"> | number
     cropTypeId?: IntNullableFilter<"Product"> | number | null
     notACrop?: BoolFilter<"Product"> | boolean
+    seasonal?: BoolFilter<"Product"> | boolean
+    storageNote?: StringNullableFilter<"Product"> | string | null
+    minOrder?: FloatNullableFilter<"Product"> | number | null
   }
 
   export type OrderUpsertWithWhereUniqueWithoutCustomerInput = {
@@ -43123,6 +43256,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     customerNotifiedAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     customerSeenAt?: DateTimeFilter<"Order"> | Date | string
+    expectedOn?: DateTimeNullableFilter<"Order"> | Date | string | null
     customerId?: IntFilter<"Order"> | number
   }
 
@@ -44297,6 +44431,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     farmer: UserCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
@@ -44324,6 +44461,9 @@ export namespace Prisma {
     farmerId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -44930,6 +45070,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
@@ -44957,6 +45100,9 @@ export namespace Prisma {
     farmerId: number
     categoryId: number
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -45267,6 +45413,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -45295,6 +45444,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     notices?: NoticeUncheckedCreateNestedManyWithoutProductInput
@@ -45503,6 +45655,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -45531,6 +45686,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     notices?: NoticeUncheckedUpdateManyWithoutProductNestedInput
@@ -45945,6 +46103,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     customer: UserCreateNestedOneWithoutOrdersInput
     messages?: MessageCreateNestedManyWithoutOrderInput
   }
@@ -45969,6 +46128,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     customerId: number
     messages?: MessageUncheckedCreateNestedManyWithoutOrderInput
   }
@@ -45994,6 +46154,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -46022,6 +46185,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
     notices?: NoticeUncheckedCreateNestedManyWithoutProductInput
@@ -46062,6 +46228,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customer?: UserUpdateOneRequiredWithoutOrdersNestedInput
     messages?: MessageUpdateManyWithoutOrderNestedInput
   }
@@ -46086,6 +46253,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerId?: IntFieldUpdateOperationsInput | number
     messages?: MessageUncheckedUpdateManyWithoutOrderNestedInput
   }
@@ -46117,6 +46285,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -46145,6 +46316,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
     notices?: NoticeUncheckedUpdateManyWithoutProductNestedInput
@@ -46454,6 +46628,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -46482,6 +46659,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
     notices?: NoticeUncheckedCreateNestedManyWithoutProductInput
@@ -46619,6 +46799,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -46647,6 +46830,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
     notices?: NoticeUncheckedUpdateManyWithoutProductNestedInput
@@ -46671,6 +46857,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     customer: UserCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
   }
@@ -46695,6 +46882,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
     customerId: number
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
   }
@@ -46922,6 +47110,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customer?: UserUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
   }
@@ -46946,6 +47135,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerId?: IntFieldUpdateOperationsInput | number
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
   }
@@ -47260,6 +47450,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -47288,6 +47481,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -47425,6 +47621,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -47453,6 +47652,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -48231,6 +48433,9 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
   }
 
   export type OrderCreateManyCustomerInput = {
@@ -48253,6 +48458,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     customerNotifiedAt?: Date | string | null
     customerSeenAt?: Date | string
+    expectedOn?: Date | string | null
   }
 
   export type AuditLogCreateManyUserInput = {
@@ -48405,6 +48611,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
@@ -48432,6 +48641,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -48457,6 +48669,9 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type OrderUpdateWithoutCustomerInput = {
@@ -48478,6 +48693,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     messages?: MessageUpdateManyWithoutOrderNestedInput
   }
@@ -48502,6 +48718,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     messages?: MessageUncheckedUpdateManyWithoutOrderNestedInput
   }
@@ -48526,6 +48743,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customerNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     customerSeenAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expectedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AuditLogUpdateWithoutUserInput = {
@@ -48938,6 +49156,9 @@ export namespace Prisma {
     farmerId: number
     cropTypeId?: number | null
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
   }
 
   export type ProductUpdateWithoutCategoryInput = {
@@ -48956,6 +49177,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
@@ -48983,6 +49207,9 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -49008,6 +49235,9 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type OrderItemCreateManyProductInput = {
@@ -49211,6 +49441,9 @@ export namespace Prisma {
     farmerId: number
     categoryId: number
     notACrop?: boolean
+    seasonal?: boolean
+    storageNote?: string | null
+    minOrder?: number | null
   }
 
   export type MarketPriceCreateManyCropTypeInput = {
@@ -49296,6 +49529,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
@@ -49323,6 +49559,9 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     categoryId?: IntFieldUpdateOperationsInput | number
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -49348,6 +49587,9 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     categoryId?: IntFieldUpdateOperationsInput | number
     notACrop?: BoolFieldUpdateOperationsInput | boolean
+    seasonal?: BoolFieldUpdateOperationsInput | boolean
+    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
+    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type MarketPriceUpdateWithoutCropTypeInput = {

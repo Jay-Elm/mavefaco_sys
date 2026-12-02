@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useMemo } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
-import { Loader2, ShoppingCart, AlertTriangle, Search, ChevronUp, ChevronDown, ChevronsUpDown, Download } from 'lucide-react'
+import { Loader2, ShoppingCart, AlertTriangle, Search, ChevronUp, ChevronDown, ChevronsUpDown, Download, Printer } from 'lucide-react'
 import { downloadCSV } from '@/lib/csv'
 import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
@@ -363,6 +363,9 @@ export default function OrdersPage() {
                             </div>
                           ))}
                         </div>
+                        <a href={`/orders/${order.id}/receipt`} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-paddy hover:underline">
+                          <Printer size={12} aria-hidden="true" /> Receipt
+                        </a>
                       </td>
                     </tr>
                   )}

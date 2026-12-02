@@ -37,6 +37,7 @@ export async function GET(req: NextRequest) {
         ...o,
         customer,
         totalAmount: Number(o.totalAmount),
+        expectedOn: o.expectedOn ? o.expectedOn.toISOString().slice(0, 10) : null,
         items: o.items.map((i) => ({ ...i, price: Number(i.price) })),
         refundTo:
           o.paymentStatus === "refund_due"

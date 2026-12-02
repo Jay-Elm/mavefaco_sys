@@ -72,14 +72,14 @@ const sections: LegalSection[] = [
       <>
         <p>An order is an agreement between you and one farmer; the cooperative records it but never holds or moves the money.</p>
         <ul>
-          <li><strong>One farmer per order.</strong> Prices are in Philippine pesos, with no service fees, taxes added, discounts or vouchers. Produce sold by the kilo or liter is bought in steps of 0.25; other units in whole numbers.</li>
+          <li><strong>One farmer per order.</strong> Prices are in Philippine pesos, with no service fees, taxes added, discounts or vouchers. Produce sold by the kilo or liter is bought in steps of 0.25; other units in whole numbers. A farmer may set a minimum order for a listing, shown on its page.</li>
           <li><strong>Cash,</strong> paid to the farmer on delivery or at pickup.</li>
           <li><strong>GCash, paid straight to the farmer&apos;s own GCash account.</strong> Pay the exact amount, then enter the 13-digit reference number. The farmer checks their GCash and confirms or rejects it, and a GCash order is not shipped until the farmer confirms the money arrived. Entering a reference for a payment you did not make is fraud and ends your account.</li>
-          <li><strong>Delivery or pickup.</strong> Delivery is only within Tabaco City, Malinao, Malilipot, Ligao City and Oas, to the spot you save on the map; elsewhere, choose pickup. The farmer arranges the delivery. There is no courier, delivery fee, schedule or live tracking.</li>
+          <li><strong>Delivery or pickup.</strong> Delivery is only within Tabaco City, Malinao, Malilipot, Ligao City and Oas, to the spot you save on the map; elsewhere, choose pickup. The farmer arranges the delivery and may give the day to expect it, which is an estimate. There is no courier, delivery fee, fixed schedule or live tracking.</li>
           <li><strong>Order statuses:</strong> pending, confirmed, shipped, delivered and cancelled. You are told of each change by a message from the farmer in the app.</li>
           <li><strong>Cancelling.</strong> You can cancel while the order is pending. The farmer can cancel a pending or confirmed order. Stock goes back to the listing.</li>
           <li><strong>Refunds.</strong> If a paid GCash order is cancelled, the farmer must send the money back to your GCash and mark the refund sent. Refunds happen in GCash, between you and the farmer; the cooperative can help resolve disputes but does not pay refunds itself.</li>
-          <li><strong>Receiving.</strong> Confirm receipt in My Orders once a shipped order arrives. You can then review its products.</li>
+          <li><strong>Receiving.</strong> Press Order Received in My Orders once a shipped order arrives. You can then review its products. Each order has a printable receipt, which is a record of the order, not an official receipt for tax purposes.</li>
         </ul>
       </>
     ),

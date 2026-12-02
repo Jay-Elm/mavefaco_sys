@@ -212,7 +212,10 @@ exports.Prisma.ProductScalarFieldEnum = {
   farmerId: 'farmerId',
   categoryId: 'categoryId',
   cropTypeId: 'cropTypeId',
-  notACrop: 'notACrop'
+  notACrop: 'notACrop',
+  seasonal: 'seasonal',
+  storageNote: 'storageNote',
+  minOrder: 'minOrder'
 };
 
 exports.Prisma.CropTypeScalarFieldEnum = {
@@ -276,6 +279,7 @@ exports.Prisma.OrderScalarFieldEnum = {
   updatedAt: 'updatedAt',
   customerNotifiedAt: 'customerNotifiedAt',
   customerSeenAt: 'customerSeenAt',
+  expectedOn: 'expectedOn',
   customerId: 'customerId'
 };
 

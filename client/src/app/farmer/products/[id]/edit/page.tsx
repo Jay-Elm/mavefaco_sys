@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { Loader2, Ban, Trash2 } from 'lucide-react'
 import ImageUploader from '@/components/ImageUploader'
 import CropTypeSelect from '@/components/CropTypeSelect'
+import ProductDetailsFields, { EMPTY_DETAILS, detailsBody, detailsFrom, type ProductDetails } from '@/components/ProductDetailsFields'
 import PriceReference from '@/components/market/PriceReference'
 import SuggestionBanner from '@/components/SuggestionBanner'
 import { suggestCategory, suggestUnit } from '@/lib/productSuggestions'
@@ -38,6 +39,7 @@ export default function EditProductPage() {
     name: '', description: '', price: '', stock: '', unit: 'piece', categoryId: '', imageUrl: '', cropTypeId: '',
   })
 
+  const [details, setDetails] = useState<ProductDetails>(EMPTY_DETAILS)
   const [suggestion, setSuggestion] = useState<Category | null>(null)
   const [suggestionDismissed, setSuggestionDismissed] = useState(false)
   const [unitSuggestion, setUnitSuggestion] = useState<string | null>(null)
@@ -62,6 +64,7 @@ export default function EditProductPage() {
         imageUrl: product.imageUrl ?? '',
         cropTypeId: product.notACrop ? 'none' : product.cropTypeId ? String(product.cropTypeId) : '',
       })
+      setDetails(detailsFrom(product))
       if (Array.isArray(cats)) setCategories(cats)
     }).finally(() => setLoading(false))
   }, [token, productId])
@@ -113,6 +116,7 @@ export default function EditProductPage() {
           imageUrl: form.imageUrl.trim() || null,
           cropTypeId: form.cropTypeId && form.cropTypeId !== 'none' ? Number(form.cropTypeId) : null,
           notACrop: form.cropTypeId === 'none',
+          ...detailsBody(details),
         }),
       })
       const data = await res.json()
@@ -258,6 +262,8 @@ export default function EditProductPage() {
           value={form.cropTypeId}
           onChange={(v) => setForm((prev) => ({ ...prev, cropTypeId: v }))}
         />
+
+        <ProductDetailsFields value={details} unit={form.unit} onChange={setDetails} />
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Product Photo <span className="text-gray-500">(optional)</span></label>

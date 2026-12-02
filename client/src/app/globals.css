@@ -173,3 +173,11 @@ select:disabled {
 .legal a { color: var(--color-paddy); text-decoration: underline; text-underline-offset: 2px; }
 .legal strong { color: var(--color-soil); font-weight: 600; }
 .legal code { font-size: 0.85em; background: var(--color-field); padding: 0.1rem 0.35rem; border-radius: 0.25rem; }
+
+/* Printing (receipts, reports): plain white paper, no textured background. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+}

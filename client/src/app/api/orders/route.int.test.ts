@@ -168,3 +168,19 @@ describe("POST /api/orders: amounts that suit the unit", () => {
     expect((await prisma.product.findUniqueOrThrow({ where: { id: tomato.id } })).stock).toBe(8.75);
   });
 });
+
+describe("POST /api/orders: the farmer's minimum order", () => {
+  it("refuses less than the minimum and takes the minimum or more", async () => {
+    const farmer = await createUser({ role: "farmer" });
+    const customer = await createUser();
+    const okra = await createProduct(farmer.id, { name: "Okra", stock: 20 });
+    await prisma.product.update({ where: { id: okra.id }, data: { unit: "kg", minOrder: 2 } });
+
+    const short = await checkout(customer, [{ productId: okra.id, quantity: 1.75 }]);
+    expect(short.status).toBe(400);
+    expect((await short.json()).error).toBe('"Okra" has a minimum order of 2 kg');
+
+    expect((await checkout(customer, [{ productId: okra.id, quantity: 2 }])).status).toBe(201);
+    expect((await checkout(customer, [{ productId: okra.id, quantity: 2.25 }])).status).toBe(201);
+  });
+});

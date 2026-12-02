@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ShoppingBag, ChevronDown, ChevronUp, Loader2, Package, X, CheckCheck } from 'lucide-react'
+import { ShoppingBag, ChevronDown, ChevronUp, Loader2, Package, X, CheckCheck, CalendarClock, Printer } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import GcashPayPanel from '@/components/GcashPayPanel'
 import { refreshNavBadges } from '@/components/NavBadge'
 import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type PaymentStatus } from '@/lib/payment'
+import { fmtExpected } from '@/lib/orderUpdates'
 
 interface OrderItem {
   id: number
@@ -29,6 +30,8 @@ interface Order {
   deliveryMethod: string
   deliveryAddress: string | null
   deliveryTown: string | null
+  /** The day the farmer expects it ready or delivered, "YYYY-MM-DD". */
+  expectedOn: string | null
   createdAt: string
   /** Changed by the farmer or staff since My Orders was last opened. */
   updated: boolean
@@ -109,6 +112,11 @@ export default function CustomerOrdersPage() {
   async function handleAction(orderId: number, status: string) {
     if (!token) return
     const paid = orders.find(o => o.id === orderId)?.paymentStatus === 'submitted'
+    if (status === 'delivered' && !(await dialog.confirm({
+      title: 'Did you receive this order?',
+      message: 'Confirm only once you have the items. The order is then complete and you can review the products.',
+      confirmLabel: 'Yes, I have it', cancelLabel: 'Not yet', tone: 'default',
+    }))) return
     if (status === 'cancelled' && !(await dialog.confirm({
       title: 'Cancel this order?',
       message: paid
@@ -208,12 +216,39 @@ export default function CustomerOrdersPage() {
                   {order.paymentStatus === 'refund_due' && (
                     <span className="max-sm:hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Refund due</span>
                   )}
+                  {order.expectedOn && ['pending', 'confirmed'].includes(order.status) && (
+                    <span className="max-sm:hidden inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-calamansi/30 text-soil">
+                      <CalendarClock size={12} aria-hidden="true" />
+                      {order.deliveryMethod === 'pickup' ? 'Ready' : 'Arrives'} {fmtExpected(order.expectedOn)}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0 ml-4">
                   <span className="font-bold text-paddy">₱{order.totalAmount.toFixed(2)}</span>
                   {isOpen ? <ChevronUp size={16} className="text-gray-500" /> : <ChevronDown size={16} className="text-gray-500" />}
                 </div>
               </button>
+
+              {order.status === 'shipped' && (
+                <div className="border-t border-paddy/15 bg-shoot/40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm text-paddy-deep">
+                    {order.deliveryMethod === 'pickup'
+                      ? 'Ready for pickup. Picked it up? Let the farmer know.'
+                      : `On its way${order.expectedOn ? `, expected ${fmtExpected(order.expectedOn)}` : ''}. Got it? Let the farmer know.`}
+                  </p>
+                  <button
+                    onClick={() => handleAction(order.id, 'delivered')}
+                    disabled={actingId === order.id}
+                    className="btn btn-primary text-sm px-4 py-2 disabled:opacity-40"
+                  >
+                    {actingId === order.id ? <Loader2 size={14} className="animate-spin" /> : <CheckCheck size={15} />}
+                    Order Received
+                  </button>
+                  {actionError?.id === order.id && !isOpen && (
+                    <p className="w-full text-xs text-red-600">{actionError.msg}</p>
+                  )}
+                </div>
+              )}
 
               {isOpen && (
                 <div className="border-t border-gray-100 px-4 sm:px-6 py-4 space-y-4">
@@ -254,6 +289,11 @@ export default function CustomerOrdersPage() {
                       <p className="font-medium text-gray-700 mb-0.5">Fulfillment</p>
                       <p>{DELIVERY_LABELS[order.deliveryMethod] ?? order.deliveryMethod}{order.deliveryTown ? `, ${order.deliveryTown}` : ''}</p>
                       {order.deliveryAddress && <p className="mt-0.5 text-gray-600 break-words">{order.deliveryAddress}</p>}
+                      {order.expectedOn && ['pending', 'confirmed', 'shipped'].includes(order.status) && (
+                        <p className="mt-0.5 font-medium text-soil">
+                          {order.deliveryMethod === 'pickup' ? 'Ready for pickup on' : 'Expected to arrive on'} {fmtExpected(order.expectedOn)}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -272,7 +312,7 @@ export default function CustomerOrdersPage() {
                   {actionError?.id === order.id && (
                     <p className="text-xs text-red-600">{actionError.msg}</p>
                   )}
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {order.status === 'pending' && (
                       <button
                         onClick={() => handleAction(order.id, 'cancelled')}
@@ -285,18 +325,14 @@ export default function CustomerOrdersPage() {
                         Cancel Order
                       </button>
                     )}
-                    {order.status === 'shipped' && (
-                      <button
-                        onClick={() => handleAction(order.id, 'delivered')}
-                        disabled={actingId === order.id}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-shoot text-paddy hover:bg-shoot transition-colors disabled:opacity-40"
-                      >
-                        {actingId === order.id
-                          ? <Loader2 size={12} className="animate-spin" />
-                          : <CheckCheck size={12} />}
-                        Confirm Received
-                      </button>
-                    )}
+                    <Link
+                      href={`/orders/${order.id}/receipt`}
+                      target="_blank"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors"
+                    >
+                      <Printer size={12} aria-hidden="true" />
+                      Receipt
+                    </Link>
                   </div>
                 </div>
               )}

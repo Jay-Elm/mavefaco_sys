@@ -11,6 +11,21 @@ const imageUrlField = z
   .refine((v) => !v || isSafeUrl(v), { message: "Image URL must be a valid URL" });
 
 // POST /api/products — farmer/admin/manager creating a new product.
+// Optional details the farmer adds (round 3 of the evaluators' suggestions).
+const extras = {
+  seasonal: z.boolean().optional(),
+  // How long it keeps; blank clears it.
+  storageNote: z.preprocess(
+    (v) => (typeof v === "string" ? v.trim() || null : v),
+    z.string().max(MAX.storageNote, tooLong("How long it keeps", MAX.storageNote)).nullable(),
+  ).optional(),
+  // The least a customer can order, in the listing's unit; blank clears it.
+  minOrder: z.preprocess(
+    (v) => (v === "" || v === null ? null : v),
+    z.coerce.number().positive("The minimum order must be more than 0").max(100000, "That minimum order is too large").nullable(),
+  ).optional(),
+};
+
 export const productCreateSchema = z.object({
   name: requiredString(z.string().trim().min(1, "Name is required").max(MAX.productName, tooLong("Name", MAX.productName))),
   // Optional per the create form — no min-length requirement.
@@ -27,6 +42,7 @@ export const productCreateSchema = z.object({
   ).optional(),
   // Not a farm crop at all (processed goods, fish...); clears the crop.
   notACrop: z.boolean().optional(),
+  ...extras,
 });
 
 export type ProductCreateInput = z.infer<typeof productCreateSchema>;
@@ -47,6 +63,7 @@ export const productUpdateSchema = z.object({
   ).optional(),
   // Not a farm crop at all (processed goods, fish...); clears the crop.
   notACrop: z.boolean().optional(),
+  ...extras,
 });
 
 export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;

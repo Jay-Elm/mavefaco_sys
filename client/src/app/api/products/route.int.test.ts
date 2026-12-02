@@ -113,3 +113,37 @@ describe("GET /api/products", () => {
     expect((await list(`?farmerId=${farmer.id}`, await createUser({ role: "manager" }))).map((p) => p.id)).toEqual([pending.id]);
   });
 });
+
+describe("POST /api/products: optional details", () => {
+  it("saves the Seasonal tag, how long it keeps and the minimum order", async () => {
+    const farmer = await verifiedFarmer();
+
+    const res = await create(farmer, { seasonal: true, storageNote: "  3 days in the fridge ", minOrder: 1.5 });
+
+    expect(res.status).toBe(201);
+    const { product } = await res.json();
+    expect(product).toMatchObject({ seasonal: true, storageNote: "3 days in the fridge", minOrder: 1.5 });
+  });
+
+  it("leaves them off when blank, and refuses a minimum that doesn't fit the unit", async () => {
+    const farmer = await verifiedFarmer();
+    const blank = await (await create(farmer, { storageNote: "", minOrder: "" })).json();
+    expect(blank.product).toMatchObject({ seasonal: false, storageNote: null, minOrder: null });
+
+    const kg = await create(farmer, { minOrder: 1.1 });
+    expect(kg.status).toBe(400);
+    expect((await kg.json()).error).toMatch(/steps of 0.25 kg/);
+    expect((await create(farmer, { unit: "bundle", stock: 5, minOrder: 2.5 })).status).toBe(400);
+    expect((await create(farmer, { storageNote: "x".repeat(201) })).status).toBe(400);
+  });
+});
+
+describe("GET /api/products", () => {
+  it("never includes farmers' emails", async () => {
+    const farmer = await createUser({ role: "farmer" });
+    await createProduct(farmer.id);
+    const rows = (await list()) as unknown as { farmer: Record<string, unknown> }[];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect(r.farmer).not.toHaveProperty("email");
+  });
+});

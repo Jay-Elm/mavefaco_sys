@@ -2,13 +2,14 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
-import { ArrowLeft, Sprout } from 'lucide-react'
-import { CrateLabel } from '@/components/ProductCard'
+import { ArrowLeft, Clock, Sprout } from 'lucide-react'
+import { CrateLabel, SeasonalTag } from '@/components/ProductCard'
 import AddToCartButton from '@/components/AddToCartButton'
 import ReviewsSection from '@/components/ReviewsSection'
 import { redirectRoles } from '@/lib/serverSession'
 import { withComingSoon } from '@/lib/comingSoon'
 import { fmtDay, fmtWindow } from '@/components/cropDisplay'
+import { fmtQty, minBuyable } from '@/lib/units'
 
 export default async function ProductDetailPage({
   params,
@@ -61,9 +62,12 @@ export default async function ProductDetailPage({
         </div>
 
         <div className="flex flex-col">
-          <Link href={`/products?categoryId=${product.category.id}`} className="text-sm text-gray-600 hover:text-paddy self-start">
-            {product.category.name}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href={`/products?categoryId=${product.category.id}`} className="text-sm text-gray-600 hover:text-paddy">
+              {product.category.name}
+            </Link>
+            {product.seasonal && <SeasonalTag />}
+          </div>
           <h1 className="mt-1 font-display text-5xl sm:text-6xl font-extrabold leading-[0.95]">{product.name}</h1>
 
           <p className="mt-4 flex items-baseline gap-2">
@@ -73,6 +77,16 @@ export default async function ProductDetailPage({
 
           {product.description && (
             <p className="mt-5 text-[1.05rem] leading-relaxed text-gray-700 max-w-[60ch] whitespace-pre-wrap">{product.description}</p>
+          )}
+
+          {product.storageNote && (
+            <div className="mt-5 rounded-lg bg-white border border-gray-200 px-4 py-3 text-sm flex items-start gap-2 max-w-[60ch]">
+              <Clock size={16} className="mt-0.5 shrink-0 text-paddy" aria-hidden="true" />
+              <p>
+                <span className="font-semibold">How long it keeps:</span>{' '}
+                <span className="text-gray-700 whitespace-pre-wrap">{product.storageNote}</span>
+              </p>
+            </div>
           )}
 
           {comingSoon && (
@@ -91,6 +105,12 @@ export default async function ProductDetailPage({
                 {product.stock > 0 ? `${parseFloat(product.stock.toFixed(2))} ${product.unit}` : 'Out of stock'}
               </dd>
             </div>
+            {product.minOrder ? (
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="text-gray-600">Minimum order</dt>
+                <dd className="font-semibold tabular">{fmtQty(minBuyable(product.unit, product.minOrder))} {product.unit}</dd>
+              </div>
+            ) : null}
             <div className="flex justify-between gap-4 py-3">
               <dt className="text-gray-600">Farmer</dt>
               <dd>
@@ -116,6 +136,7 @@ export default async function ProductDetailPage({
                 unit: product.unit,
                 farmerId: product.farmer.id,
                 farmerName: product.farmer.name,
+                minOrder: product.minOrder,
               }}
             />
           </div>

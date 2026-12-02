@@ -128,7 +128,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`sticky top-0 z-50 h-16 flex items-center bg-soil text-white transition-[transform,box-shadow] duration-300 ${
+        className={`print:hidden sticky top-0 z-50 h-16 flex items-center bg-soil text-white transition-[transform,box-shadow] duration-300 ${
           scrolled ? 'shadow-lg shadow-black/20' : ''
         } ${navHidden ? '-translate-y-full' : 'translate-y-0'}`}
       >

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { SEED } from "./db";
-import { addToCart, saveLocation, signIn } from "./helpers";
+import { addToCart, saveLocation, signIn, signInBySession } from "./helpers";
 
 /** The farmer of the customer's latest order, from the orders API. */
 async function farmerId(page: import("@playwright/test").Page) {
@@ -73,6 +73,13 @@ test.describe.serial("GCash order, paid and shipped", () => {
     await page.getByRole("button", { name: "Yes, it arrived" }).click();
     await expect(page.getByText("GCash: paid")).toBeVisible();
 
+    // Opened, the order takes the day it should be ready (two days on).
+    await page.getByText("#1", { exact: true }).click();
+    const inTwoDays = new Date(Date.now() + 8 * 3600e3 + 2 * 86400e3).toISOString().slice(0, 10);
+    await page.getByLabel(/Ready for pickup on/).fill(inTwoDays);
+    await page.getByRole("button", { name: "Save date" }).click();
+    await expect(page.getByText(/The customer was told/)).toBeVisible();
+
     await expect(ship).toBeEnabled();
     await ship.click();
     await expect(page.getByText("shipped", { exact: true })).toBeVisible();
@@ -84,20 +91,46 @@ test.describe.serial("GCash order, paid and shipped", () => {
     await page.getByRole("button", { name: SEED.customer.name }).click();
     const menu = page.getByRole("menu");
     await expect(menu.getByRole("menuitem", { name: /My Orders/ }).getByLabel("1 new")).toBeVisible();
-    await expect(menu.getByRole("menuitem", { name: /Messages/ }).getByLabel("3 new")).toBeVisible();
+    await expect(menu.getByRole("menuitem", { name: /Messages/ }).getByLabel("4 new")).toBeVisible();
 
     await page.goto("/customer/orders");
     await expect(page.getByText("shipped", { exact: true })).toBeVisible();
     await expect(page.getByText("Updated", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: /Order #1/ }).click();
     await expect(page.getByText(/confirmed your GCash payment/)).toBeVisible();
+    await expect(page.getByText(/Ready for pickup on \w{3}, \w{3} \d+/)).toBeVisible();
 
-    // Accepted, paid and shipped each arrived as an "Order update" in the chat.
+    // Accepted, paid, dated and shipped each arrived as an "Order update" in the chat.
     await page.goto(`/customer/messages/${await farmerId(page)}`);
     // The open chat (the conversation list beside it shows the last message too).
     const chat = page.locator("section");
-    await expect(chat.getByText("Order update")).toHaveCount(3);
+    await expect(chat.getByText("Order update")).toHaveCount(4);
+    await expect(chat.getByText(/Order #1 should be ready for pickup on/)).toBeVisible();
     await expect(chat.getByText("Order #1 is ready for pickup.")).toBeVisible();
+  });
+
+  test("the customer marks it received and prints the receipt", async ({ page }) => {
+    await signInBySession(page, SEED.customer.email);
+    await page.goto("/customer/orders");
+    // Shown without opening the order.
+    await page.getByRole("button", { name: "Order Received" }).click();
+    await page.getByRole("button", { name: "Yes, I have it" }).click();
+    await expect(page.getByText("delivered", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Order Received" })).toHaveCount(0);
+
+    await page.goto("/orders/1/receipt");
+    await expect(page.getByRole("heading", { name: "Order receipt" })).toBeVisible();
+    await expect(page.getByText("Completed", { exact: true })).toBeVisible();
+    const receipt = page.locator("article");
+    await expect(receipt.getByText(SEED.customer.name)).toBeVisible();
+    await expect(receipt.getByText(SEED.product)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Print receipt" })).toBeVisible();
+  });
+
+  test("a receipt is only for the order's customer, its farmer and staff", async ({ page }) => {
+    await signInBySession(page, SEED.farmerNoGcash.email);
+    const res = await page.goto("/orders/1/receipt");
+    expect(res?.status()).toBe(404);
   });
 });
 

@@ -5,7 +5,7 @@ import { ROLES } from "@/lib/roles";
 import { cropLinkData } from "@/lib/cropLink";
 import { NextRequest, NextResponse } from "next/server";
 import { productCreateSchema } from "@/validators/product";
-import { stockError } from "@/lib/units";
+import { minOrderError, stockError } from "@/lib/units";
 
 export async function POST(req: NextRequest) {
   try {
@@ -24,8 +24,8 @@ export async function POST(req: NextRequest) {
     const parsed = productCreateSchema.safeParse(await req.json());
     if (!parsed.success)
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
-    const { name, description, price, stock, unit, categoryId, imageUrl, cropTypeId, notACrop } = parsed.data;
-    const badStock = stockError(stock, unit);
+    const { name, description, price, stock, unit, categoryId, imageUrl, cropTypeId, notACrop, seasonal, storageNote, minOrder } = parsed.data;
+    const badStock = stockError(stock, unit) ?? minOrderError(minOrder, unit);
     if (badStock) return NextResponse.json({ error: badStock }, { status: 400 });
     const link = await cropLinkData(cropTypeId, notACrop);
     if ("error" in link) return NextResponse.json({ error: link.error }, { status: 400 });
@@ -40,6 +40,9 @@ export async function POST(req: NextRequest) {
         categoryId,
         ...link.data,
         imageUrl: imageUrl || null,
+        seasonal: seasonal ?? false,
+        storageNote: storageNote ?? null,
+        minOrder: minOrder ?? null,
         farmerId: actor.id,
         approved: false,
       },
@@ -97,13 +100,8 @@ export async function GET(req: NextRequest) {
       include: {
         category: true,
         cropType: { select: { id: true, name: true } },
-        farmer: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
+        // Public: never the farmer's email.
+        farmer: { select: { id: true, name: true } },
       },
       orderBy: {
         createdAt: "desc",

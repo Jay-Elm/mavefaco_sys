@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ShoppingCart, Zap, MessageCircle, X, Minus, Plus } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
-import { fmtQty, maxBuyable, numericText, snapQuantity, unitStep } from '@/lib/units'
+import { fmtQty, maxBuyable, minBuyable, numericText, snapQuantity, unitStep } from '@/lib/units'
 
 interface Props {
   product: {
@@ -17,6 +17,8 @@ interface Props {
     unit: string
     farmerId: number
     farmerName: string
+    /** The farmer's minimum order, in the unit. */
+    minOrder: number | null
   }
 }
 
@@ -30,9 +32,11 @@ export default function AddToCartButton({ product }: Props) {
 
   const step = unitStep(product.unit)
   const maxQty = maxBuyable(product.stock, product.unit)
+  // The least they can buy: the farmer's minimum order, or one step.
+  const minQty = minBuyable(product.unit, product.minOrder)
   const [showModal, setShowModal] = useState(false)
   const [showConflict, setShowConflict] = useState(false)
-  const [quantity, setQuantity] = useState(step)
+  const [quantity, setQuantity] = useState(minQty)
   // What's in the box while typing; snapped to a step when it loses focus.
   const [qtyText, setQtyText] = useState<string | null>(null)
   const [pendingMode, setPendingMode] = useState<Mode>('cart')
@@ -43,7 +47,7 @@ export default function AddToCartButton({ product }: Props) {
 
   function openModal(mode: Mode) {
     if (!isAuthenticated) { router.push('/login'); return }
-    setQuantity(step)
+    setQuantity(minQty)
     setQtyText(null)
     setPendingMode(mode)
     setShowConflict(false)
@@ -57,7 +61,7 @@ export default function AddToCartButton({ product }: Props) {
 
   function changeQty(delta: number) {
     setQtyText(null)
-    setQuantity(q => snapQuantity(q + delta, product.stock, product.unit) ?? q)
+    setQuantity(q => snapQuantity(q + delta, product.stock, product.unit, product.minOrder) ?? q)
   }
 
   function handleQtyInput(val: string) {
@@ -65,7 +69,7 @@ export default function AddToCartButton({ product }: Props) {
     const cleaned = numericText(val, step < 1)
     setQtyText(cleaned)
     const n = parseFloat(cleaned)
-    if (!isNaN(n) && n > 0) setQuantity(snapQuantity(n, product.stock, product.unit) ?? step)
+    if (!isNaN(n) && n > 0) setQuantity(snapQuantity(n, product.stock, product.unit, product.minOrder) ?? minQty)
   }
 
   function commitQtyText() {
@@ -82,6 +86,7 @@ export default function AddToCartButton({ product }: Props) {
       unit: product.unit,
       farmerId: product.farmerId,
       farmerName: product.farmerName,
+      minOrder: product.minOrder,
     }, qty)
   }
 
@@ -120,11 +125,12 @@ export default function AddToCartButton({ product }: Props) {
   // Buying and messaging farmers are for customers; guests are sent to log in.
   if (isAuthenticated && user?.role !== 'customer') return null
 
-  if (maxQty < step) {
+  if (maxQty < minQty - 1e-9) {
+    // Out of stock, or less left than the farmer's minimum order.
     return (
       <div className="space-y-2">
         <button disabled className="btn w-full bg-gray-100 text-gray-500 cursor-not-allowed">
-          Out of Stock
+          {maxQty < step ? 'Out of Stock' : `Only ${fmtQty(maxQty)} ${product.unit} left (minimum ${fmtQty(minQty)})`}
         </button>
         <button
           onClick={handleMessageFarmer}
@@ -213,7 +219,8 @@ export default function AddToCartButton({ product }: Props) {
                   <div className="flex items-center gap-4">
                     <button
                       onClick={() => changeQty(-step)}
-                      disabled={quantity <= step}
+                      aria-label="Less"
+                      disabled={quantity <= minQty + 1e-9}
                       className="w-11 h-11 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-600 hover:border-gray-400 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     >
                       <Minus size={18} />
@@ -233,6 +240,7 @@ export default function AddToCartButton({ product }: Props) {
                     </div>
                     <button
                       onClick={() => changeQty(step)}
+                      aria-label="More"
                       disabled={quantity + step > maxQty + 1e-9}
                       className="w-11 h-11 rounded-full border-2 border-gray-200 flex items-center justify-center text-gray-600 hover:border-gray-400 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     >
@@ -242,6 +250,9 @@ export default function AddToCartButton({ product }: Props) {
                   <p className="text-xs text-gray-600 tabular">
                     {fmtQty(product.stock)} {product.unit} available · {step < 1 ? `in steps of ${step}` : 'whole numbers only'}
                   </p>
+                  {product.minOrder ? (
+                    <p className="text-xs font-semibold text-paddy-deep">Minimum order: {fmtQty(minQty)} {product.unit}</p>
+                  ) : null}
                 </div>
 
                 {/* Subtotal */}

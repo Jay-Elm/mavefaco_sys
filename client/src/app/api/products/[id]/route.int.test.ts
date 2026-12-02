@@ -258,3 +258,44 @@ describe("admin product approval", () => {
     expect((await adminList(request("/api/admin/products", { as: farmer }))).status).toBe(403);
   });
 });
+
+describe("product details (Seasonal, how long it keeps, minimum order)", () => {
+  it("sends the listing back for review only when the keeping note changes", async () => {
+    const farmer = await createUser({ role: "farmer" });
+    const product = await createProduct(farmer.id);
+    await prisma.product.update({ where: { id: product.id }, data: { unit: "kg" } });
+
+    expect((await patch(product.id, farmer, { seasonal: true, minOrder: 2 })).status).toBe(200);
+    expect(await approval(product.id)).toBe(true);
+
+    expect((await patch(product.id, farmer, { storageNote: "A week in the fridge" })).status).toBe(200);
+    expect(await approval(product.id)).toBe(false);
+    expect(await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).toMatchObject({
+      seasonal: true,
+      minOrder: 2,
+      storageNote: "A week in the fridge",
+    });
+  });
+
+  it("checks the minimum order against the unit, including when the unit changes", async () => {
+    const farmer = await createUser({ role: "farmer" });
+    const product = await createProduct(farmer.id);
+    await prisma.product.update({ where: { id: product.id }, data: { unit: "kg", minOrder: 1.5 } });
+
+    expect((await patch(product.id, farmer, { unit: "bundle" })).status).toBe(400);
+    expect((await patch(product.id, farmer, { unit: "bundle", minOrder: 2 })).status).toBe(200);
+    expect((await patch(product.id, farmer, { minOrder: null })).status).toBe(200);
+    expect((await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).minOrder).toBeNull();
+  });
+
+  it("shows the farmer's email to staff only", async () => {
+    const farmer = await createUser({ role: "farmer" });
+    const product = await createProduct(farmer.id);
+
+    for (const as of [undefined, await createUser(), farmer]) {
+      expect((await (await get(product.id, as)).json()).farmer).not.toHaveProperty("email");
+    }
+    expect((await (await get(product.id, await createUser({ role: "manager" }))).json()).farmer.email).toBe(farmer.email);
+    expect((await (await get(product.id, await createUser({ role: "admin" }))).json()).farmer.email).toBe(farmer.email);
+  });
+});

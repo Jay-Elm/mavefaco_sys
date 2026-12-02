@@ -24,6 +24,7 @@ export async function GET(req: NextRequest) {
         deliveryMethod: true,
         deliveryAddress: true,
         deliveryTown: true,
+        expectedOn: true,
         createdAt: true,
         customerNotifiedAt: true,
         customerSeenAt: true,
@@ -50,6 +51,8 @@ export async function GET(req: NextRequest) {
         return {
           ...o,
           totalAmount: Number(o.totalAmount),
+          // The day the farmer expects it ready or delivered, "YYYY-MM-DD".
+          expectedOn: o.expectedOn ? o.expectedOn.toISOString().slice(0, 10) : null,
           // Changed by the farmer or staff since the customer last opened My Orders.
           updated: customerNotifiedAt !== null && customerNotifiedAt > customerSeenAt,
           farmer: farmer ? { id: farmer.id, name: farmer.name } : null,

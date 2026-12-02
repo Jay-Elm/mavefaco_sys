@@ -4,13 +4,15 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { refreshNavBadges } from '@/components/NavBadge'
 import Link from 'next/link'
-import { Loader2, ShoppingCart, AlertTriangle, Download, ChevronRight, MessageCircle, MapPin, ExternalLink } from 'lucide-react'
+import { Loader2, ShoppingCart, AlertTriangle, Download, ChevronRight, MessageCircle, MapPin, ExternalLink, Printer } from 'lucide-react'
 import { downloadCSV } from '@/lib/csv'
 import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import ListToolbar from '@/components/ListToolbar'
 import { PAYMENT_METHOD_LABELS, fmtMobile, referenceInput, shipBlockedReason } from '@/lib/payment'
 import { CopyButton, QrViewer } from '@/components/PayHelpers'
+import ExpectedDateBox from '@/components/ExpectedDateBox'
+import { fmtExpected } from '@/lib/orderUpdates'
 
 interface OrderRow {
   id: number
@@ -28,6 +30,8 @@ interface OrderRow {
   deliveryLng: number | null
   deliveryAddress: string | null
   deliveryTown: string | null
+  /** The day the farmer expects it ready or delivered, "YYYY-MM-DD". */
+  expectedOn: string | null
   customer: { id: number; name: string; email: string }
   items: { id: number; quantity: number; price: number; product: { id: number; name: string; unit: string } }[]
   /** Only while a refund is owed: where to send it. */
@@ -475,6 +479,26 @@ export default function FarmerOrdersPage() {
                             </div>
                           </div>
                         )}
+                        {['pending', 'confirmed'].includes(order.status) && (
+                          <ExpectedDateBox
+                            key={`${order.id}-${order.expectedOn ?? ''}`}
+                            order={order}
+                            token={token}
+                            note={noteFor(order.id)}
+                            onSaved={(expectedOn) => {
+                              clearNote(order.id)
+                              setOrders((prev) => prev.map((o) => (o.id === order.id ? { ...o, expectedOn } : o)))
+                            }}
+                          />
+                        )}
+                        <div className="md:col-span-2 flex flex-wrap items-center gap-3 text-xs">
+                          {order.expectedOn && order.status === 'shipped' && (
+                            <span className="text-gray-600">Expected {fmtExpected(order.expectedOn)}</span>
+                          )}
+                          <Link href={`/orders/${order.id}/receipt`} target="_blank" className="inline-flex items-center gap-1 font-medium text-paddy hover:underline">
+                            <Printer size={12} aria-hidden="true" /> Receipt
+                          </Link>
+                        </div>
                         {!['delivered', 'cancelled'].includes(order.status) || order.paymentStatus === 'refund_due' ? (
                           <div className="md:col-span-2 rounded-lg bg-white/80 border border-paddy/15 px-4 py-3">
                             <label htmlFor={`note-${order.id}`} className="text-xs font-semibold text-paddy-deep">

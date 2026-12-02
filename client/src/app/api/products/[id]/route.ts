@@ -6,7 +6,7 @@ import { cropLinkData } from "@/lib/cropLink";
 import { NextRequest, NextResponse } from "next/server";
 import { productUpdateSchema } from "@/validators/product";
 import { removeListing } from "@/lib/productRemoval";
-import { stockError } from "@/lib/units";
+import { minOrderError, stockError } from "@/lib/units";
 
 export async function GET(
   req: NextRequest,
@@ -25,15 +25,21 @@ export async function GET(
     if (!product || product.archivedAt)
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
 
+    const actor = await getActiveAuthUser(req);
+    const isAdminOrManager = !!actor && (actor.role === "admin" || actor.role === "manager");
     if (!product.approved) {
-      const actor = await getActiveAuthUser(req);
-      const isAdminOrManager = actor && (actor.role === "admin" || actor.role === "manager");
       const isOwner = actor && actor.id === product.farmerId;
       if (!isAdminOrManager && !isOwner)
         return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ ...product, price: Number(product.price) });
+    // The farmer's email is for staff (the listing review page) only.
+    const { email, ...farmer } = product.farmer;
+    return NextResponse.json({
+      ...product,
+      price: Number(product.price),
+      farmer: isAdminOrManager ? { ...farmer, email } : farmer,
+    });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Failed to fetch product" }, { status: 500 });
@@ -66,23 +72,27 @@ export async function PATCH(
     const parsed = productUpdateSchema.safeParse(await req.json());
     if (!parsed.success)
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
-    const { name, description, price, stock, unit, imageUrl, categoryId, cropTypeId, notACrop } = parsed.data;
+    const { name, description, price, stock, unit, imageUrl, categoryId, cropTypeId, notACrop, seasonal, storageNote, minOrder } = parsed.data;
     const link = await cropLinkData(cropTypeId, notACrop);
     if ("error" in link) return NextResponse.json({ error: link.error }, { status: 400 });
-    if (stock !== undefined || unit !== undefined) {
-      const badStock = stockError(stock ?? product.stock, unit ?? product.unit);
+    if (stock !== undefined || unit !== undefined || minOrder !== undefined) {
+      const badStock =
+        stockError(stock ?? product.stock, unit ?? product.unit) ??
+        minOrderError(minOrder !== undefined ? minOrder : product.minOrder, unit ?? product.unit);
       if (badStock) return NextResponse.json({ error: badStock }, { status: 400 });
     }
 
-    // Did anything customers see actually change? (Stock alone doesn't count,
-    // nor does the crop the listing is counted under.)
+    // Did anything customers read actually change? (Stock alone doesn't
+    // count, nor do the crop the listing is counted under, the Seasonal tag
+    // or the minimum order: none of them is text that needs a review.)
     const contentChanged =
       (name !== undefined && name !== product.name) ||
       (description !== undefined && description !== product.description) ||
       (price !== undefined && price !== Number(product.price)) ||
       (unit !== undefined && unit !== product.unit) ||
       (categoryId !== undefined && categoryId !== product.categoryId) ||
-      (imageUrl !== undefined && (imageUrl || null) !== product.imageUrl);
+      (imageUrl !== undefined && (imageUrl || null) !== product.imageUrl) ||
+      (storageNote !== undefined && storageNote !== product.storageNote);
 
     // An approved listing goes back for review; a suspended one is thereby
     // resubmitted: the suspension is lifted and it waits for review.
@@ -100,6 +110,9 @@ export async function PATCH(
         ...(unit !== undefined && { unit }),
         ...(imageUrl !== undefined && { imageUrl: imageUrl || null }),
         ...(categoryId !== undefined && { categoryId }),
+        ...(seasonal !== undefined && { seasonal }),
+        ...(storageNote !== undefined && { storageNote }),
+        ...(minOrder !== undefined && { minOrder }),
         ...link.data,
         ...(contentChanged && { approved: false }),
         ...(resubmit && { suspendedAt: null, suspensionReasons: [], suspensionNote: null, suspendedById: null }),
@@ -121,7 +134,7 @@ export async function PATCH(
 
     const updated = await prisma.product.findUniqueOrThrow({
       where: { id: productId },
-      include: { category: true, farmer: { select: { id: true, name: true, email: true } } },
+      include: { category: true, farmer: { select: { id: true, name: true } } },
     });
     return NextResponse.json({ ...updated, price: Number(updated.price) });
   } catch {

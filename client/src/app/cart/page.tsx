@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { Trash2, Plus, Minus, ShoppingCart, Package, ArrowLeft, Loader2, Wallet, MapPin, AlertTriangle, LogIn, UserPlus, X, Info } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
-import { fmtQty, maxBuyable, unitStep } from '@/lib/units'
+import { fmtQty, maxBuyable, minBuyable, unitStep } from '@/lib/units'
 import { DELIVERY_AREA_TEXT } from '@/lib/deliveryArea'
 import LocationPicker, { type SavedLocation } from '@/components/LocationPicker'
 import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
@@ -215,7 +215,9 @@ export default function CartPage() {
                     <button
                       aria-label={`Less ${item.name}`}
                       onClick={() => updateQuantity(item.productId, parseFloat((item.quantity - unitStep(item.unit)).toFixed(2)))}
-                      className="px-2.5 py-1.5 hover:bg-gray-100 transition-colors text-gray-600"
+                      // At the farmer's minimum order, remove the item instead.
+                      disabled={Boolean(item.minOrder) && item.quantity - unitStep(item.unit) < minBuyable(item.unit, item.minOrder) - 1e-9}
+                      className="px-2.5 py-1.5 hover:bg-gray-100 transition-colors text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <Minus size={14} />
                     </button>
@@ -233,6 +235,7 @@ export default function CartPage() {
                   </div>
                   <span className="text-xs text-gray-500">
                     of {parseFloat(item.stock.toFixed(2))} {item.unit} available
+                    {item.minOrder ? <> · minimum {fmtQty(minBuyable(item.unit, item.minOrder))} {item.unit}</> : null}
                   </span>
                 </div>
               </div>

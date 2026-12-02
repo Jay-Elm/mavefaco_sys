@@ -59,3 +59,13 @@ describe("farmerPaymentActionSchema refundReference", () => {
     expect(farmerPaymentActionSchema.safeParse({ action: "refunded", refundReference: "12345" }).success).toBe(false);
   });
 });
+
+describe("expected date updates", () => {
+  it("names the day, worded for pickup or delivery", () => {
+    expect(orderUpdateText("expected", ctx({ expectedOn: "2026-12-05" }))).toBe("Order #12 should arrive on Sat, Dec 5.");
+    expect(orderUpdateText("expected", ctx({ deliveryMethod: "pickup", expectedOn: "2026-12-05" }))).toBe(
+      "Order #12 should be ready for pickup on Sat, Dec 5.",
+    );
+    expect(orderUpdateText("expected_cleared", ctx())).toBe("The expected date for order #12 was removed.");
+  });
+});

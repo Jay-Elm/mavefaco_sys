@@ -31,4 +31,6 @@ export const SEED = {
   manager: { email: "manager@e2e.local", name: "Rosa Manager" },
   product: "E2E Eggplant",
   productNoGcash: "E2E Okra",
+  // Seasonal, with a keeping note and a 2 kg minimum order.
+  productDetails: "E2E Pechay",
 } as const;

@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { Loader2 } from 'lucide-react'
 import ImageUploader from '@/components/ImageUploader'
 import CropTypeSelect from '@/components/CropTypeSelect'
+import ProductDetailsFields, { EMPTY_DETAILS, detailsBody, type ProductDetails } from '@/components/ProductDetailsFields'
 import PriceReference from '@/components/market/PriceReference'
 import SuggestionBanner from '@/components/SuggestionBanner'
 import { suggestCategory, suggestUnit } from '@/lib/productSuggestions'
@@ -27,6 +28,8 @@ export default function NewProductPage() {
   const [form, setForm] = useState({
     name: '', description: '', price: '', stock: '', unit: 'piece', categoryId: '', imageUrl: '', cropTypeId: '',
   })
+
+  const [details, setDetails] = useState<ProductDetails>(EMPTY_DETAILS)
 
   useEffect(() => {
     fetch('/api/categories')
@@ -83,6 +86,7 @@ export default function NewProductPage() {
           imageUrl: form.imageUrl.trim() || null,
           cropTypeId: form.cropTypeId && form.cropTypeId !== 'none' ? Number(form.cropTypeId) : null,
           notACrop: form.cropTypeId === 'none',
+          ...detailsBody(details),
         }),
       })
       const data = await res.json()
@@ -180,6 +184,8 @@ export default function NewProductPage() {
           value={form.cropTypeId}
           onChange={(v) => setForm((prev) => ({ ...prev, cropTypeId: v }))}
         />
+
+        <ProductDetailsFields value={details} unit={form.unit} onChange={setDetails} />
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Product Photo <span className="text-gray-500">(optional)</span></label>
