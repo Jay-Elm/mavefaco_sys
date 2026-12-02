@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { HarvestBoardRow } from "@/lib/planting";
 
 const ROWS_SHOWN = 5;
@@ -6,7 +9,9 @@ const ROWS_SHOWN = 5;
  * Classes per part. "glass" is for laying the board over the hero photo from
  * xl up: a 33% tint, blurred so the photo shows through, white text, and
  * tighter spacing so it ends well above the farmer in the photo. Below xl it
- * is the solid board, since the photo sits above it there.
+ * is a solid cream board: there it sits on the dark hero below the photo,
+ * where the faint "field" tint of the solid look would leave dark text on
+ * a dark background.
  */
 const SOLID = {
   card: "bg-field text-soil shadow-card",
@@ -26,7 +31,7 @@ const SOLID = {
 const LOOK = {
   solid: SOLID,
   glass: {
-    card: `${SOLID.card} xl:bg-soil/[.33] xl:text-white xl:backdrop-blur-md xl:border xl:border-white/20 xl:shadow-none`,
+    card: `bg-background text-soil shadow-card xl:bg-soil/[.33] xl:text-white xl:backdrop-blur-md xl:border xl:border-white/20 xl:shadow-none`,
     header: `${SOLID.header} xl:px-5 xl:py-3 xl:flex-nowrap`,
     title: `${SOLID.title} xl:text-2xl`,
     date: `${SOLID.date} xl:text-xs`,
@@ -74,8 +79,9 @@ export default function HarvestBoard({
   rows?: number;
 }) {
   const c = LOOK[look];
-  const shown = thisWeek.slice(0, rows);
-  const more = thisWeek.length - shown.length;
+  const [open, setOpen] = useState(false);
+  const shown = open ? thisWeek : thisWeek.slice(0, rows);
+  const more = thisWeek.length - Math.min(rows, thisWeek.length);
 
   return (
     <section aria-labelledby="harvest-board-title" className={`${c.card} rounded-card overflow-hidden`}>
@@ -94,7 +100,8 @@ export default function HarvestBoard({
             <li
               key={row.crop}
               className={`board-row flex items-baseline gap-3 border-b border-dashed last:border-b-0 ${c.rule} ${c.row}`}
-              style={{ "--i": i } as React.CSSProperties}
+              // Rows opened with "more crops" come in one after another too.
+              style={{ "--i": i < rows ? i : i - rows } as React.CSSProperties}
             >
               <span className={`font-display font-bold leading-none ${c.crop}`}>{row.crop}</span>
               <span className="flex-1" aria-hidden="true" />
@@ -105,7 +112,18 @@ export default function HarvestBoard({
               </span>
             </li>
           ))}
-          {more > 0 && <li className={`text-sm ${c.more} ${c.muted}`}>and {plural(more, "more crop", "more crops")}</li>}
+          {more > 0 && (
+            <li className={`text-sm ${c.more}`}>
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-expanded={open}
+                className={`underline underline-offset-2 hover:no-underline ${c.muted}`}
+              >
+                {open ? "Show fewer" : `and ${plural(more, "more crop", "more crops")}`}
+              </button>
+            </li>
+          )}
         </ul>
       )}
 

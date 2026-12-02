@@ -28,6 +28,14 @@
   --shadow-card: 0 1px 2px rgb(43 38 34 / 0.06), 0 2px 8px rgb(43 38 34 / 0.05);
 }
 
+/* No rubber-band bounce past the page's edges. Edge on Windows lets a
+   touchpad or touch screen drag the whole page up, down and sideways past
+   its ends (elastic overscroll); other browsers don't by default. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
 /* Cream with a fine, beach-sand grain (an SVG noise tile, ~1.6 KB). */
 body {
   background-color: var(--background);
