@@ -1,17 +1,21 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
-import ProductCard from '@/components/ProductCard'
+import { Suspense } from 'react'
+import ProductGrid from '@/components/ProductGrid'
+import ProductFilters from '@/components/ProductFilters'
 import { ShieldCheck, ShieldAlert, CalendarDays, Package, ArrowLeft, Star, MapPin } from 'lucide-react'
 import { redirectRoles } from '@/lib/serverSession'
 import MessageFarmerLink from '@/components/MessageFarmerLink'
-import { withComingSoon } from '@/lib/comingSoon'
+import { parseStoreFilters, storeProductsPage } from '@/lib/storeProducts'
 import { memberSince, publicFarmer } from '@/lib/farmers'
 
 export default async function SellerPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ categoryId?: string; search?: string; minPrice?: string; maxPrice?: string }>
 }) {
   // The storefront is for shoppers; staff and farmers work from their dashboards.
   await redirectRoles(['admin', 'manager', 'farmer'])
@@ -26,25 +30,24 @@ export default async function SellerPage({
       name: true,
       verified: true,
       createdAt: true,
-      products: {
-        where: { approved: true, archivedAt: null },
-        include: {
-          category: true,
-          farmer: { select: { id: true, name: true } },
-          reviews: { select: { rating: true } },
-        },
-        orderBy: { createdAt: 'desc' },
-      },
     },
   })
 
   if (!farmer) notFound()
-  const profile = await publicFarmer(farmer.id)
-
-  const allRatings = farmer.products.flatMap((p) => p.reviews.map((r) => r.rating))
-  const avgRating = allRatings.length
-    ? allRatings.reduce((s, r) => s + r, 0) / allRatings.length
-    : null
+  const live = { farmerId: farmer.id, approved: true, archivedAt: null }
+  // The same search, category, price and card size as All Products, over
+  // this farmer's listings only, a page at a time.
+  const sp = await searchParams
+  const filters = { ...parseStoreFilters((k) => sp[k as keyof typeof sp]), farmerId: farmer.id }
+  const [profile, listed, ratings, categories, page] = await Promise.all([
+    publicFarmer(farmer.id),
+    prisma.product.count({ where: live }),
+    prisma.review.aggregate({ where: { product: live }, _avg: { rating: true }, _count: true }),
+    // Only the categories this farmer sells in.
+    prisma.category.findMany({ where: { products: { some: live } }, orderBy: { name: 'asc' } }),
+    storeProductsPage(filters, 0),
+  ])
+  const avgRating = ratings._count ? ratings._avg.rating : null
 
 
   return (
@@ -79,12 +82,12 @@ export default async function SellerPage({
           <div className="flex items-center gap-x-5 gap-y-1 mt-3 text-sm text-gray-600 flex-wrap">
             <span className="flex items-center gap-1.5 tabular">
               <Package size={14} aria-hidden="true" />
-              {farmer.products.length} product{farmer.products.length !== 1 ? 's' : ''} listed
+              {listed} product{listed !== 1 ? 's' : ''} listed
             </span>
-            {avgRating !== null && (
+            {avgRating != null && (
               <span className="flex items-center gap-1.5 tabular">
                 <Star size={14} aria-hidden="true" className="fill-calamansi text-calamansi" />
-                {avgRating.toFixed(1)} average from {allRatings.length} review{allRatings.length !== 1 ? 's' : ''}
+                {avgRating.toFixed(1)} average from {ratings._count} review{ratings._count !== 1 ? 's' : ''}
               </span>
             )}
             <span className="flex items-center gap-1.5">
@@ -119,14 +122,23 @@ export default async function SellerPage({
 
       <h2 className="font-display text-4xl font-bold mb-6">Their products</h2>
 
-      {farmer.products.length === 0 ? (
+      {listed === 0 ? (
         <p className="text-gray-600">This farmer has no products listed right now.</p>
       ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          {(await withComingSoon(farmer.products)).map((product) => (
-            <ProductCard key={product.id} product={{ ...product, price: Number(product.price) }} />
-          ))}
-        </div>
+        <>
+          <Suspense>
+            <ProductFilters categories={categories} basePath={`/sellers/${farmer.id}`} />
+          </Suspense>
+          {page.products.length === 0 ? (
+            <div className="rounded-card border border-dashed border-gray-300 px-6 py-14 max-w-xl">
+              <p className="font-display text-3xl font-bold">No products match</p>
+              <p className="mt-2 text-gray-600">Try another search, a different category or a wider price range.</p>
+            </div>
+          ) : (
+            // A new search or filter starts the list again from the first page.
+            <ProductGrid key={JSON.stringify(filters)} products={page.products} total={page.total} filters={filters} />
+          )}
+        </>
       )}
     </div>
   )

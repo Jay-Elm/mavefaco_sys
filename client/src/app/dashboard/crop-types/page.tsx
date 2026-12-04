@@ -8,6 +8,7 @@ import type { CropType } from '@/components/cropDisplay'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import { CROP_CATEGORIES, byCategory } from '@/lib/cropCategories'
 import { searchCrops } from '@/lib/cropKeywords'
+import Pager, { usePaged } from '@/components/Pager'
 
 type Row = CropType & { _count: { plantings: number; products: number } }
 type Form = { name: string; category: string; daysToHarvestMin: string; daysToHarvestMax: string; aliases: string; source: string }
@@ -61,6 +62,8 @@ export default function CropTypesPage() {
     const inCategory = rows.filter((r) => category === 'all' || r.category === category)
     return query.trim() ? searchCrops(query, inCategory).map((x) => x.crop) : byCategory(inCategory)
   }, [rows, query, category])
+  // A page at a time; a new search or category starts again from page 1.
+  const { pageItems, pager } = usePaged(shown, JSON.stringify([query, category]))
 
   const request = (path: string, method: string, body?: unknown) =>
     fetch(path, {
@@ -222,8 +225,9 @@ export default function CropTypesPage() {
             <tbody className="divide-y divide-gray-100">
               {shown.length === 0 ? (
                 <tr><td colSpan={6} className="text-center py-12 text-gray-500"><Sprout size={32} className="mx-auto mb-2" />No crops match</td></tr>
-              ) : shown.map((r, i) => {
-                const heading = !query.trim() && r.category !== shown[i - 1]?.category
+              ) : pageItems.map((r, i) => {
+                // Each page starts with its category's heading.
+                const heading = !query.trim() && r.category !== pageItems[i - 1]?.category
                 return (
                   <React.Fragment key={r.id}>
                     {heading && (
@@ -282,6 +286,7 @@ export default function CropTypesPage() {
           </table>
         </div>
       </div>
+      <Pager {...pager} noun="crops" />
     </div>
   )
 }

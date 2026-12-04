@@ -9,6 +9,7 @@ import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type PaymentStatus } from '@/lib/payment'
 import { periodOptions, phMonthKey } from '@/lib/period'
 import { nextOrderStatuses, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
+import Pager, { usePaged } from '@/components/Pager'
 
 interface OrderRow {
   id: number
@@ -115,6 +116,8 @@ export default function OrdersPage() {
 
     return list
   }, [orders, search, filterStatus, filterPeriod, sortKey, sortDir])
+  // A page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems, pager } = usePaged(displayed, JSON.stringify([search, filterStatus, filterPeriod, sortKey, sortDir]))
 
   const periods = useMemo(() => periodOptions(orders.map((o) => phMonthKey(new Date(o.createdAt)))), [orders])
 
@@ -270,7 +273,7 @@ export default function OrdersPage() {
                 </td>
               </tr>
             ) : (
-              displayed.map((order) => (
+              pageItems.map((order) => (
                 <React.Fragment key={order.id}>
                   {updateError?.id === order.id && (
                     <tr className="bg-red-50">
@@ -374,6 +377,7 @@ export default function OrdersPage() {
         </table>
         </div>
       </div>
+      <Pager {...pager} noun="orders" />
     </div>
   )
 }

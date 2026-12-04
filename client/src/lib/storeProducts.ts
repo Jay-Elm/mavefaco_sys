@@ -7,6 +7,8 @@ export const STORE_PAGE_SIZE = 24;
 
 export interface StoreFilters {
   categoryId: number | null;
+  /** One farmer's listings (their page under /sellers). */
+  farmerId: number | null;
   search: string | null;
   minPrice: number | null;
   maxPrice: number | null;
@@ -18,12 +20,14 @@ const num = (v: string | null | undefined) => {
   return Number.isFinite(n) ? n : null;
 };
 
-/** The All Products filters from the address bar (or the Load more request). */
+/** The All Products (or a farmer's page) filters from the address bar or the Load more request. */
 export function parseStoreFilters(get: (key: string) => string | null | undefined): StoreFilters {
   const categoryId = num(get("categoryId"));
+  const farmerId = num(get("farmerId"));
   const search = get("search")?.trim() || null;
   return {
     categoryId: categoryId !== null && Number.isInteger(categoryId) ? categoryId : null,
+    farmerId: farmerId !== null && Number.isInteger(farmerId) ? farmerId : null,
     search: search ? search.slice(0, 100) : null,
     minPrice: num(get("minPrice")),
     maxPrice: num(get("maxPrice")),
@@ -35,6 +39,7 @@ function storeWhere(f: StoreFilters): Prisma.ProductWhereInput {
     approved: true,
     archivedAt: null,
     ...(f.categoryId !== null && { categoryId: f.categoryId }),
+    ...(f.farmerId !== null && { farmerId: f.farmerId }),
     ...(f.search && { name: { contains: f.search, mode: "insensitive" } }),
     ...((f.minPrice !== null || f.maxPrice !== null) && {
       price: {

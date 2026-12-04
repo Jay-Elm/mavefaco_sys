@@ -11,9 +11,11 @@ interface Category {
 
 interface Props {
   categories: Category[]
+  /** Where the filters lead: All Products, or one farmer's page. */
+  basePath?: string
 }
 
-export default function ProductFilters({ categories }: Props) {
+export default function ProductFilters({ categories, basePath = '/products' }: Props) {
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -39,9 +41,9 @@ export default function ProductFilters({ categories }: Props) {
       const params = new URLSearchParams()
       Object.entries(merged).forEach(([k, v]) => { if (v) params.set(k, v) })
       const qs = params.toString()
-      return qs ? `/products?${qs}` : '/products'
+      return qs ? `${basePath}?${qs}` : basePath
     },
-    [searchParams],
+    [searchParams, basePath],
   )
 
   function handleSearchSubmit(e: React.FormEvent) {
@@ -62,7 +64,7 @@ export default function ProductFilters({ categories }: Props) {
     setSearch('')
     setMinPrice('')
     setMaxPrice('')
-    router.push('/products')
+    router.push(basePath)
   }
 
   return (

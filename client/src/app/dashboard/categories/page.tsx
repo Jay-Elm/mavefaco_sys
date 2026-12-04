@@ -6,6 +6,7 @@ import { Loader2, Tag, Trash2, Plus, AlertCircle, Search, ChevronUp, ChevronDown
 import { downloadCSV } from '@/lib/csv'
 import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
+import Pager, { usePaged } from '@/components/Pager'
 
 interface Category {
   id: number
@@ -73,6 +74,8 @@ export default function CategoriesPage() {
 
     return list
   }, [categories, search, sortKey, sortDir])
+  // A page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems, pager } = usePaged(displayed, JSON.stringify([search, sortKey, sortDir]))
 
   function toggleSort(key: SortKey) {
     if (sortKey === key) setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
@@ -245,7 +248,7 @@ export default function CategoriesPage() {
                 </td>
               </tr>
             ) : (
-              displayed.map((cat) => (
+              pageItems.map((cat) => (
                 <tr key={cat.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-5 py-3 font-medium text-soil">{cat.name}</td>
                   <td className="px-5 py-3 text-center text-gray-600">{cat._count.products}</td>
@@ -273,6 +276,7 @@ export default function CategoriesPage() {
         </table>
         </div>
       </div>
+      <Pager {...pager} noun="categories" />
     </div>
   )
 }

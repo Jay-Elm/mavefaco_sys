@@ -34,6 +34,20 @@ describe("GET /api/products/browse (All Products, Load more)", () => {
     expect(first.body.products[0].farmer).toEqual({ id: farmer.id, name: farmer.name });
   });
 
+  it("lists one farmer's products for their page, with the other filters", async () => {
+    const mario = await createUser({ role: "farmer" });
+    const lito = await createUser({ role: "farmer" });
+    await createProduct(mario.id, { name: "Mario Tomato", price: 40 });
+    await createProduct(mario.id, { name: "Mario Okra", price: 60 });
+    await createProduct(lito.id, { name: "Lito Tomato", price: 40 });
+
+    const all = await browse(`skip=0&farmerId=${mario.id}`);
+    expect(all.body.total).toBe(2);
+    expect(all.body.products.map((p) => p.name).sort()).toEqual(["Mario Okra", "Mario Tomato"]);
+    const tomatoes = await browse(`skip=0&farmerId=${mario.id}&search=tomato`);
+    expect(tomatoes.body.products.map((p) => p.name)).toEqual(["Mario Tomato"]);
+  });
+
   it("keeps the page's filters", async () => {
     const farmer = await createUser({ role: "farmer" });
     await createProduct(farmer.id, { name: "Red Tomato", price: 40 });

@@ -14,6 +14,7 @@ import { CopyButton, QrViewer } from '@/components/PayHelpers'
 import ExpectedDateBox from '@/components/ExpectedDateBox'
 import { fmtExpected } from '@/lib/orderUpdates'
 import { handsOver, nextOrderStatuses, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
+import Pager, { usePaged } from '@/components/Pager'
 
 interface OrderRow {
   id: number
@@ -116,6 +117,8 @@ export default function FarmerOrdersPage() {
       }
     })
   }, [orders, search, status, sort])
+  // A page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems, pager } = usePaged(displayed, JSON.stringify([search, status, sort]))
   const counts = useMemo(() => {
     const c: Record<string, number> = {}
     for (const o of orders) c[o.status] = (c[o.status] ?? 0) + 1
@@ -290,7 +293,7 @@ export default function FarmerOrdersPage() {
                 <td colSpan={7} className="text-center py-12 text-gray-500">No orders match these filters</td>
               </tr>
             ) : (
-              displayed.map((order) => {
+              pageItems.map((order) => {
                 const isOpen = expanded === order.id
                 return (
                 <React.Fragment key={order.id}>
@@ -539,6 +542,7 @@ export default function FarmerOrdersPage() {
         </table>
         </div>
       </div>
+      <Pager {...pager} noun="orders" />
     </div>
   )
 }

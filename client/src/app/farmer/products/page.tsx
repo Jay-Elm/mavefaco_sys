@@ -10,6 +10,7 @@ import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import ListToolbar from '@/components/ListToolbar'
 import StockQuickEdit from '@/components/StockQuickEdit'
+import Pager, { usePaged } from '@/components/Pager'
 
 interface ProductRow {
   id: number
@@ -94,6 +95,8 @@ export default function FarmerProductsPage() {
       }
     })
   }, [products, search, status, stockFilter, category, sort])
+  // A page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems, pager } = usePaged(displayed, JSON.stringify([search, status, stockFilter, category, sort]))
   const filtered = search.trim() !== '' || status !== 'all' || stockFilter !== 'all' || category !== ''
 
   useEffect(() => {
@@ -306,7 +309,7 @@ export default function FarmerProductsPage() {
                 <td colSpan={6} className="text-center py-12 text-gray-500">No products match these filters</td>
               </tr>
             ) : (
-              displayed.map((p) => (
+              pageItems.map((p) => (
                 <React.Fragment key={p.id}>
                   <tr className="hover:bg-gray-50 transition-colors">
                     <td className="px-5 py-3">
@@ -393,6 +396,7 @@ export default function FarmerProductsPage() {
         </table>
         </div>
       </div>
+      <Pager {...pager} noun="products" />
     </div>
   )
 }

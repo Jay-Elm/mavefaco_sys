@@ -14,6 +14,7 @@ import SuspendListingModal, { type SuspendResult } from '@/components/SuspendLis
 import { suspensionDeadline } from '@/validators/productSuspension'
 import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
+import Pager, { usePaged } from '@/components/Pager'
 
 interface ProductRow {
   id: number
@@ -132,6 +133,8 @@ export default function DashboardProductsPage() {
 
     return list
   }, [source, search, filterCategory, filterStatus, filterCrop, sortKey, sortDir])
+  // A page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems, pager } = usePaged(displayed, JSON.stringify([source.length === 0, search, filterCategory, filterStatus, filterCrop, sortKey, sortDir]))
 
   // The crop list, for linking listings to the crops they sell.
   useEffect(() => {
@@ -392,7 +395,7 @@ export default function DashboardProductsPage() {
                 </td>
               </tr>
             ) : (
-              displayed.map((p) => (
+              pageItems.map((p) => (
                 <React.Fragment key={p.id}>
                   <tr className="hover:bg-gray-50 transition-colors">
                     <td className="px-5 py-3">
@@ -532,6 +535,7 @@ export default function DashboardProductsPage() {
         </table>
         </div>
       </div>
+      <Pager {...pager} noun="products" />
 
       {suspending && token && (
         <SuspendListingModal

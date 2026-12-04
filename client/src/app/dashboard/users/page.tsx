@@ -14,6 +14,7 @@ import { useDialog } from '@/contexts/DialogContext'
 import IdReviewPanel from '@/components/idVerification/IdReviewPanel'
 import PasswordInput from '@/components/PasswordInput'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
+import Pager, { usePaged } from '@/components/Pager'
 
 interface UserRow {
   id: number
@@ -108,6 +109,8 @@ export default function UsersPage() {
 
     return list
   }, [users, search, filterRole, filterStatus, sortKey, sortDir])
+  // A page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems, pager } = usePaged(displayed, JSON.stringify([search, filterRole, filterStatus, sortKey, sortDir]))
 
   function toggleSort(key: SortKey) {
     if (sortKey === key) setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'))
@@ -357,7 +360,7 @@ export default function UsersPage() {
                 </td>
               </tr>
             ) : (
-              displayed.map((u) => (
+              pageItems.map((u) => (
                 <React.Fragment key={u.id}>
                   <tr className={`transition-colors ${u.suspended ? 'bg-red-50/40' : 'hover:bg-gray-50'}`}>
 
@@ -557,6 +560,7 @@ export default function UsersPage() {
           </tbody>
         </table>
       </div>
+      <Pager {...pager} noun="users" />
 
       <p className="mt-4 text-xs text-gray-500">
         Hover action icons to see labels. Accounts with active orders cannot be deleted — suspend them instead.

@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { Loader2, ScrollText, Search, Download } from 'lucide-react'
 import { downloadCSV } from '@/lib/csv'
+import Pager, { usePaged } from '@/components/Pager'
 
 interface AuditLog {
   id: number
@@ -85,6 +86,8 @@ export default function AuditLogsPage() {
       return true
     })
   }, [logs, search, filterAction, filterEntity])
+  // A page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems, pager } = usePaged(filtered, JSON.stringify([search, filterAction, filterEntity]))
 
   if (loading) {
     return (
@@ -186,7 +189,7 @@ export default function AuditLogsPage() {
                 </td>
               </tr>
             ) : (
-              filtered.map((log) => (
+              pageItems.map((log) => (
                 <tr key={log.id} className="hover:bg-gray-50 transition-colors">
                   <td className="px-5 py-3">
                     <span
@@ -215,6 +218,7 @@ export default function AuditLogsPage() {
         </table>
         </div>
       </div>
+      <Pager {...pager} noun="entries" />
 
       {hasMore && (
         <div className="flex justify-center mt-4">

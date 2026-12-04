@@ -9,6 +9,7 @@ import { LOG_TYPES, STATUS_STYLES, fmtDate, fmtKg, fmtPesos, fmtWindow, planting
 import { bestAmount, expectedIncomeTotal } from '@/lib/income'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import ListToolbar from '@/components/ListToolbar'
+import Pager, { usePaged } from '@/components/Pager'
 
 type Row = Planting & {
   _count: { logs: number }
@@ -84,6 +85,8 @@ export default function CropsPage() {
       }),
     }
   }, [plantings, search, show, crop, sort])
+  // Past seasons a page at a time; a new search, filter or sort starts again from page 1.
+  const { pageItems: historyPage, pager } = usePaged(history, JSON.stringify([search, show, crop, sort]))
   const shownCount = growing.length + history.length
   const income = useMemo(() => expectedIncomeTotal(plantings), [plantings])
   const filtered = search.trim() !== '' || show !== 'all' || crop !== ''
@@ -210,7 +213,7 @@ export default function CropsPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
-                      {history.map((p) => (
+                      {historyPage.map((p) => (
                         <tr key={p.id} className="hover:bg-gray-50">
                           <td className="px-4 py-3 font-medium text-soil">{p.cropType.name}</td>
                           <td className="px-4 py-3 text-gray-600">{fmtDate(p.plantedOn)}</td>
@@ -232,6 +235,7 @@ export default function CropsPage() {
                   </table>
                 </div>
               </div>
+              <Pager {...pager} noun="past seasons" />
             </section>
           )}
         </>
