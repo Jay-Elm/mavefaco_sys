@@ -95,9 +95,11 @@ export default function Navbar() {
   const mobileLinkCls = 'flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/10 transition-colors text-base font-medium w-full'
 
   const isFarmer = user?.role === 'farmer'
+  const isCustomer = user?.role === 'customer'
   // Customers have no sidebar, so their badges (updated orders, unread
-  // messages) show here: a dot on the account menu, counts inside it.
-  const badges = useNavBadges(user?.role === 'customer')
+  // messages) show here: on the icons beside the cart (wide screens) and in
+  // the phone menu, with a dot on its button.
+  const badges = useNavBadges(isCustomer)
 
   // Everything about the signed-in person's own account, in one menu.
   const accountLinks =
@@ -165,6 +167,29 @@ export default function Navbar() {
             )}
 
             <div className="ml-auto flex items-center gap-1">
+              {/* A customer's orders, messages and profile sit beside the cart,
+                  with their counts; the name menu keeps only Log out. */}
+              {isCustomer && accountLinks.map(({ href, label, icon: Icon }) => {
+                const count = badges[href] ?? 0
+                const here = pathname.startsWith(href)
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    title={label}
+                    aria-label={count ? `${label}, ${count} new` : label}
+                    aria-current={here ? 'page' : undefined}
+                    className={`relative p-2 rounded-lg hover:bg-white/10 transition-colors ${here ? 'bg-white/10' : ''}`}
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                    {count > 0 && (
+                      <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[11px] font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center leading-none tabular">
+                        {count > 9 ? '9+' : count}
+                      </span>
+                    )}
+                  </Link>
+                )
+              })}
               {canShop && (
                 <Link href="/cart" className="relative p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label={cartLabel}>
                   <ShoppingCart size={20} aria-hidden="true" />
@@ -181,8 +206,9 @@ export default function Navbar() {
                     aria-haspopup="menu"
                     className={`${linkCls} ml-1 relative`}
                   >
-                    <MenuDot badges={badges} />
-                    <UserCircle size={18} aria-hidden="true" />
+                    {!isCustomer && <MenuDot badges={badges} />}
+                    {/* A customer's Profile icon is already beside the cart. */}
+                    {!isCustomer && <UserCircle size={18} aria-hidden="true" />}
                     <span className="flex flex-col items-start leading-tight min-w-0">
                       <span className="max-w-[160px] truncate">{user?.name}</span>
                       {roleLabel && <span className="text-[11px] font-normal text-white/65">{roleLabel}</span>}
@@ -191,13 +217,13 @@ export default function Navbar() {
                   </button>
                   {menuOpen && (
                     <div role="menu" className="absolute right-0 top-full mt-2 w-56 bg-white text-soil rounded-card shadow-card border border-gray-200 py-1.5">
-                      {accountLinks.map(({ href, label, icon: Icon }) => (
+                      {!isCustomer && accountLinks.map(({ href, label, icon: Icon }) => (
                         <Link key={href} href={href} role="menuitem" className="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-field">
                           <Icon size={16} className="text-gray-500" aria-hidden="true" />{label}
                           <NavBadge count={badges[href]} />
                         </Link>
                       ))}
-                      {accountLinks.length > 0 && <div className="my-1.5 border-t border-gray-100" />}
+                      {!isCustomer && accountLinks.length > 0 && <div className="my-1.5 border-t border-gray-100" />}
                       <button
                         type="button"
                         role="menuitem"

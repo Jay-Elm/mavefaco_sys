@@ -27,7 +27,7 @@ type Mode = 'cart' | 'buy'
 
 export default function AddToCartButton({ product }: Props) {
   const { isAuthenticated, user } = useAuth()
-  const { addItem, items, clearCart } = useCart()
+  const { addItem } = useCart()
   const router = useRouter()
 
   const step = unitStep(product.unit)
@@ -35,14 +35,12 @@ export default function AddToCartButton({ product }: Props) {
   // The least they can buy: the farmer's minimum order, or one step.
   const minQty = minBuyable(product.unit, product.minOrder)
   const [showModal, setShowModal] = useState(false)
-  const [showConflict, setShowConflict] = useState(false)
   const [quantity, setQuantity] = useState(minQty)
   // What's in the box while typing; snapped to a step when it loses focus.
   const [qtyText, setQtyText] = useState<string | null>(null)
   const [pendingMode, setPendingMode] = useState<Mode>('cart')
   const [cartFlash, setCartFlash] = useState(false)
 
-  const cartFarmerName = items.length > 0 ? items[0].farmerName : null
   const subtotal = product.price * quantity
 
   function openModal(mode: Mode) {
@@ -50,13 +48,11 @@ export default function AddToCartButton({ product }: Props) {
     setQuantity(minQty)
     setQtyText(null)
     setPendingMode(mode)
-    setShowConflict(false)
     setShowModal(true)
   }
 
   function closeModal() {
     setShowModal(false)
-    setShowConflict(false)
   }
 
   function changeQty(delta: number) {
@@ -77,7 +73,7 @@ export default function AddToCartButton({ product }: Props) {
   }
 
   function doAdd(qty: number) {
-    return addItem({
+    addItem({
       productId: product.id,
       name: product.name,
       price: product.price,
@@ -91,26 +87,11 @@ export default function AddToCartButton({ product }: Props) {
   }
 
   function handleConfirm(mode: Mode) {
-    const result = doAdd(quantity)
-    if (result === 'conflict') {
-      setShowConflict(true)
-      return
-    }
-    closeModal()
-    if (mode === 'buy') {
-      router.push('/cart')
-    } else {
-      setCartFlash(true)
-      setTimeout(() => setCartFlash(false), 2000)
-    }
-  }
-
-  function handleReplaceAndConfirm() {
-    clearCart()
     doAdd(quantity)
     closeModal()
-    if (pendingMode === 'buy') {
-      router.push('/cart')
+    if (mode === 'buy') {
+      // Straight to this farmer's cart (each farmer's cart is its own tab).
+      router.push(`/cart?farmer=${product.farmerId}`)
     } else {
       setCartFlash(true)
       setTimeout(() => setCartFlash(false), 2000)
@@ -187,32 +168,6 @@ export default function AddToCartButton({ product }: Props) {
               </button>
             </div>
 
-            {showConflict ? (
-              <div className="space-y-4">
-                <div className="border border-amber-300 bg-amber-50 rounded-lg p-4 space-y-1.5">
-                  <p className="text-amber-800 font-medium text-sm">
-                    Cart has items from <strong>{cartFarmerName}</strong>
-                  </p>
-                  <p className="text-amber-700 text-xs leading-relaxed">
-                    Each order can only contain products from one farmer. Clear your cart to add this item instead?
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={handleReplaceAndConfirm}
-                    className="btn btn-primary flex-1"
-                  >
-                    Clear &amp; Continue
-                  </button>
-                  <button
-                    onClick={closeModal}
-                    className="btn flex-1 border-gray-300 text-gray-700 hover:border-gray-400"
-                  >
-                    Keep Cart
-                  </button>
-                </div>
-              </div>
-            ) : (
               <>
                 {/* Quantity selector */}
                 <div className="flex flex-col items-center gap-2">
@@ -274,7 +229,6 @@ export default function AddToCartButton({ product }: Props) {
                   </button>
                 )}
               </>
-            )}
           </div>
         </div>
       )}

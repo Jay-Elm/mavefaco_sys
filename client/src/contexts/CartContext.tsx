@@ -26,13 +26,13 @@ interface StockRefreshResult {
 interface CartContextType {
   items: CartItem[]
   cartReady: boolean
-  addItem: (product: Omit<CartItem, 'quantity'>, qty?: number) => 'ok' | 'conflict'
+  addItem: (product: Omit<CartItem, 'quantity'>, qty?: number) => void
   removeItem: (productId: number) => void
   updateQuantity: (productId: number, quantity: number) => void
-  clearCart: () => void
+  /** Empties one farmer's cart (after its order is placed, or on request). */
+  clearFarmer: (farmerId: number) => void
   refreshStock: () => Promise<StockRefreshResult>
   totalItems: number
-  totalAmount: number
 }
 
 const CartContext = createContext<CartContextType | null>(null)
@@ -76,11 +76,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(cartKey, JSON.stringify(items))
   }, [items, loaded, cartKey])
 
-  function addItem(product: Omit<CartItem, 'quantity'>, qty: number = 1): 'ok' | 'conflict' {
-    const existingFarmerId = items.length > 0 ? (items[0].farmerId ?? null) : null
-    if (existingFarmerId !== null && existingFarmerId !== product.farmerId) {
-      return 'conflict'
-    }
+  // Products from several farmers may sit in the cart at once; the cart page
+  // shows one tab per farmer, and each is checked out as its own order.
+  function addItem(product: Omit<CartItem, 'quantity'>, qty: number = 1) {
     setItems(prev => {
       const existing = prev.find(i => i.productId === product.productId)
       if (existing) {
@@ -93,7 +91,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const quantity = snapQuantity(qty, product.stock, product.unit, product.minOrder)
       return quantity === null ? prev : [...prev, { ...product, quantity }]
     })
-    return 'ok'
   }
 
   function removeItem(productId: number) {
@@ -105,8 +102,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems(prev => prev.map(i => (i.productId === productId ? { ...i, quantity } : i)))
   }
 
-  function clearCart() {
-    setItems([])
+  function clearFarmer(farmerId: number) {
+    setItems(prev => prev.filter(i => i.farmerId !== farmerId))
   }
 
   async function refreshStock(): Promise<StockRefreshResult> {
@@ -151,10 +148,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // How many different products, for the cart badge: quantities can't be
   // added up across units (2.5 kg + 3 pieces is not 5.5 of anything).
   const totalItems = items.length
-  const totalAmount = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
 
   return (
-    <CartContext.Provider value={{ items, cartReady: loaded, addItem, removeItem, updateQuantity, clearCart, refreshStock, totalItems, totalAmount }}>
+    <CartContext.Provider value={{ items, cartReady: loaded, addItem, removeItem, updateQuantity, clearFarmer, refreshStock, totalItems }}>
       {children}
     </CartContext.Provider>
   )

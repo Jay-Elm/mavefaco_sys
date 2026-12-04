@@ -91,10 +91,12 @@ test.describe.serial("GCash order, paid and shipped", () => {
   test("the customer sees it paid and shipped", async ({ page }) => {
     await signIn(page, SEED.customer.email);
     // The account menu counts the updated order and the farmer's update messages.
+    // My Orders, Messages and Profile sit beside the cart; the name menu has only Log out.
+    await expect(page.getByRole("link", { name: "My Orders, 1 new" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Messages, 4 new" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Profile" })).toBeVisible();
     await page.getByRole("button", { name: SEED.customer.name }).click();
-    const menu = page.getByRole("menu");
-    await expect(menu.getByRole("menuitem", { name: /My Orders/ }).getByLabel("1 new")).toBeVisible();
-    await expect(menu.getByRole("menuitem", { name: /Messages/ }).getByLabel("4 new")).toBeVisible();
+    await expect(page.getByRole("menu").getByRole("menuitem")).toHaveText(["Log out"]);
 
     await page.goto("/customer/orders");
     await expect(page.getByText("Ready for pickup", { exact: true })).toBeVisible();
@@ -167,5 +169,40 @@ test.describe.serial("Checkout limits", () => {
     // Newest first.
     await page.getByRole("button", { name: /Order #\d+/ }).first().click();
     await expect(page.getByText("Delivery, Tabaco City")).toBeVisible();
+  });
+
+  test("products from two farmers wait in two carts, each placed on its own", async ({ page }) => {
+    await signInBySession(page, SEED.customer.email);
+    await addToCart(page, SEED.product);
+    await addToCart(page, SEED.productNoGcash);
+
+    await page.goto("/cart");
+    const tabs = page.getByRole("tab");
+    await expect(tabs).toHaveCount(2);
+    await expect(tabs.nth(0)).toContainText(`Cart 1${SEED.farmer.name} (1)`);
+    await expect(tabs.nth(1)).toContainText(`Cart 2${SEED.farmerNoGcash.name} (1)`);
+
+    // The second cart holds only that farmer's product, and is ordered alone.
+    await tabs.nth(1).click();
+    await expect(page.getByText(`From ${SEED.farmerNoGcash.name}`)).toBeVisible();
+    await expect(page.getByText(SEED.product)).toHaveCount(0);
+    await page.getByRole("button", { name: "Place Order" }).click();
+
+    // The other farmer's cart stays, ready to check out next.
+    await expect(page.getByText(new RegExp(`Order #\\d+ from ${SEED.farmerNoGcash.name} was placed`))).toBeVisible();
+    await expect(tabs).toHaveCount(1);
+    await expect(tabs.first()).toContainText(SEED.farmer.name);
+    await expect(page.getByText(`From ${SEED.farmer.name}`)).toBeVisible();
+  });
+
+  test("Buy Now opens that farmer's cart", async ({ page }) => {
+    await signInBySession(page, SEED.customer.email);
+    await addToCart(page, SEED.product);
+    await page.goto("/products");
+    await page.getByRole("link", { name: SEED.productNoGcash }).first().click();
+    await page.getByRole("button", { name: "Buy Now" }).click();
+    await page.getByRole("dialog", { name: `Choose how much ${SEED.productNoGcash}` }).getByRole("button", { name: "Buy", exact: true }).click();
+    await expect(page).toHaveURL(/\/cart\?farmer=\d+/);
+    await expect(page.getByRole("tab", { selected: true })).toContainText(SEED.farmerNoGcash.name);
   });
 });

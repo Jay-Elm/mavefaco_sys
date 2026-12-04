@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo, Suspense } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import { Trash2, Plus, Minus, ShoppingCart, Package, ArrowLeft, Loader2, Wallet, MapPin, AlertTriangle, LogIn, UserPlus, X, Info } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { Trash2, Plus, Minus, ShoppingCart, Package, ArrowLeft, Loader2, Wallet, MapPin, AlertTriangle, LogIn, UserPlus, X, Info, CheckCircle2 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
 import { fmtQty, maxBuyable, minBuyable, unitStep } from '@/lib/units'
@@ -17,10 +17,38 @@ const DELIVERY_METHODS = [
   { value: 'delivery', label: 'Delivery' },
 ]
 
+// useSearchParams (?farmer= opens that farmer's cart) needs a Suspense boundary.
 export default function CartPage() {
+  return (
+    <Suspense fallback={<div className="flex justify-center py-20"><Loader2 size={28} className="animate-spin text-paddy" /></div>}>
+      <CartView />
+    </Suspense>
+  )
+}
+
+function CartView() {
   const { isAuthenticated, token } = useAuth()
-  const { items, cartReady, removeItem, updateQuantity, clearCart, refreshStock, totalAmount } = useCart()
+  const { items: allItems, cartReady, removeItem, updateQuantity, clearFarmer, refreshStock } = useCart()
   const router = useRouter()
+  const searchParams = useSearchParams()
+
+  // One cart per farmer, in the order they were first added: each is checked
+  // out as its own order, so the page shows one at a time, as tabs.
+  const carts = useMemo(() => {
+    const byFarmer = new Map<number, { farmerId: number; farmerName: string; items: typeof allItems }>()
+    for (const item of allItems) {
+      const cart = byFarmer.get(item.farmerId) ?? { farmerId: item.farmerId, farmerName: item.farmerName, items: [] }
+      cart.items.push(item)
+      byFarmer.set(item.farmerId, cart)
+    }
+    return [...byFarmer.values()]
+  }, [allItems])
+  const [chosenFarmer, setChosenFarmer] = useState<number | null>(() => Number(searchParams.get('farmer')) || null)
+  const active = carts.find(c => c.farmerId === chosenFarmer) ?? carts[0]
+  const items = useMemo(() => active?.items ?? [], [active])
+  const totalAmount = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
+  // Set after an order is placed while other carts remain.
+  const [placedNotice, setPlacedNotice] = useState<string | null>(null)
   const [placing, setPlacing] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [paymentMethod, setPaymentMethod] = useState('cod')
@@ -29,20 +57,21 @@ export default function CartPage() {
   const [checkingStock, setCheckingStock] = useState(false)
   const stockChecked = useRef(false)
   // GCash only when this farmer has set it up (null while checking).
-  const [gcashOk, setGcashOk] = useState<boolean | null>(null)
+  const [gcash, setGcash] = useState<{ farmerId: number; ok: boolean } | null>(null)
   const [location, setLocation] = useState<SavedLocation | null>(null)
   const [picking, setPicking] = useState(false)
-  const farmerId = items[0]?.farmerId
+  const farmerId = active?.farmerId
+  const gcashOk = gcash && gcash.farmerId === farmerId ? gcash.ok : null
 
   useEffect(() => {
     if (!token || !farmerId) return
     fetch(`/api/orders/options?farmerId=${farmerId}`, { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.json())
       .then(d => {
-        setGcashOk(Boolean(d.gcash))
+        setGcash({ farmerId, ok: Boolean(d.gcash) })
         if (!d.gcash) setPaymentMethod(m => (m === 'gcash' ? 'cod' : m))
       })
-      .catch(() => setGcashOk(false))
+      .catch(() => setGcash({ farmerId, ok: false }))
   }, [token, farmerId])
 
   useEffect(() => {
@@ -57,7 +86,7 @@ export default function CartPage() {
   const deliveryBlocked = deliveryMethod === 'delivery' && !(hasSpot && location?.deliveryTown)
 
   useEffect(() => {
-    if (!cartReady || stockChecked.current || items.length === 0) return
+    if (!cartReady || stockChecked.current || allItems.length === 0) return
     stockChecked.current = true
     setCheckingStock(true)
     refreshStock().then(({ removed, adjusted }) => {
@@ -67,16 +96,17 @@ export default function CartPage() {
       if (parts.length > 0) setStockWarning(parts.join(' '))
     }).finally(() => setCheckingStock(false))
     // refreshStock changes identity every render; stockChecked keeps this to one run.
-  }, [cartReady, items.length, refreshStock])
+  }, [cartReady, allItems.length, refreshStock])
 
   async function handleCheckout() {
     if (!isAuthenticated) {
       router.push('/login')
       return
     }
-    if (items.length === 0) return
+    if (!active || items.length === 0) return
 
     setPlacing(true)
+    setPlacedNotice(null)
     setError(null)
 
     try {
@@ -99,8 +129,16 @@ export default function CartPage() {
         return
       }
 
-      clearCart()
-      router.push('/customer/orders')
+      clearFarmer(active.farmerId)
+      // Other farmers' carts stay; go on to the next one instead of leaving.
+      if (carts.length > 1) {
+        setChosenFarmer(carts.find(c => c.farmerId !== active.farmerId)?.farmerId ?? null)
+        setPlacedNotice(`Order #${data.id} from ${active.farmerName} was placed.`)
+        setError(null)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else {
+        router.push('/customer/orders')
+      }
     } catch {
       setError('Network error. Please try again.')
     } finally {
@@ -144,7 +182,7 @@ export default function CartPage() {
     )
   }
 
-  if (items.length === 0) {
+  if (!active) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <ShoppingCart size={56} className="text-gray-300 mx-auto mb-4" />
@@ -169,12 +207,46 @@ export default function CartPage() {
           Your Cart
         </h1>
         <button
-          onClick={clearCart}
+          onClick={() => clearFarmer(active.farmerId)}
           className="text-sm text-red-500 hover:text-red-700 transition-colors"
         >
-          Clear cart
+          Clear this cart
         </button>
       </div>
+
+      {placedNotice && (
+        <div role="status" className="mb-6 flex items-start gap-3 bg-shoot/40 border border-paddy/30 text-paddy-deep text-sm rounded-lg px-4 py-3">
+          <CheckCircle2 size={16} className="flex-shrink-0 mt-0.5" />
+          <p>{placedNotice} <Link href="/customer/orders" className="font-semibold underline">See My Orders</Link></p>
+        </div>
+      )}
+
+      {/* One cart per farmer. Each is its own order, so it is checked out on its own. */}
+      <div role="tablist" aria-label="Carts by farmer" className="mb-6 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+        {carts.map((cart, i) => {
+          const selected = cart.farmerId === active.farmerId
+          return (
+            <button
+              key={cart.farmerId}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => { setChosenFarmer(cart.farmerId); setError(null) }}
+              className={`shrink-0 text-left rounded-lg border px-4 py-2 transition-colors ${
+                selected ? 'bg-paddy text-white border-paddy' : 'bg-white text-gray-700 border-gray-300 hover:border-paddy'
+              }`}
+            >
+              <span className={`block text-[11px] font-semibold uppercase tracking-wide ${selected ? 'text-white/80' : 'text-gray-500'}`}>Cart {i + 1}</span>
+              <span className="block text-sm font-semibold">{cart.farmerName} <span className="font-normal">({cart.items.length})</span></span>
+            </button>
+          )
+        })}
+      </div>
+      {carts.length > 1 && (
+        <p className="-mt-3 mb-6 text-xs text-gray-500 flex items-start gap-1">
+          <Info size={12} className="shrink-0 mt-0.5" /> Each farmer&apos;s cart is a separate order. Place one, then the next.
+        </p>
+      )}
 
       {checkingStock && (
         <div className="mb-4 text-sm text-gray-500 flex items-center gap-2">
@@ -256,7 +328,10 @@ export default function CartPage() {
         {/* Order summary */}
         <div className="lg:col-span-1">
           <div className="bg-white border border-gray-200 rounded-card p-4 sm:p-6 shadow-sm sticky top-6 space-y-5">
-            <h2 className="font-display text-lg font-bold text-soil">Order Summary</h2>
+            <div>
+              <h2 className="font-display text-lg font-bold text-soil">Order Summary</h2>
+              <p className="text-xs text-gray-500">From {active.farmerName}</p>
+            </div>
 
             <div className="space-y-2 text-sm text-gray-600">
               {items.map(item => (
