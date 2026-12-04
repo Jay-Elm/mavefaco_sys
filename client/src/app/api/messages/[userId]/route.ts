@@ -38,8 +38,16 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ user
       data: { read: true },
     });
 
+    // The other person's name, for the conversation's heading, even before
+    // they have written anything; only for someone this user may message.
+    const other = (await messageRefusal(actor, otherId))
+      ? null
+      : await prisma.user.findUnique({ where: { id: otherId }, select: { name: true } });
+
     // Photos are private: each comes with a short-lived view link.
-    return NextResponse.json(await withImageUrls(messages));
+    return NextResponse.json(await withImageUrls(messages), {
+      headers: other ? { "X-Other-Name": encodeURIComponent(other.name) } : undefined,
+    });
   } catch {
     return NextResponse.json({ error: "Failed to fetch messages" }, { status: 500 });
   }

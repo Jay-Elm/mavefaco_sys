@@ -7,7 +7,7 @@ import MessageThread from '@/components/MessageThread'
 export default function CustomerConversationPage() {
   const params = useParams()
   const otherId = Number(params.userId)
-  const [otherName, setOtherName] = useState('Farmer')
+  const [otherName, setOtherName] = useState('')
 
   return <MessageThread key={otherId} otherId={otherId} otherName={otherName} onOtherName={setOtherName} />
 }

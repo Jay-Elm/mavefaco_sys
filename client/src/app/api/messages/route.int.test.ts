@@ -13,6 +13,23 @@ const inbox = async (as: SessionUser, q = "") =>
 const remove = (as: SessionUser, withId: number) =>
   removeConversation(request(`/api/messages/${withId}`, { method: "DELETE", as }), params({ userId: String(withId) }));
 
+describe("GET /api/messages/[userId] heading", () => {
+  it("names the farmer before they have written anything", async () => {
+    const customer = await createUser();
+    const farmer = await createUser({ role: "farmer", name: "Señora Dela Cruz" });
+    const res = await thread(request(`/api/messages/${farmer.id}`, { as: customer }), params({ userId: String(farmer.id) }));
+    expect(await res.json()).toEqual([]);
+    expect(decodeURIComponent(res.headers.get("X-Other-Name") ?? "")).toBe("Señora Dela Cruz");
+  });
+
+  it("names no one the user can't message", async () => {
+    const customer = await createUser();
+    const other = await createUser({ name: "Another Customer" });
+    const res = await thread(request(`/api/messages/${other.id}`, { as: customer }), params({ userId: String(other.id) }));
+    expect(res.headers.get("X-Other-Name")).toBeNull();
+  });
+});
+
 describe("POST /api/messages/[userId]", () => {
   it("sends a message as the logged-in user", async () => {
     const customer = await createUser();

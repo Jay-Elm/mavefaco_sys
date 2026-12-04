@@ -4,18 +4,10 @@ import { authorize } from "@/lib/authorize";
 import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
 import { paymentAfterCancel, paymentAfterReopen, shipBlockedReason } from "@/lib/payment";
+import { handsOver, nextOrderStatuses } from "@/lib/orderStatus";
 import { notifyCustomer, orderNoteSchema, type OrderEvent } from "@/lib/orderUpdates";
 
 const VALID_STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"];
-
-// Managers follow a forward-only state machine; admins have full override
-const MANAGER_TRANSITIONS: Record<string, string[]> = {
-  pending:   ["confirmed", "cancelled"],
-  confirmed: ["shipped",   "cancelled"],
-  shipped:   ["delivered", "cancelled"],
-  delivered: [],
-  cancelled: [],
-};
 
 class OrderUpdateError extends Error {
   constructor(message: string, readonly status: number) {
@@ -46,18 +38,19 @@ export async function PATCH(
     const note = orderNoteSchema.safeParse(body.note ?? undefined);
     if (!note.success) return NextResponse.json({ error: note.error.issues[0].message }, { status: 400 });
 
-    const existing = await prisma.order.findUnique({ where: { id: orderId }, select: { status: true, paymentMethod: true, paymentStatus: true } });
+    const existing = await prisma.order.findUnique({ where: { id: orderId }, select: { status: true, paymentMethod: true, paymentStatus: true, deliveryMethod: true } });
     if (!existing) return NextResponse.json({ error: "Order not found" }, { status: 404 });
 
     if (user.role === ROLES.MANAGER) {
-      const allowed = MANAGER_TRANSITIONS[existing.status] ?? [];
+      // Managers follow a forward-only state machine; admins have full override.
+      const allowed: string[] = nextOrderStatuses(existing.status, existing.deliveryMethod, true);
       if (!allowed.includes(status))
         return NextResponse.json(
           { error: `Cannot move order from "${existing.status}" to "${status}"` },
           { status: 400 },
         );
       // Administrators can override this; managers can't.
-      const blocked = status === "shipped" && shipBlockedReason(existing.paymentMethod, existing.paymentStatus);
+      const blocked = handsOver(status) && shipBlockedReason(existing.paymentMethod, existing.paymentStatus);
       if (blocked) return NextResponse.json({ error: blocked.replace("you confirm", "the farmer confirms") }, { status: 400 });
     }
 

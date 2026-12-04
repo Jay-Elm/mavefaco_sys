@@ -342,7 +342,7 @@ const DEMO_SITE_CONTENT = {
   mission: "To raise the income of member farmers by connecting them directly with buyers, and to help them plant what the market needs.",
   vision: "A thriving farming community in Tabaco City where every member farmer sells their harvest at a fair price.",
   contact_email: "mavefaco@gmail.com",
-  contact_address: "Tabaco City, Albay",
+  contact_address: "Brgy. Buang, Tabaco City, Albay",
 };
 
 /** Where seed keeps the banners, FAQs and site texts it replaced, so clear-demo can put them back. */

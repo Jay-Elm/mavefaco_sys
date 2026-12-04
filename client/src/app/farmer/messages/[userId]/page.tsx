@@ -7,7 +7,7 @@ import MessageThread from '@/components/MessageThread'
 export default function FarmerConversationPage() {
   const params = useParams()
   const otherId = Number(params.userId)
-  const [otherName, setOtherName] = useState('Customer')
+  const [otherName, setOtherName] = useState('')
 
   return <MessageThread key={otherId} otherId={otherId} otherName={otherName} onOtherName={setOtherName} />
 }

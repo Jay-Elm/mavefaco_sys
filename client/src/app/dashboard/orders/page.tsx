@@ -8,6 +8,7 @@ import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type PaymentStatus } from '@/lib/payment'
 import { periodOptions, phMonthKey } from '@/lib/period'
+import { nextOrderStatuses, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
 
 interface OrderRow {
   id: number
@@ -24,23 +25,20 @@ interface OrderRow {
 
 const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
 
-// Manager follows state machine; admin has free override
-const MANAGER_ACTIONS: Record<string, { label: string; next: string; style: string }[]> = {
-  pending:   [
-    { label: 'Confirm',        next: 'confirmed', style: 'bg-blue-100 text-blue-700 hover:bg-blue-200' },
-    { label: 'Cancel',         next: 'cancelled', style: 'bg-red-100 text-red-700 hover:bg-red-200' },
-  ],
-  confirmed: [
-    { label: 'Mark Shipped',   next: 'shipped',   style: 'bg-purple-100 text-purple-700 hover:bg-purple-200' },
-    { label: 'Cancel',         next: 'cancelled', style: 'bg-red-100 text-red-700 hover:bg-red-200' },
-  ],
-  shipped: [
-    { label: 'Mark Delivered', next: 'delivered', style: 'bg-shoot text-paddy hover:bg-shoot' },
-    { label: 'Cancel',         next: 'cancelled', style: 'bg-red-100 text-red-700 hover:bg-red-200' },
-  ],
-  delivered: [],
-  cancelled: [],
+const ACTION_STYLES: Record<string, string> = {
+  confirmed: 'bg-blue-100 text-blue-700 hover:bg-blue-200',
+  shipped: 'bg-purple-100 text-purple-700 hover:bg-purple-200',
+  delivered: 'bg-shoot text-paddy hover:bg-shoot',
+  cancelled: 'bg-red-100 text-red-700 hover:bg-red-200',
 }
+
+// What a manager can do next (an admin instead gets a free status select), worded for delivery or pickup (src/lib/orderStatus.ts).
+const actionsFor = (order: { status: string; deliveryMethod: string }) =>
+  nextOrderStatuses(order.status, order.deliveryMethod, true).map((next) => ({
+    next,
+    label: orderActionLabel(next, order.deliveryMethod, true),
+    style: ACTION_STYLES[next],
+  }))
 
 const STATUS_COLORS: Record<string, string> = {
   pending:   'bg-yellow-100 text-yellow-800',
@@ -303,10 +301,10 @@ export default function OrdersPage() {
                           {updatingId === order.id && (
                             <Loader2 size={12} className="animate-spin text-gray-500" />
                           )}
-                          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full capitalize ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-600'}`}>
-                            {order.status}
+                          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-600'}`}>
+                            {orderStatusLabel(order.status, order.deliveryMethod)}
                           </span>
-                          {(MANAGER_ACTIONS[order.status] ?? []).map((action) => (
+                          {actionsFor(order).map((action) => (
                             <button
                               key={action.next}
                               onClick={() => handleStatusChange(order.id, action.next)}
@@ -331,7 +329,7 @@ export default function OrdersPage() {
                           >
                             {STATUSES.map((s) => (
                               <option key={s} value={s} className="bg-white text-soil">
-                                {s}
+                                {orderStatusLabel(s, order.deliveryMethod)}
                               </option>
                             ))}
                           </select>

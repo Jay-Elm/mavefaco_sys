@@ -60,14 +60,17 @@ test.describe.serial("GCash order, paid and shipped", () => {
     await expect(page.getByText(/Payment sent \(reference 1234567891234\)/)).toBeVisible();
   });
 
-  test("the farmer confirms the payment, then can ship", async ({ page }) => {
+  test("the farmer confirms the payment, then marks it ready for pickup", async ({ page }) => {
     await signIn(page, SEED.farmer.email);
     await page.goto("/farmer/orders");
 
-    const ship = page.getByRole("button", { name: "Mark Shipped" });
-    // Accept first; shipping waits for the payment.
+    // A pickup order: "Ready for Pickup", or straight to "Mark Picked Up".
+    const ship = page.getByRole("button", { name: "Ready for Pickup" });
+    // Accept first; both wait for the payment.
     await page.getByRole("button", { name: "Accept" }).click();
     await expect(ship).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Mark Picked Up" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Mark Shipped" })).toHaveCount(0);
 
     await page.getByRole("button", { name: "Payment received" }).click();
     await page.getByRole("button", { name: "Yes, it arrived" }).click();
@@ -82,7 +85,7 @@ test.describe.serial("GCash order, paid and shipped", () => {
 
     await expect(ship).toBeEnabled();
     await ship.click();
-    await expect(page.getByText("shipped", { exact: true })).toBeVisible();
+    await expect(page.getByText("Ready for pickup", { exact: true })).toBeVisible();
   });
 
   test("the customer sees it paid and shipped", async ({ page }) => {
@@ -94,7 +97,7 @@ test.describe.serial("GCash order, paid and shipped", () => {
     await expect(menu.getByRole("menuitem", { name: /Messages/ }).getByLabel("4 new")).toBeVisible();
 
     await page.goto("/customer/orders");
-    await expect(page.getByText("shipped", { exact: true })).toBeVisible();
+    await expect(page.getByText("Ready for pickup", { exact: true })).toBeVisible();
     await expect(page.getByText("Updated", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: /Order #1/ }).click();
     await expect(page.getByText(/confirmed your GCash payment/)).toBeVisible();
@@ -115,7 +118,7 @@ test.describe.serial("GCash order, paid and shipped", () => {
     // Shown without opening the order.
     await page.getByRole("button", { name: "Order Received" }).click();
     await page.getByRole("button", { name: "Yes, I have it" }).click();
-    await expect(page.getByText("delivered", { exact: true })).toBeVisible();
+    await expect(page.getByText("Picked up", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Order Received" })).toHaveCount(0);
 
     await page.goto("/orders/1/receipt");

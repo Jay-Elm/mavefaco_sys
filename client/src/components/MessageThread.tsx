@@ -79,7 +79,12 @@ export default function MessageThread({ otherId, otherName, onOtherName }: Props
   function fetchMessages() {
     if (!token) return
     fetch(`/api/messages/${otherId}`, { headers: { Authorization: `Bearer ${token}` } })
-      .then((r) => r.json())
+      .then((r) => {
+        // The heading names the other person even before they have written.
+        const name = r.headers.get('X-Other-Name')
+        if (name && !loaded.current) onOtherName?.(decodeURIComponent(name))
+        return r.json()
+      })
       .then((d: Message[]) => {
         if (!Array.isArray(d)) return
         // The thread arrives with its read flags as they were before this
@@ -88,8 +93,6 @@ export default function MessageThread({ otherId, otherName, onOtherName }: Props
         if (!loaded.current) {
           loaded.current = true
           setFirstUnreadId(d.find((m) => m.sender.id === otherId && !m.read)?.id ?? null)
-          const other = d.find((m) => m.sender.id === otherId)
-          if (other) onOtherName?.(other.sender.name)
         }
         if (hasUnread) refreshNavBadges()
         followLatest.current = isNearBottom()
@@ -178,7 +181,7 @@ export default function MessageThread({ otherId, otherName, onOtherName }: Props
     <div className="flex flex-col h-full min-h-0">
       {/* Header */}
       <div className="px-5 py-3 border-b border-gray-200 bg-white">
-        <p className="font-semibold text-soil text-sm">{otherName}</p>
+        <p className="font-semibold text-soil text-sm">{otherName || ' '}</p>
       </div>
 
       {/* Messages */}

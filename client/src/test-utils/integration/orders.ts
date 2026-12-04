@@ -11,7 +11,8 @@ export async function placedOrder({
   quantity = 3,
   paymentMethod = "cod",
   paymentStatus = "unpaid",
-}: { status?: string; stock?: number; quantity?: number; paymentMethod?: string; paymentStatus?: string } = {}) {
+  deliveryMethod = "pickup",
+}: { status?: string; stock?: number; quantity?: number; paymentMethod?: string; paymentStatus?: string; deliveryMethod?: string } = {}) {
   const farmer = await createUser({ role: "farmer" });
   const customer = await createUser();
   const product = await createProduct(farmer.id, { stock: stock - quantity });
@@ -22,6 +23,7 @@ export async function placedOrder({
       status,
       paymentMethod,
       paymentStatus,
+      deliveryMethod,
       items: { create: [{ productId: product.id, quantity, price: 50 }] },
     },
   });

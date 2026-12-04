@@ -13,6 +13,7 @@ import { PAYMENT_METHOD_LABELS, fmtMobile, referenceInput, shipBlockedReason } f
 import { CopyButton, QrViewer } from '@/components/PayHelpers'
 import ExpectedDateBox from '@/components/ExpectedDateBox'
 import { fmtExpected } from '@/lib/orderUpdates'
+import { handsOver, nextOrderStatuses, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
 
 interface OrderRow {
   id: number
@@ -46,22 +47,20 @@ const STATUS_COLORS: Record<string, string> = {
   cancelled: 'bg-red-100 text-red-600',
 }
 
-// State machine: what transitions are allowed per status
-const ACTIONS: Record<string, { label: string; next: string; style: string }[]> = {
-  pending: [
-    { label: 'Accept', next: 'confirmed', style: 'bg-blue-100 text-blue-700 hover:bg-blue-200' },
-    { label: 'Reject', next: 'cancelled', style: 'bg-red-100 text-red-700 hover:bg-red-200' },
-  ],
-  confirmed: [
-    { label: 'Mark Shipped', next: 'shipped', style: 'bg-purple-100 text-purple-700 hover:bg-purple-200' },
-    { label: 'Cancel', next: 'cancelled', style: 'bg-red-100 text-red-700 hover:bg-red-200' },
-  ],
-  shipped: [
-    { label: 'Mark Delivered', next: 'delivered', style: 'bg-shoot text-paddy hover:bg-shoot' },
-  ],
-  delivered: [],
-  cancelled: [],
+const ACTION_STYLES: Record<string, string> = {
+  confirmed: 'bg-blue-100 text-blue-700 hover:bg-blue-200',
+  shipped: 'bg-purple-100 text-purple-700 hover:bg-purple-200',
+  delivered: 'bg-shoot text-paddy hover:bg-shoot',
+  cancelled: 'bg-red-100 text-red-700 hover:bg-red-200',
 }
+
+// What the farmer can do next, worded for delivery or pickup (src/lib/orderStatus.ts).
+const actionsFor = (order: { status: string; deliveryMethod: string }) =>
+  nextOrderStatuses(order.status, order.deliveryMethod).map((next) => ({
+    next,
+    label: next === 'cancelled' && order.status === 'pending' ? 'Reject' : orderActionLabel(next, order.deliveryMethod),
+    style: ACTION_STYLES[next],
+  }))
 
 // How a GCash order's payment reads to the farmer, and what they can do about it.
 const GCASH_CHIP: Record<string, { label: string; style: string }> = {
@@ -89,7 +88,7 @@ export default function FarmerOrdersPage() {
   // A note per order for the customer, sent with the next status or payment
   // change (the automatic "Order update" message), then cleared.
   const [notes, setNotes] = useState<Record<number, string>>({})
-  // The refund's GCash reference per order (optional), sent with "Refund sent".
+  // The refund's GCash reference per order, required by "Refund sent".
   const [refundRefs, setRefundRefs] = useState<Record<number, string>>({})
   const noteFor = (id: number) => notes[id]?.trim() || undefined
   const clearNote = (id: number) => setNotes((prev) => { const next = { ...prev }; delete next[id]; return next })
@@ -168,6 +167,13 @@ export default function FarmerOrdersPage() {
 
   async function handlePayment(order: OrderRow, action: 'confirm' | 'reject' | 'refunded') {
     if (!token) return
+    // A refund needs its 13-digit GCash reference: open the order to its box.
+    if (action === 'refunded' && (refundRefs[order.id] ?? '').length !== 13) {
+      setExpanded(order.id)
+      setUpdateError({ id: order.id, msg: 'Enter the 13-digit GCash reference number of the refund first.' })
+      setTimeout(() => document.getElementById(`refund-ref-${order.id}`)?.focus(), 0)
+      return
+    }
     const amount = `₱${order.totalAmount.toFixed(2)}`
     const ask = {
       confirm: { title: `Did ${amount} arrive in your GCash?`, message: `Check your GCash app for reference ${order.gcashReference} from ${order.payerName ?? 'the customer'} before confirming. Once confirmed it can't be undone.`, confirmLabel: 'Yes, it arrived', tone: 'default' as const },
@@ -184,7 +190,7 @@ export default function FarmerOrdersPage() {
         body: JSON.stringify({
           action,
           note: noteFor(order.id),
-          ...(action === 'refunded' && refundRefs[order.id]?.trim() && { refundReference: refundRefs[order.id] }),
+          ...(action === 'refunded' && { refundReference: refundRefs[order.id] }),
         }),
       })
       const data = await res.json()
@@ -329,8 +335,8 @@ export default function FarmerOrdersPage() {
                       ₱{order.totalAmount.toFixed(2)}
                     </td>
                     <td className="px-5 py-3 text-center">
-                      <span className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-600'}`}>
-                        {order.status}
+                      <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-600'}`}>
+                        {orderStatusLabel(order.status, order.deliveryMethod)}
                       </span>
                       {order.paymentMethod === 'gcash' && GCASH_CHIP[order.paymentStatus] && (
                         <span className={`block w-max mx-auto mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${GCASH_CHIP[order.paymentStatus].style}`}>
@@ -369,8 +375,8 @@ export default function FarmerOrdersPage() {
                             )}
                           </>
                         )}
-                        {(ACTIONS[order.status] ?? []).map((action) => {
-                          const blocked = action.next === 'shipped' ? shipBlockedReason(order.paymentMethod, order.paymentStatus) : null
+                        {actionsFor(order).map((action) => {
+                          const blocked = handsOver(action.next) ? shipBlockedReason(order.paymentMethod, order.paymentStatus) : null
                           return (
                             <button
                               key={action.next}
@@ -383,7 +389,7 @@ export default function FarmerOrdersPage() {
                             </button>
                           )
                         })}
-                        {(ACTIONS[order.status] ?? []).length === 0 && order.paymentStatus !== 'refund_due' && (
+                        {actionsFor(order).length === 0 && order.paymentStatus !== 'refund_due' && (
                           <span className="text-xs text-gray-500 italic">—</span>
                         )}
                       </div>
@@ -464,8 +470,10 @@ export default function FarmerOrdersPage() {
                                   <CopyButton value={order.totalAmount.toFixed(2)} label="Copy amount" />
                                 </p>
                                 <label className="block text-xs text-gray-600">
-                                  Refund reference number <span className="text-gray-500">(optional, shown to the customer)</span>
+                                  Refund reference number <span className="text-gray-500">(required, shown to the customer)</span>
                                   <input
+                                    id={`refund-ref-${order.id}`}
+                                    aria-describedby={`refund-ref-count-${order.id}`}
                                     value={refundRefs[order.id] ?? ''}
                                     onChange={(e) => setRefundRefs((prev) => ({ ...prev, [order.id]: referenceInput(e.target.value) }))}
                                     inputMode="numeric"
@@ -473,6 +481,7 @@ export default function FarmerOrdersPage() {
                                     placeholder="1234567891234"
                                     className="mt-0.5 w-full max-w-xs px-3 py-2 border border-gray-300 rounded-lg text-sm font-mono bg-white focus:outline-none focus:ring-2 focus:ring-paddy"
                                   />
+                                  <span id={`refund-ref-count-${order.id}`} className="mt-0.5 block text-gray-500 tabular">{(refundRefs[order.id] ?? '').length} of 13 digits</span>
                                 </label>
                                 <p className="text-xs text-gray-500">Then press Refund sent.</p>
                               </div>

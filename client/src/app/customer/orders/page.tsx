@@ -11,6 +11,7 @@ import GcashPayPanel from '@/components/GcashPayPanel'
 import { refreshNavBadges } from '@/components/NavBadge'
 import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type PaymentStatus } from '@/lib/payment'
 import { fmtExpected } from '@/lib/orderUpdates'
+import { orderStatusLabel } from '@/lib/orderStatus'
 
 interface OrderItem {
   id: number
@@ -207,8 +208,8 @@ export default function CustomerOrdersPage() {
                     </p>
                     <p className="text-xs text-gray-500 mt-0.5">{date}</p>
                   </div>
-                  <span className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-700'}`}>
-                    {order.status}
+                  <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-700'}`}>
+                    {orderStatusLabel(order.status, order.deliveryMethod)}
                   </span>
                   {order.paymentMethod === 'gcash' && ['unpaid', 'rejected'].includes(order.paymentStatus) && ['pending', 'confirmed'].includes(order.status) && (
                     <span className="max-sm:hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">Pay by GCash</span>

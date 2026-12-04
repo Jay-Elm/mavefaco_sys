@@ -5,18 +5,9 @@ import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
 import { paymentAfterCancel, shipBlockedReason } from "@/lib/payment";
 import { notifyCustomer, orderNoteSchema, type OrderEvent } from "@/lib/orderUpdates";
+import { handsOver, nextOrderStatuses } from "@/lib/orderStatus";
 
 const VALID_STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"];
-
-// Forward-only, matching the actions the farmer Orders page offers. Without
-// this, re-cancelling an order restocked it a second time.
-const FARMER_TRANSITIONS: Record<string, string[]> = {
-  pending:   ["confirmed", "cancelled"],
-  confirmed: ["shipped",   "cancelled"],
-  shipped:   ["delivered"],
-  delivered: [],
-  cancelled: [],
-};
 
 class StaleStatusError extends Error {}
 
@@ -57,13 +48,16 @@ export async function PATCH(
         { status: 400 },
       );
 
-    if (!(FARMER_TRANSITIONS[order.status] ?? []).includes(status))
+    // Forward-only, matching the actions the farmer Orders page offers (a
+    // pickup order may go straight from confirmed to picked up). Without this,
+    // re-cancelling an order restocked it a second time.
+    if (!(nextOrderStatuses(order.status, order.deliveryMethod) as string[]).includes(status))
       return NextResponse.json(
         { error: `Cannot move order from "${order.status}" to "${status}"` },
         { status: 400 },
       );
 
-    const blocked = status === "shipped" && shipBlockedReason(order.paymentMethod, order.paymentStatus);
+    const blocked = handsOver(status) && shipBlockedReason(order.paymentMethod, order.paymentStatus);
     if (blocked) return NextResponse.json({ error: blocked }, { status: 400 });
 
     const updated = await prisma.$transaction(async (tx) => {

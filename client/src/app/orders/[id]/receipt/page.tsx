@@ -76,7 +76,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
           <div>
             <p className="font-display text-3xl font-bold text-soil leading-none">MaVeFaCo</p>
             <p className="mt-1 text-gray-600">Mayon Vegetable Farmers Agriculture Cooperative</p>
-            <p className="text-gray-600">Tabaco City, Albay</p>
+            <p className="text-gray-600">Brgy. Buang, Tabaco City, Albay</p>
           </div>
           <div className="sm:text-right print:text-right">
             <h1 className="font-display text-2xl font-bold text-soil leading-none">Order receipt</h1>

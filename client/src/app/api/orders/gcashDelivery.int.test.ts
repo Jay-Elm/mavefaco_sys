@@ -23,8 +23,8 @@ const checkout = (as: SessionUser, productId: number, paymentMethod: string, del
   checkoutRoute(request("/api/orders", { method: "POST", as, body: { items: [{ productId, quantity: 1 }], paymentMethod, deliveryMethod } }));
 const pay = (as: SessionUser, orderId: number, body: Record<string, unknown> = { reference: REF, payerName: "Juan Dela Cruz", payerNumber: "0917 123 4567" }) =>
   submitPayment(request(`/api/customer/orders/${orderId}/payment`, { method: "POST", as, body }), params({ id: String(orderId) }));
-const answer = (as: SessionUser, orderId: number, action: string) =>
-  farmerPayment(request(`/api/farmer/orders/${orderId}/payment`, { method: "POST", as, body: { action } }), params({ id: String(orderId) }));
+const answer = (as: SessionUser, orderId: number, action: string, extra: Record<string, unknown> = {}) =>
+  farmerPayment(request(`/api/farmer/orders/${orderId}/payment`, { method: "POST", as, body: { action, ...extra } }), params({ id: String(orderId) }));
 const orderOf = (id: number) => prisma.order.findUniqueOrThrow({ where: { id } });
 
 async function farmerWithGcash() {
@@ -184,6 +184,37 @@ describe("GCash payment steps", () => {
   });
 });
 
+describe("pickup orders", () => {
+  const move = (as: SessionUser, orderId: number, status: string) =>
+    farmerPatch(request(`/api/farmer/orders/${orderId}`, { method: "PATCH", as, body: { status } }), params({ id: String(orderId) }));
+  const staffMove = (as: SessionUser, orderId: number, status: string) =>
+    staffPatch(request(`/api/admin/orders/${orderId}`, { method: "PATCH", as, body: { status } }), params({ id: String(orderId) }));
+
+  it("a confirmed pickup order can be marked picked up without being marked ready first", async () => {
+    const { farmer, order } = await placedOrder({ status: "confirmed" });
+    expect((await move(farmer, order.id, "delivered")).status).toBe(200);
+    expect((await orderOf(order.id)).status).toBe("delivered");
+  });
+
+  it("a confirmed delivery order still has to be shipped before it is delivered", async () => {
+    const { farmer, order } = await placedOrder({ status: "confirmed", deliveryMethod: "delivery" });
+    expect((await move(farmer, order.id, "delivered")).status).toBe(400);
+    expect((await move(farmer, order.id, "shipped")).status).toBe(200);
+  });
+
+  it("an unpaid GCash pickup order can't be marked picked up", async () => {
+    const { farmer, order } = await placedOrder({ status: "confirmed", paymentMethod: "gcash", paymentStatus: "submitted" });
+    expect((await move(farmer, order.id, "delivered")).status).toBe(400);
+    expect((await orderOf(order.id)).status).toBe("confirmed");
+  });
+
+  it("a manager can also mark a confirmed pickup order picked up", async () => {
+    const { order } = await placedOrder({ status: "confirmed" });
+    const manager = await createUser({ role: "manager" });
+    expect((await staffMove(manager, order.id, "delivered")).status).toBe(200);
+  });
+});
+
 describe("refunds", () => {
   it("cancelling after paying makes a refund due, which the farmer marks sent", async () => {
     const { farmer, customer, order } = await placedOrder({ paymentMethod: "gcash" });
@@ -196,7 +227,10 @@ describe("refunds", () => {
     expect((await deleteUserAccount(farmer.id)).ok).toBe(false);
 
     expect((await answer(farmer, order.id, "confirm")).status).toBe(409);
-    expect((await answer(farmer, order.id, "refunded")).status).toBe(200);
+    // "Refund sent" needs the refund's GCash reference.
+    expect((await answer(farmer, order.id, "refunded")).status).toBe(400);
+    expect((await orderOf(order.id)).paymentStatus).toBe("refund_due");
+    expect((await answer(farmer, order.id, "refunded", { refundReference: "9876543210123" })).status).toBe(200);
     expect((await orderOf(order.id)).paymentStatus).toBe("refunded");
   });
 

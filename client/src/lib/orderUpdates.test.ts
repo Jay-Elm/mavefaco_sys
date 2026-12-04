@@ -52,9 +52,10 @@ describe("orderNoteSchema", () => {
 });
 
 describe("farmerPaymentActionSchema refundReference", () => {
-  it("is optional, takes spaces, and must have 13 digits", () => {
-    expect(farmerPaymentActionSchema.parse({ action: "refunded" }).refundReference).toBeUndefined();
-    expect(farmerPaymentActionSchema.parse({ action: "refunded", refundReference: "  " }).refundReference).toBeUndefined();
+  it("is required for a refund, takes spaces, and must have 13 digits", () => {
+    expect(farmerPaymentActionSchema.safeParse({ action: "refunded" }).success).toBe(false);
+    expect(farmerPaymentActionSchema.safeParse({ action: "refunded", refundReference: "  " }).success).toBe(false);
+    expect(farmerPaymentActionSchema.parse({ action: "confirm" }).refundReference).toBeUndefined();
     expect(farmerPaymentActionSchema.parse({ action: "refunded", refundReference: "1234 567 891234" }).refundReference).toBe("1234567891234");
     expect(farmerPaymentActionSchema.safeParse({ action: "refunded", refundReference: "12345" }).success).toBe(false);
   });
