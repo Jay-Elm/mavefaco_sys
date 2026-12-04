@@ -120,6 +120,32 @@ export default function Navbar() {
       ? { href: '/farmer', label: 'My Farm' }
       : null
 
+  // A customer's Messages and My Orders are icons in the bar; Profile stays in the menu.
+  const menuLinks = isCustomer ? accountLinks.filter((l) => l.href === '/customer/profile') : accountLinks
+  function customerIcon(href: string) {
+    const link = accountLinks.find((l) => l.href === href)
+    if (!link) return null
+    const { label, icon: Icon } = link
+    const count = badges[href] ?? 0
+    const here = pathname.startsWith(href)
+    return (
+      <Link
+        href={href}
+        title={label}
+        aria-label={count ? `${label}, ${count} new` : label}
+        aria-current={here ? 'page' : undefined}
+        className={`relative p-2 rounded-lg hover:bg-white/10 transition-colors ${here ? 'bg-white/10' : ''}`}
+      >
+        <Icon size={20} aria-hidden="true" />
+        {count > 0 && (
+          <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[11px] font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center leading-none tabular">
+            {count > 9 ? '9+' : count}
+          </span>
+        )}
+      </Link>
+    )
+  }
+
   const cartLabel = `Cart, ${totalItems} item${totalItems === 1 ? '' : 's'}`
   const cartBadge = totalItems > 0 && (
     <span className="absolute -top-0.5 -right-0.5 bg-calamansi text-soil text-[11px] font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center leading-none tabular">
@@ -167,35 +193,16 @@ export default function Navbar() {
             )}
 
             <div className="ml-auto flex items-center gap-1">
-              {/* A customer's orders, messages and profile sit beside the cart,
-                  with their counts; the name menu keeps only Log out. */}
-              {isCustomer && accountLinks.map(({ href, label, icon: Icon }) => {
-                const count = badges[href] ?? 0
-                const here = pathname.startsWith(href)
-                return (
-                  <Link
-                    key={href}
-                    href={href}
-                    title={label}
-                    aria-label={count ? `${label}, ${count} new` : label}
-                    aria-current={here ? 'page' : undefined}
-                    className={`relative p-2 rounded-lg hover:bg-white/10 transition-colors ${here ? 'bg-white/10' : ''}`}
-                  >
-                    <Icon size={20} aria-hidden="true" />
-                    {count > 0 && (
-                      <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[11px] font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center leading-none tabular">
-                        {count > 9 ? '9+' : count}
-                      </span>
-                    )}
-                  </Link>
-                )
-              })}
+              {/* A customer's Messages, cart and My Orders sit side by side, with
+                  their counts; Profile and Log out are in the name menu. */}
+              {isCustomer && customerIcon('/customer/messages')}
               {canShop && (
                 <Link href="/cart" className="relative p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label={cartLabel}>
                   <ShoppingCart size={20} aria-hidden="true" />
                   {cartBadge}
                 </Link>
               )}
+              {isCustomer && customerIcon('/customer/orders')}
 
               {isAuthenticated ? (
                 <div className="relative" ref={menuRef}>
@@ -207,8 +214,7 @@ export default function Navbar() {
                     className={`${linkCls} ml-1 relative`}
                   >
                     {!isCustomer && <MenuDot badges={badges} />}
-                    {/* A customer's Profile icon is already beside the cart. */}
-                    {!isCustomer && <UserCircle size={18} aria-hidden="true" />}
+                    <UserCircle size={18} aria-hidden="true" />
                     <span className="flex flex-col items-start leading-tight min-w-0">
                       <span className="max-w-[160px] truncate">{user?.name}</span>
                       {roleLabel && <span className="text-[11px] font-normal text-white/65">{roleLabel}</span>}
@@ -217,13 +223,13 @@ export default function Navbar() {
                   </button>
                   {menuOpen && (
                     <div role="menu" className="absolute right-0 top-full mt-2 w-56 bg-white text-soil rounded-card shadow-card border border-gray-200 py-1.5">
-                      {!isCustomer && accountLinks.map(({ href, label, icon: Icon }) => (
+                      {menuLinks.map(({ href, label, icon: Icon }) => (
                         <Link key={href} href={href} role="menuitem" className="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-field">
                           <Icon size={16} className="text-gray-500" aria-hidden="true" />{label}
                           <NavBadge count={badges[href]} />
                         </Link>
                       ))}
-                      {!isCustomer && accountLinks.length > 0 && <div className="my-1.5 border-t border-gray-100" />}
+                      {menuLinks.length > 0 && <div className="my-1.5 border-t border-gray-100" />}
                       <button
                         type="button"
                         role="menuitem"

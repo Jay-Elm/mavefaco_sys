@@ -91,12 +91,11 @@ test.describe.serial("GCash order, paid and shipped", () => {
   test("the customer sees it paid and shipped", async ({ page }) => {
     await signIn(page, SEED.customer.email);
     // The account menu counts the updated order and the farmer's update messages.
-    // My Orders, Messages and Profile sit beside the cart; the name menu has only Log out.
-    await expect(page.getByRole("link", { name: "My Orders, 1 new" })).toBeVisible();
+    // Messages, the cart and My Orders sit side by side; the name menu has Profile and Log out.
     await expect(page.getByRole("link", { name: "Messages, 4 new" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Profile" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "My Orders, 1 new" })).toBeVisible();
     await page.getByRole("button", { name: SEED.customer.name }).click();
-    await expect(page.getByRole("menu").getByRole("menuitem")).toHaveText(["Log out"]);
+    await expect(page.getByRole("menu").getByRole("menuitem")).toHaveText(["Profile", "Log out"]);
 
     await page.goto("/customer/orders");
     await expect(page.getByText("Ready for pickup", { exact: true })).toBeVisible();
