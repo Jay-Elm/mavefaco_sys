@@ -16137,6 +16137,7 @@ export namespace Prisma {
     payerNumber: string | null
     paidAt: Date | null
     refundReference: string | null
+    refundDueAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
     deliveryAddress: string | null
@@ -16161,6 +16162,7 @@ export namespace Prisma {
     payerNumber: string | null
     paidAt: Date | null
     refundReference: string | null
+    refundDueAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
     deliveryAddress: string | null
@@ -16185,6 +16187,7 @@ export namespace Prisma {
     payerNumber: number
     paidAt: number
     refundReference: number
+    refundDueAt: number
     deliveryLat: number
     deliveryLng: number
     deliveryAddress: number
@@ -16227,6 +16230,7 @@ export namespace Prisma {
     payerNumber?: true
     paidAt?: true
     refundReference?: true
+    refundDueAt?: true
     deliveryLat?: true
     deliveryLng?: true
     deliveryAddress?: true
@@ -16251,6 +16255,7 @@ export namespace Prisma {
     payerNumber?: true
     paidAt?: true
     refundReference?: true
+    refundDueAt?: true
     deliveryLat?: true
     deliveryLng?: true
     deliveryAddress?: true
@@ -16275,6 +16280,7 @@ export namespace Prisma {
     payerNumber?: true
     paidAt?: true
     refundReference?: true
+    refundDueAt?: true
     deliveryLat?: true
     deliveryLng?: true
     deliveryAddress?: true
@@ -16386,6 +16392,7 @@ export namespace Prisma {
     payerNumber: string | null
     paidAt: Date | null
     refundReference: string | null
+    refundDueAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
     deliveryAddress: string | null
@@ -16429,6 +16436,7 @@ export namespace Prisma {
     payerNumber?: boolean
     paidAt?: boolean
     refundReference?: boolean
+    refundDueAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
     deliveryAddress?: boolean
@@ -16457,6 +16465,7 @@ export namespace Prisma {
     payerNumber?: boolean
     paidAt?: boolean
     refundReference?: boolean
+    refundDueAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
     deliveryAddress?: boolean
@@ -16482,6 +16491,7 @@ export namespace Prisma {
     payerNumber?: boolean
     paidAt?: boolean
     refundReference?: boolean
+    refundDueAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
     deliveryAddress?: boolean
@@ -16507,6 +16517,7 @@ export namespace Prisma {
     payerNumber?: boolean
     paidAt?: boolean
     refundReference?: boolean
+    refundDueAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
     deliveryAddress?: boolean
@@ -16519,7 +16530,7 @@ export namespace Prisma {
     customerId?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "status" | "paymentMethod" | "deliveryMethod" | "paymentStatus" | "gcashReference" | "payerName" | "payerNumber" | "paidAt" | "refundReference" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt" | "customerNotifiedAt" | "customerSeenAt" | "expectedOn" | "customerId", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "status" | "paymentMethod" | "deliveryMethod" | "paymentStatus" | "gcashReference" | "payerName" | "payerNumber" | "paidAt" | "refundReference" | "refundDueAt" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt" | "customerNotifiedAt" | "customerSeenAt" | "expectedOn" | "customerId", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
@@ -16552,6 +16563,7 @@ export namespace Prisma {
       payerNumber: string | null
       paidAt: Date | null
       refundReference: string | null
+      refundDueAt: Date | null
       deliveryLat: number | null
       deliveryLng: number | null
       deliveryAddress: string | null
@@ -16999,6 +17011,7 @@ export namespace Prisma {
     readonly payerNumber: FieldRef<"Order", 'String'>
     readonly paidAt: FieldRef<"Order", 'DateTime'>
     readonly refundReference: FieldRef<"Order", 'String'>
+    readonly refundDueAt: FieldRef<"Order", 'DateTime'>
     readonly deliveryLat: FieldRef<"Order", 'Float'>
     readonly deliveryLng: FieldRef<"Order", 'Float'>
     readonly deliveryAddress: FieldRef<"Order", 'String'>
@@ -34344,6 +34357,7 @@ export namespace Prisma {
     payerNumber: 'payerNumber',
     paidAt: 'paidAt',
     refundReference: 'refundReference',
+    refundDueAt: 'refundDueAt',
     deliveryLat: 'deliveryLat',
     deliveryLng: 'deliveryLng',
     deliveryAddress: 'deliveryAddress',
@@ -35648,6 +35662,7 @@ export namespace Prisma {
     payerNumber?: StringNullableFilter<"Order"> | string | null
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     refundReference?: StringNullableFilter<"Order"> | string | null
+    refundDueAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     deliveryLat?: FloatNullableFilter<"Order"> | number | null
     deliveryLng?: FloatNullableFilter<"Order"> | number | null
     deliveryAddress?: StringNullableFilter<"Order"> | string | null
@@ -35675,6 +35690,7 @@ export namespace Prisma {
     payerNumber?: SortOrderInput | SortOrder
     paidAt?: SortOrderInput | SortOrder
     refundReference?: SortOrderInput | SortOrder
+    refundDueAt?: SortOrderInput | SortOrder
     deliveryLat?: SortOrderInput | SortOrder
     deliveryLng?: SortOrderInput | SortOrder
     deliveryAddress?: SortOrderInput | SortOrder
@@ -35705,6 +35721,7 @@ export namespace Prisma {
     payerNumber?: StringNullableFilter<"Order"> | string | null
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     refundReference?: StringNullableFilter<"Order"> | string | null
+    refundDueAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     deliveryLat?: FloatNullableFilter<"Order"> | number | null
     deliveryLng?: FloatNullableFilter<"Order"> | number | null
     deliveryAddress?: StringNullableFilter<"Order"> | string | null
@@ -35732,6 +35749,7 @@ export namespace Prisma {
     payerNumber?: SortOrderInput | SortOrder
     paidAt?: SortOrderInput | SortOrder
     refundReference?: SortOrderInput | SortOrder
+    refundDueAt?: SortOrderInput | SortOrder
     deliveryLat?: SortOrderInput | SortOrder
     deliveryLng?: SortOrderInput | SortOrder
     deliveryAddress?: SortOrderInput | SortOrder
@@ -35764,6 +35782,7 @@ export namespace Prisma {
     payerNumber?: StringNullableWithAggregatesFilter<"Order"> | string | null
     paidAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
     refundReference?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    refundDueAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
     deliveryLat?: FloatNullableWithAggregatesFilter<"Order"> | number | null
     deliveryLng?: FloatNullableWithAggregatesFilter<"Order"> | number | null
     deliveryAddress?: StringNullableWithAggregatesFilter<"Order"> | string | null
@@ -37811,6 +37830,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -37837,6 +37857,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -37862,6 +37883,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37888,6 +37910,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37914,6 +37937,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -37937,6 +37961,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37960,6 +37985,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -39990,6 +40016,7 @@ export namespace Prisma {
     payerNumber?: SortOrder
     paidAt?: SortOrder
     refundReference?: SortOrder
+    refundDueAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
     deliveryAddress?: SortOrder
@@ -40022,6 +40049,7 @@ export namespace Prisma {
     payerNumber?: SortOrder
     paidAt?: SortOrder
     refundReference?: SortOrder
+    refundDueAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
     deliveryAddress?: SortOrder
@@ -40046,6 +40074,7 @@ export namespace Prisma {
     payerNumber?: SortOrder
     paidAt?: SortOrder
     refundReference?: SortOrder
+    refundDueAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
     deliveryAddress?: SortOrder
@@ -42738,6 +42767,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -42763,6 +42793,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -43248,6 +43279,7 @@ export namespace Prisma {
     payerNumber?: StringNullableFilter<"Order"> | string | null
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     refundReference?: StringNullableFilter<"Order"> | string | null
+    refundDueAt?: DateTimeNullableFilter<"Order"> | Date | string | null
     deliveryLat?: FloatNullableFilter<"Order"> | number | null
     deliveryLng?: FloatNullableFilter<"Order"> | number | null
     deliveryAddress?: StringNullableFilter<"Order"> | string | null
@@ -46095,6 +46127,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -46120,6 +46153,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -46220,6 +46254,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -46245,6 +46280,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -46849,6 +46885,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -46874,6 +46911,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -47102,6 +47140,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -47127,6 +47166,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -48450,6 +48490,7 @@ export namespace Prisma {
     payerNumber?: string | null
     paidAt?: Date | string | null
     refundReference?: string | null
+    refundDueAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
     deliveryAddress?: string | null
@@ -48685,6 +48726,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -48710,6 +48752,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null
@@ -48735,6 +48778,7 @@ export namespace Prisma {
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     refundReference?: NullableStringFieldUpdateOperationsInput | string | null
+    refundDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryAddress?: NullableStringFieldUpdateOperationsInput | string | null

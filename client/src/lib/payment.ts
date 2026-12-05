@@ -45,6 +45,23 @@ export function paymentAfterCancel(method: string, status: string): string {
 }
 
 /**
+ * Starts the refund clock when a payment becomes a refund the farmer owes,
+ * so staff can see how long the customer has waited. Spread into the order
+ * update next to the new payment status.
+ */
+export function refundClock(before: string, after: string): { refundDueAt?: Date } {
+  return after === 'refund_due' && before !== 'refund_due' ? { refundDueAt: new Date() } : {}
+}
+
+/** Days a refund can stay due before the staff Orders page calls it overdue. */
+export const REFUND_OVERDUE_DAYS = 3
+
+/** Whole days since the refund fell due (0 on the first day). */
+export function refundDaysWaiting(refundDueAt: string | Date, now: Date = new Date()): number {
+  return Math.max(0, Math.floor((now.getTime() - new Date(refundDueAt).getTime()) / 86_400_000))
+}
+
+/**
  * What it becomes when an administrator reopens a cancelled order: money
  * still held goes back to waiting for the farmer's check; money already
  * returned means the customer pays again.

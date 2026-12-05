@@ -271,6 +271,7 @@ exports.Prisma.OrderScalarFieldEnum = {
   payerNumber: 'payerNumber',
   paidAt: 'paidAt',
   refundReference: 'refundReference',
+  refundDueAt: 'refundDueAt',
   deliveryLat: 'deliveryLat',
   deliveryLng: 'deliveryLng',
   deliveryAddress: 'deliveryAddress',

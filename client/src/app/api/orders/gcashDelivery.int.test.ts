@@ -10,6 +10,7 @@ import { GET as staffOrders } from "../admin/orders/route";
 import { PATCH as staffPatch } from "../admin/orders/[id]/route";
 import { PUT as putLocation } from "../users/me/location/route";
 import { PUT as putGcash } from "../users/me/gcash/route";
+import { GET as navBadges } from "../nav-badges/route";
 import { prisma } from "@/lib/prisma";
 import { deleteUserAccount } from "@/lib/deleteAccount";
 import { createProduct, createUser, params, request, type SessionUser } from "@/test-utils/integration/helpers";
@@ -222,6 +223,8 @@ describe("refunds", () => {
     const res = await customerPatch(request(`/api/customer/orders/${order.id}`, { method: "PATCH", as: customer, body: { status: "cancelled" } }), params({ id: String(order.id) }));
     expect(res.status).toBe(200);
     expect((await orderOf(order.id)).paymentStatus).toBe("refund_due");
+    // Staff see how long the customer has waited from here.
+    expect((await orderOf(order.id)).refundDueAt).toBeInstanceOf(Date);
 
     // The farmer can't leave while they owe it.
     expect((await deleteUserAccount(farmer.id)).ok).toBe(false);
@@ -238,6 +241,36 @@ describe("refunds", () => {
     const { farmer, order } = await placedOrder({ paymentMethod: "gcash" });
     await farmerPatch(request(`/api/farmer/orders/${order.id}`, { method: "PATCH", as: farmer, body: { status: "cancelled" } }), params({ id: String(order.id) }));
     expect((await orderOf(order.id)).paymentStatus).toBe("unpaid");
+    expect((await orderOf(order.id)).refundDueAt).toBeNull();
+  });
+
+  it("a farmer cancelling after the customer paid also starts the refund clock", async () => {
+    const { farmer, customer, order } = await placedOrder({ paymentMethod: "gcash" });
+    await pay(customer, order.id);
+    await farmerPatch(request(`/api/farmer/orders/${order.id}`, { method: "PATCH", as: farmer, body: { status: "cancelled" } }), params({ id: String(order.id) }));
+    const after = await orderOf(order.id);
+    expect(after.paymentStatus).toBe("refund_due");
+    expect(after.refundDueAt).toBeInstanceOf(Date);
+  });
+
+  it("staff see each refund due, its farmer and since when, until the farmer marks it sent", async () => {
+    const { farmer, customer, order } = await placedOrder({ paymentMethod: "gcash" });
+    await placedOrder({ paymentMethod: "gcash", paymentStatus: "confirmed", status: "confirmed" }); // paid, nothing owed
+    await pay(customer, order.id);
+    await customerPatch(request(`/api/customer/orders/${order.id}`, { method: "PATCH", as: customer, body: { status: "cancelled" } }), params({ id: String(order.id) }));
+
+    const manager = await createUser({ role: "manager" });
+    const badge = async () => (await (await navBadges(request("/api/nav-badges", { as: manager }))).json())["/dashboard/orders"];
+    expect(await badge()).toBe(1);
+
+    const listed = (await (await staffOrders(request("/api/admin/orders", { as: manager }))).json()) as { id: number; paymentStatus: string; refundDueAt: string | null; farmer: { id: number; name: string } }[];
+    const row = listed.find((o) => o.id === order.id)!;
+    expect(row.paymentStatus).toBe("refund_due");
+    expect(row.refundDueAt).not.toBeNull();
+    expect(row.farmer).toMatchObject({ id: farmer.id, name: farmer.name });
+
+    await answer(farmer, order.id, "refunded", { refundReference: "9876543210123" });
+    expect(await badge()).toBe(0);
   });
 
   it("a confirmed payment can't be denied after cancelling", async () => {
@@ -247,6 +280,7 @@ describe("refunds", () => {
     const manager = await createUser({ role: "manager" });
     await staffPatch(request(`/api/admin/orders/${order.id}`, { method: "PATCH", as: manager, body: { status: "cancelled" } }), params({ id: String(order.id) }));
     expect((await orderOf(order.id)).paymentStatus).toBe("refund_due");
+    expect((await orderOf(order.id)).refundDueAt).toBeInstanceOf(Date);
     expect((await answer(farmer, order.id, "reject")).status).toBe(400);
   });
 

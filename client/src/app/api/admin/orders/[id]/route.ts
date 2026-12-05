@@ -3,7 +3,7 @@ import { getActiveAuthUser } from "@/lib/getActiveAuthUser";
 import { authorize } from "@/lib/authorize";
 import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
-import { paymentAfterCancel, paymentAfterReopen, shipBlockedReason } from "@/lib/payment";
+import { paymentAfterCancel, paymentAfterReopen, refundClock, shipBlockedReason } from "@/lib/payment";
 import { handsOver, nextOrderStatuses } from "@/lib/orderStatus";
 import { notifyCustomer, orderNoteSchema, type OrderEvent } from "@/lib/orderUpdates";
 
@@ -68,7 +68,7 @@ export async function PATCH(
       // update can't make the stock adjustment below apply twice.
       const { count } = await tx.order.updateMany({
         where: { id: orderId, status: existing.status, paymentStatus: existing.paymentStatus },
-        data: { status, paymentStatus },
+        data: { status, paymentStatus, ...refundClock(existing.paymentStatus, paymentStatus) },
       });
       if (count === 0) throw new OrderUpdateError("Order status changed, please refresh", 409);
 

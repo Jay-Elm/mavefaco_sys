@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fmtMobile, normalizeMobile, normalizeReference, paymentAfterCancel, referenceInput, paymentAfterReopen, shipBlockedReason } from './payment'
+import { fmtMobile, normalizeMobile, normalizeReference, paymentAfterCancel, referenceInput, paymentAfterReopen, shipBlockedReason, refundClock, refundDaysWaiting, REFUND_OVERDUE_DAYS } from './payment'
 
 describe('normalizeMobile', () => {
   it('accepts the usual ways of writing a PH mobile number', () => {
@@ -46,6 +46,24 @@ describe('payment after order changes', () => {
     expect(shipBlockedReason('gcash', 'submitted')).toMatch(/confirm the payment/)
     expect(shipBlockedReason('gcash', 'confirmed')).toBeNull()
     expect(shipBlockedReason('cod', 'unpaid')).toBeNull()
+  })
+})
+
+describe('refund clock', () => {
+  it('starts only when a payment becomes a refund due', () => {
+    expect(refundClock('submitted', 'refund_due').refundDueAt).toBeInstanceOf(Date)
+    expect(refundClock('confirmed', 'refund_due').refundDueAt).toBeInstanceOf(Date)
+    // Already due (e.g. saved twice), or nothing owed: leave it alone.
+    expect(refundClock('refund_due', 'refund_due')).toEqual({})
+    expect(refundClock('unpaid', 'unpaid')).toEqual({})
+  })
+
+  it('counts whole days waited', () => {
+    const now = new Date('2026-12-10T12:00:00Z')
+    expect(refundDaysWaiting('2026-12-10T08:00:00Z', now)).toBe(0)
+    expect(refundDaysWaiting('2026-12-09T11:00:00Z', now)).toBe(1)
+    expect(refundDaysWaiting(new Date('2026-12-07T12:00:00Z'), now)).toBe(REFUND_OVERDUE_DAYS)
+    expect(refundDaysWaiting('2026-12-11T12:00:00Z', now)).toBe(0) // clock skew never goes negative
   })
 })
 

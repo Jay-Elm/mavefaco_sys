@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
       include: {
         customer: { select: { id: true, name: true, email: true } },
         items: {
-          include: { product: { select: { id: true, name: true, unit: true } } },
+          include: { product: { select: { id: true, name: true, unit: true, farmer: { select: { id: true, name: true, email: true } } } } },
         },
       },
     });
@@ -28,7 +28,14 @@ export async function GET(req: NextRequest) {
       orders.map((o) => ({
         ...o,
         totalAmount: Number(o.totalAmount),
-        items: o.items.map((i) => ({ ...i, price: Number(i.price) })),
+        // Every order goes to one farmer; staff need to know whom to follow
+        // up with (e.g. a refund that hasn't been sent).
+        farmer: o.items[0]?.product.farmer ?? null,
+        items: o.items.map(({ product, ...i }) => ({
+          ...i,
+          product: { id: product.id, name: product.name, unit: product.unit },
+          price: Number(i.price),
+        })),
       })),
     );
   } catch {

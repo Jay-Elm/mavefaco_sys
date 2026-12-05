@@ -45,17 +45,21 @@ export async function GET(req: NextRequest) {
     }
 
     if (actor.role === ROLES.ADMIN || actor.role === ROLES.MANAGER) {
-      const [pendingProducts, idsToVerify] = await Promise.all([
+      const [pendingProducts, idsToVerify, refundsDue] = await Promise.all([
         // Listings waiting for review (a suspended one waits on its farmer instead)
         prisma.product.count({ where: { approved: false, archivedAt: null, suspendedAt: null } }),
         // ID submissions waiting for review
         prisma.idSubmission.count({
           where: { status: "pending", user: { role: ROLES.FARMER, deletedAt: null } },
         }),
+        // GCash refunds farmers still owe customers on cancelled orders;
+        // staff follow up until the farmer marks the refund sent
+        prisma.order.count({ where: { paymentStatus: "refund_due" } }),
       ]);
       return NextResponse.json({
         "/dashboard/products": pendingProducts,
         "/dashboard/users": idsToVerify,
+        "/dashboard/orders": refundsDue,
       });
     }
 

@@ -325,6 +325,9 @@ model Order {
   paidAt          DateTime?
   // The GCash reference of the refund, if the farmer gave it.
   refundReference String?
+  // When the order became refund_due (cancelled after a GCash payment was
+  // entered), so staff can see how long the customer has been waiting.
+  refundDueAt     DateTime?
   // Delivery orders: a copy of the customer's saved spot at checkout. Only
   // the order's farmer is shown the pin and address.
   deliveryLat     Float?

@@ -6,7 +6,7 @@ import { Loader2, ShoppingCart, AlertTriangle, Search, ChevronUp, ChevronDown, C
 import { downloadCSV } from '@/lib/csv'
 import { useDialog } from '@/contexts/DialogContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
-import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type PaymentStatus } from '@/lib/payment'
+import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, REFUND_OVERDUE_DAYS, refundDaysWaiting, type PaymentStatus } from '@/lib/payment'
 import { periodOptions, phMonthKey } from '@/lib/period'
 import { nextOrderStatuses, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
 import Pager, { usePaged } from '@/components/Pager'
@@ -20,11 +20,30 @@ interface OrderRow {
   paymentStatus: string
   deliveryMethod: string
   deliveryTown: string | null
+  refundDueAt: string | null
   customer: { id: number; name: string; email: string }
+  farmer: { id: number; name: string; email: string } | null
   items: { id: number; quantity: number; price: number; product: { id: number; name: string; unit: string } }[]
 }
 
 const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
+// Not an order status: GCash orders cancelled after payment whose refund the
+// farmer hasn't marked sent yet (paymentStatus "refund_due").
+const REFUND_DUE = 'refund_due'
+
+const days = (n: number) => (n === 0 ? 'today' : n === 1 ? '1 day' : `${n} days`)
+
+/** "Refund due" pill: amber while fresh, red once overdue. */
+function RefundDuePill({ since }: { since: string | null }) {
+  const waited = since ? refundDaysWaiting(since) : null
+  const overdue = waited !== null && waited >= REFUND_OVERDUE_DAYS
+  return (
+    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${overdue ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'}`}
+      title="The farmer has not marked the GCash refund sent yet">
+      Refund due{waited !== null && waited > 0 ? ` · ${days(waited)}` : ''}
+    </span>
+  )
+}
 
 const ACTION_STYLES: Record<string, string> = {
   confirmed: 'bg-blue-100 text-blue-700 hover:bg-blue-200',
@@ -99,10 +118,12 @@ export default function OrdersPage() {
         (o) =>
           o.customer.name.toLowerCase().includes(q) ||
           o.customer.email.toLowerCase().includes(q) ||
+          (o.farmer?.name.toLowerCase().includes(q) ?? false) ||
           String(o.id).includes(q)
       )
     }
-    if (filterStatus) list = list.filter((o) => o.status === filterStatus)
+    if (filterStatus === REFUND_DUE) list = list.filter((o) => o.paymentStatus === REFUND_DUE)
+    else if (filterStatus) list = list.filter((o) => o.status === filterStatus)
     if (filterPeriod) list = list.filter((o) => phMonthKey(new Date(o.createdAt)).startsWith(filterPeriod))
 
     list.sort((a, b) => {
@@ -118,6 +139,15 @@ export default function OrdersPage() {
   }, [orders, search, filterStatus, filterPeriod, sortKey, sortDir])
   // A page at a time; a new search, filter or sort starts again from page 1.
   const { pageItems, pager } = usePaged(displayed, JSON.stringify([search, filterStatus, filterPeriod, sortKey, sortDir]))
+
+  // Refunds farmers still owe, oldest first, for the heads-up at the top.
+  const refundsDue = useMemo(
+    () => orders
+      .filter((o) => o.paymentStatus === REFUND_DUE)
+      .sort((a, b) => new Date(a.refundDueAt ?? a.createdAt).getTime() - new Date(b.refundDueAt ?? b.createdAt).getTime()),
+    [orders],
+  )
+  const overdueCount = refundsDue.filter((o) => o.refundDueAt && refundDaysWaiting(o.refundDueAt) >= REFUND_OVERDUE_DAYS).length
 
   const periods = useMemo(() => periodOptions(orders.map((o) => phMonthKey(new Date(o.createdAt)))), [orders])
 
@@ -164,13 +194,57 @@ export default function OrdersPage() {
         <span className="text-sm text-gray-500">{orders.length} total</span>
       </div>
 
+      {refundsDue.length > 0 && (
+        <div role="status" className={`mb-5 rounded-lg border p-4 ${overdueCount > 0 ? 'border-red-200 bg-red-50' : 'border-amber-200 bg-amber-50'}`}>
+          <div className="flex flex-wrap items-start gap-3">
+            <AlertTriangle size={18} className={`mt-0.5 shrink-0 ${overdueCount > 0 ? 'text-red-600' : 'text-amber-600'}`} aria-hidden="true" />
+            <div className="flex-1 min-w-56">
+              <p className={`font-semibold ${overdueCount > 0 ? 'text-red-800' : 'text-amber-900'}`}>
+                {refundsDue.length === 1 ? '1 GCash refund is due' : `${refundsDue.length} GCash refunds are due`}
+                {overdueCount > 0 && `, ${overdueCount} waiting ${REFUND_OVERDUE_DAYS} days or more`}
+              </p>
+              <p className="text-sm text-gray-700 mt-0.5">
+                These orders were cancelled after the customer paid by GCash. The farmer must send the money back and mark the refund sent. Follow up with any farmer who hasn&apos;t.
+              </p>
+              <ul className="mt-2 space-y-1 text-sm">
+                {refundsDue.slice(0, 5).map((o) => {
+                  const waited = o.refundDueAt ? refundDaysWaiting(o.refundDueAt) : null
+                  const overdue = waited !== null && waited >= REFUND_OVERDUE_DAYS
+                  return (
+                    <li key={o.id} className="flex flex-wrap items-center gap-x-2 text-gray-700">
+                      <span className="font-mono text-gray-500">#{o.id}</span>
+                      <span className="font-semibold text-paddy">₱{o.totalAmount.toFixed(2)}</span>
+                      <span>to {o.customer.name}</span>
+                      <span className="text-gray-400">·</span>
+                      <span>farmer {o.farmer ? <>{o.farmer.name} <span className="text-gray-500">({o.farmer.email})</span></> : 'unknown'}</span>
+                      {waited !== null && (
+                        <span className={overdue ? 'font-semibold text-red-700' : 'text-gray-500'}>
+                          · {waited === 0 ? 'due since today' : `waiting ${days(waited)}`}{overdue ? ' (overdue)' : ''}
+                        </span>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+              {refundsDue.length > 5 && <p className="mt-1 text-xs text-gray-500">and {refundsDue.length - 5} more</p>}
+            </div>
+            {filterStatus !== REFUND_DUE && (
+              <button onClick={() => setFilterStatus(REFUND_DUE)}
+                className="shrink-0 text-sm font-medium px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-soil hover:bg-gray-50">
+                Show refunds due
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Filters toolbar */}
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <div className="relative basis-full sm:basis-0 flex-1 sm:min-w-48">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
-          <input aria-label="Search by customer or order ID"
+          <input aria-label="Search by customer, farmer or order ID"
             type="text"
-            placeholder="Search by customer or order ID…"
+            placeholder="Search by customer, farmer or order ID…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-8 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-paddy"
@@ -187,6 +261,7 @@ export default function OrdersPage() {
           {STATUSES.map((s) => (
             <option key={s} value={s} className="capitalize">{s}</option>
           ))}
+          <option value={REFUND_DUE}>Refund due (GCash)</option>
         </select>
 
         <select
@@ -307,6 +382,7 @@ export default function OrdersPage() {
                           <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-600'}`}>
                             {orderStatusLabel(order.status, order.deliveryMethod)}
                           </span>
+                          {order.paymentStatus === REFUND_DUE && <RefundDuePill since={order.refundDueAt} />}
                           {actionsFor(order).map((action) => (
                             <button
                               key={action.next}
@@ -319,7 +395,7 @@ export default function OrdersPage() {
                           ))}
                         </div>
                       ) : (
-                        <div className="flex items-center justify-center gap-1">
+                        <div className="flex items-center justify-center gap-1 flex-wrap">
                           {updatingId === order.id && (
                             <Loader2 size={12} className="animate-spin text-gray-500" />
                           )}
@@ -336,6 +412,7 @@ export default function OrdersPage() {
                               </option>
                             ))}
                           </select>
+                          {order.paymentStatus === REFUND_DUE && <RefundDuePill since={order.refundDueAt} />}
                         </div>
                       )}
                     </td>
@@ -352,6 +429,8 @@ export default function OrdersPage() {
                         <p className="text-xs text-gray-600 mb-2">
                           <span className="font-semibold text-gray-500">Payment:</span> {PAYMENT_METHOD_LABELS[order.paymentMethod] ?? order.paymentMethod}
                           {order.paymentMethod === 'gcash' && <> ({PAYMENT_STATUS_LABELS[order.paymentStatus as PaymentStatus] ?? order.paymentStatus})</>}
+                          <span className="mx-2 text-gray-300">·</span>
+                          <span className="font-semibold text-gray-500">Farmer:</span> {order.farmer ? `${order.farmer.name} (${order.farmer.email})` : '—'}
                           <span className="mx-2 text-gray-300">·</span>
                           <span className="font-semibold text-gray-500">Fulfillment:</span> {order.deliveryMethod === 'delivery' ? `Delivery${order.deliveryTown ? ` to ${order.deliveryTown}` : ''}` : 'Pickup'}
                         </p>

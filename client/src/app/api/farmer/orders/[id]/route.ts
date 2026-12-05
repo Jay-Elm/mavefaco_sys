@@ -3,7 +3,7 @@ import { getActiveAuthUser } from "@/lib/getActiveAuthUser";
 import { authorize } from "@/lib/authorize";
 import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
-import { paymentAfterCancel, shipBlockedReason } from "@/lib/payment";
+import { paymentAfterCancel, refundClock, shipBlockedReason } from "@/lib/payment";
 import { notifyCustomer, orderNoteSchema, type OrderEvent } from "@/lib/orderUpdates";
 import { handsOver, nextOrderStatuses } from "@/lib/orderStatus";
 
@@ -63,12 +63,10 @@ export async function PATCH(
     const updated = await prisma.$transaction(async (tx) => {
       // Conditional on the status we validated against, so two concurrent
       // requests can't both apply (and both restock).
+      const paymentStatus = status === "cancelled" ? paymentAfterCancel(order.paymentMethod, order.paymentStatus) : order.paymentStatus;
       const { count } = await tx.order.updateMany({
         where: { id: orderId, status: order.status, paymentStatus: order.paymentStatus },
-        data: {
-          status,
-          ...(status === "cancelled" && { paymentStatus: paymentAfterCancel(order.paymentMethod, order.paymentStatus) }),
-        },
+        data: { status, paymentStatus, ...refundClock(order.paymentStatus, paymentStatus) },
       });
       if (count === 0) throw new StaleStatusError();
 

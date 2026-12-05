@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { getActiveAuthUser } from '@/lib/getActiveAuthUser'
 import { NextRequest, NextResponse } from 'next/server'
-import { paymentAfterCancel } from '@/lib/payment'
+import { paymentAfterCancel, refundClock } from '@/lib/payment'
 
 // Customer-allowed status transitions
 const ALLOWED_TRANSITIONS: Record<string, string> = {
@@ -47,10 +47,11 @@ export async function PATCH(
     // Conditional on the status we validated against, so a concurrent
     // cancel (e.g. the farmer rejecting at the same moment) can't also apply
     // and restock a second time.
+    const paymentStatus = status === 'cancelled' ? paymentAfterCancel(order.paymentMethod, order.paymentStatus) : order.paymentStatus
     const { count } = await tx.order.updateMany({
       where: { id: orderId, status: order.status },
       // A GCash payment already entered becomes a refund the farmer owes.
-      data: { status, ...(status === 'cancelled' && { paymentStatus: paymentAfterCancel(order.paymentMethod, order.paymentStatus) }) },
+      data: { status, ...(status === 'cancelled' && { paymentStatus, ...refundClock(order.paymentStatus, paymentStatus) }) },
     })
     if (count === 0) return null
 

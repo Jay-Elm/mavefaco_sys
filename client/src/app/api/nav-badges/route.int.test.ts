@@ -51,7 +51,7 @@ describe("GET /api/nav-badges", () => {
     });
   });
 
-  it("counts what staff have to review: pending listings (not suspended ones) and IDs to verify", async () => {
+  it("counts what staff have to review: pending listings (not suspended ones), IDs to verify and refunds due", async () => {
     const farmer = await createUser({ role: "farmer" });
     await createProduct(farmer.id, { approved: false });
     await suspend((await createProduct(farmer.id)).id);
@@ -61,9 +61,11 @@ describe("GET /api/nav-badges", () => {
     await createIdSubmission(verified.id, { status: "approved", reviewedAt: new Date() });
     await prisma.user.update({ where: { id: verified.id }, data: { verified: true } });
     await createIdSubmission((await createUser({ role: "farmer" })).id, { status: "rejected", reviewedAt: new Date() });
+    await placedOrder({ status: "cancelled", paymentMethod: "gcash", paymentStatus: "refund_due" });
+    await placedOrder({ status: "cancelled", paymentMethod: "gcash", paymentStatus: "refunded" });
 
     for (const role of ["manager", "admin"] as const) {
-      expect(await badges(await createUser({ role }))).toEqual({ "/dashboard/products": 1, "/dashboard/users": 1 });
+      expect(await badges(await createUser({ role }))).toEqual({ "/dashboard/products": 1, "/dashboard/users": 1, "/dashboard/orders": 1 });
     }
   });
 
