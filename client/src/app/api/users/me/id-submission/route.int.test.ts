@@ -31,7 +31,10 @@ function submit(as: SessionUser, f: Fields = {}) {
 }
 const withdraw = (as: SessionUser) =>
   DELETE(new NextRequest("http://localhost:3000/api/users/me/id-submission", { method: "DELETE", headers: { cookie: `token=${sessionToken(as)}` } }));
-const uploads = (calls: { method: string; url: string }[]) => calls.filter((c) => c.method === "POST").map((c) => c.url.split("/id-verification/")[1]);
+// Only uploads into the ID bucket: the live-update signal (lib/liveSignal.ts)
+// is a POST too, and may land in `calls` whenever its deferred send runs.
+const uploads = (calls: { method: string; url: string }[]) =>
+  calls.filter((c) => c.method === "POST" && c.url.includes("/id-verification/")).map((c) => c.url.split("/id-verification/")[1]);
 const deletes = (calls: { paths?: string[] }[]) => calls.flatMap((c) => c.paths ?? []);
 
 afterEach(() => {
