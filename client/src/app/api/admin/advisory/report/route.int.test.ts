@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GET, POST } from "./route";
+import { DELETE, GET, POST } from "./route";
 import { prisma } from "@/lib/prisma";
 import { createCropType, createPlanting, createUser, request, type SessionUser } from "@/test-utils/integration/helpers";
 
@@ -15,6 +15,7 @@ const gemini = () =>
 
 const get = (as?: SessionUser) => GET(request("/api/admin/advisory/report", { as }));
 const post = (as?: SessionUser) => POST(request("/api/admin/advisory/report", { method: "POST", as }));
+const clear = (as?: SessionUser) => DELETE(request("/api/admin/advisory/report", { method: "DELETE", as }));
 
 async function someReports() {
   const farmer = await createUser({ role: "farmer", name: "Juan Farmer" });
@@ -69,13 +70,38 @@ describe("AI crop report", () => {
     expect((await (await get(manager)).json()).report.newer).toBe(1);
   });
 
+  it("clears the saved reports so a new one can be made straight away, and audits it", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    vi.stubGlobal("fetch", gemini());
+    const admin = await createUser({ role: "admin" });
+    await someReports();
+    expect((await post(admin)).status).toBe(201);
+    expect((await post(admin)).status).toBe(429); // the minute's wait
+
+    const res = await clear(admin);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ enabled: true, report: null });
+    expect(await prisma.aiReport.count()).toBe(0);
+    expect(await prisma.cropLog.count()).toBe(1); // members' reports are kept
+    expect(await prisma.auditLog.findFirst({ where: { action: "CLEAR_AI_REPORTS" } })).toMatchObject({ entityType: "AI_REPORT", userId: admin.id });
+    expect((await (await get(admin)).json()).report).toBeNull();
+    expect((await post(admin)).status).toBe(201); // from scratch again
+
+    // Clearing when there is nothing is fine and writes no audit entry.
+    await clear(admin);
+    expect((await clear(admin)).status).toBe(200);
+    expect(await prisma.auditLog.count({ where: { action: "CLEAR_AI_REPORTS" } })).toBe(2);
+  });
+
   it("is for staff only", async () => {
     expect((await get()).status).toBe(401);
     expect((await post()).status).toBe(401);
+    expect((await clear()).status).toBe(401);
     for (const role of ["customer", "farmer"] as const) {
       const user = await createUser({ role });
       expect((await get(user)).status).toBe(403);
       expect((await post(user)).status).toBe(403);
+      expect((await clear(user)).status).toBe(403);
     }
   });
 });

@@ -39,6 +39,18 @@ export default function StaffAdvisoryPage() {
     }
   }
 
+  async function clear(): Promise<string | null> {
+    try {
+      const res = await fetch('/api/admin/advisory/report', { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } })
+      const d = await res.json()
+      if (!res.ok) return d.error ?? 'Failed to clear the AI report'
+      setAi(d)
+      return null
+    } catch {
+      return 'Failed to clear the AI report'
+    }
+  }
+
   useEffect(() => {
     if (!token) return
     fetch('/api/admin/advisory', { headers: { Authorization: `Bearer ${token}` } })
@@ -78,7 +90,7 @@ export default function StaffAdvisoryPage() {
 
       <WeatherForecast className="mb-6" />
 
-      <AiReportPanel enabled={ai.enabled} report={ai.report} onGenerate={generate} />
+      <AiReportPanel enabled={ai.enabled} report={ai.report} onGenerate={generate} onClear={clear} />
 
       {groups.length > 0 && (
         <p className="text-sm text-gray-700 mb-3">

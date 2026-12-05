@@ -14,7 +14,7 @@ import { POST as suspend } from "./admin/products/[id]/suspend/route";
 import { PATCH as linkCrop } from "./admin/products/[id]/crop/route";
 import { GET as supply } from "./admin/supply/route";
 import { GET as advisory } from "./admin/advisory/route";
-import { GET as aiReport } from "./admin/advisory/report/route";
+import { GET as aiReport, DELETE as clearAiReport } from "./admin/advisory/report/route";
 import { GET as reports } from "./admin/reports/route";
 import { GET as purchases } from "./admin/reports/purchases/route";
 import { GET as farmerStats } from "./admin/farmer-stats/route";
@@ -66,6 +66,10 @@ const calls: Record<string, () => Promise<Call>> = {
   "upcoming supply": async () => (as) => supply(request("/api/admin/supply", { as })),
   "crop advisory": async () => (as) => advisory(request("/api/admin/advisory", { as })),
   "AI report status": async () => (as) => aiReport(request("/api/admin/advisory/report", { as })),
+  "clear the AI report": async () => {
+    await prisma.aiReport.create({ data: { content: {}, model: "test", reportCount: 0 } });
+    return (as) => clearAiReport(request("/api/admin/advisory/report", { method: "DELETE", as }));
+  },
   "sales reports": async () => (as) => reports(request("/api/admin/reports", { as })),
   "sales reports for a month": async () => (as) => reports(request("/api/admin/reports?period=2026-11", { as })),
   "a year's purchases": async () => (as) => purchases(request("/api/admin/reports/purchases?period=2026", { as })),

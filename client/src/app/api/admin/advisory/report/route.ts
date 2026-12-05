@@ -85,3 +85,22 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Failed to make the AI report" }, { status: 500 });
   }
 }
+
+/**
+ * DELETE /api/admin/advisory/report — clear the saved AI reports, so the
+ * page starts over with no report. Audited against the latest one cleared.
+ */
+export async function DELETE(req: NextRequest) {
+  const auth = await staff(req);
+  if (auth.error) return auth.error;
+  try {
+    const last = await prisma.aiReport.findFirst({ orderBy: { id: "desc" }, select: { id: true } });
+    if (last) {
+      await prisma.aiReport.deleteMany({});
+      await logAudit("CLEAR_AI_REPORTS", "AI_REPORT", last.id, auth.user.id);
+    }
+    return NextResponse.json({ enabled: !!process.env.GEMINI_API_KEY, report: null });
+  } catch {
+    return NextResponse.json({ error: "Failed to clear the AI report" }, { status: 500 });
+  }
+}

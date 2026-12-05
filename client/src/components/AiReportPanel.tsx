@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { AlertCircle, ArrowRight, Loader2, RefreshCw, Sparkles } from 'lucide-react'
+import { AlertCircle, ArrowRight, Loader2, RefreshCw, Sparkles, Trash2 } from 'lucide-react'
 import type { AiReportContent } from '@/lib/aiReport'
+import { useDialog } from '@/contexts/DialogContext'
 
 export interface SavedAiReport {
   id: number
@@ -34,14 +35,19 @@ export default function AiReportPanel({
   enabled,
   report,
   onGenerate,
+  onClear,
 }: {
   enabled: boolean
   report: SavedAiReport | null
   /** Asks for a new report; resolves to an error message, or null on success. */
   onGenerate: () => Promise<string | null>
+  /** Clears the saved reports; resolves to an error message, or null on success. */
+  onClear: () => Promise<string | null>
 }) {
   const router = useRouter()
+  const dialog = useDialog()
   const [busy, setBusy] = useState(false)
+  const [clearing, setClearing] = useState(false)
   const [error, setError] = useState('')
 
   async function generate() {
@@ -49,6 +55,20 @@ export default function AiReportPanel({
     setError('')
     setError((await onGenerate()) ?? '')
     setBusy(false)
+  }
+
+  async function clear() {
+    const ok = await dialog.confirm({
+      title: 'Clear the AI report?',
+      message: 'The saved report is removed and the page starts over with no report. Members’ crop reports below are not touched.',
+      confirmLabel: 'Clear',
+      tone: 'danger',
+    })
+    if (!ok) return
+    setClearing(true)
+    setError('')
+    setError((await onClear()) ?? '')
+    setClearing(false)
   }
 
   function openDraft() {
@@ -85,7 +105,20 @@ export default function AiReportPanel({
               : 'Not set up yet: add a Gemini API key (GEMINI_API_KEY) to turn it on.'}
           </p>
         </div>
-        {button}
+        <div className="flex flex-wrap items-center gap-2">
+          {report && (
+            <button
+              type="button"
+              onClick={clear}
+              disabled={busy || clearing}
+              className="inline-flex items-center gap-1.5 border border-gray-300 hover:bg-gray-50 disabled:opacity-50 text-gray-700 text-sm font-medium px-3.5 py-2 rounded-lg"
+            >
+              {clearing ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
+              Clear
+            </button>
+          )}
+          {button}
+        </div>
       </div>
 
       {error && <p className="mt-3 text-sm text-red-600 flex items-center gap-1.5"><AlertCircle size={14} /> {error}</p>}
