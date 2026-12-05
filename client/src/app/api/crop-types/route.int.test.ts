@@ -30,6 +30,19 @@ describe("crop types", () => {
     ]);
   });
 
+  it("staff set a crop's best planting months; leaving them out keeps them", async () => {
+    for (const role of ["manager", "admin"] as const) {
+      const staff = await createUser({ role });
+      const crop = await (await post(staff, { ...pechay, name: `Pechay ${role}`, plantingMonths: [12, 10, 11, 10] })).json();
+      expect(crop.plantingMonths).toEqual([10, 11, 12]);
+      const putAs = (body: unknown) => put(request(`/api/crop-types/${crop.id}`, { method: "PUT", as: staff, body }), params({ id: String(crop.id) }));
+
+      expect((await (await putAs({ ...pechay, name: crop.name, daysToHarvestMax: 50 })).json()).plantingMonths).toEqual([10, 11, 12]);
+      expect((await putAs({ ...pechay, name: crop.name, plantingMonths: [13] })).status).toBe(400);
+      expect((await (await putAs({ ...pechay, name: crop.name, plantingMonths: [] })).json()).plantingMonths).toEqual([]);
+    }
+  });
+
   it("can't delete a crop that plantings use", async () => {
     const crop = await createCropType();
     await createPlanting((await createUser({ role: "farmer" })).id, { cropTypeId: crop.id });

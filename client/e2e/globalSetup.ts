@@ -48,6 +48,7 @@ export default async function globalSetup() {
     const farmer = await user(SEED.farmer.email, SEED.farmer.name, "farmer", {
       gcashName: SEED.farmer.gcashName,
       gcashNumber: SEED.farmer.gcashNumber,
+      deliveryMinimum: SEED.farmer.deliveryMinimum,
     });
     const farmer2 = await user(SEED.farmerNoGcash.email, SEED.farmerNoGcash.name, "farmer");
     await user(SEED.manager.email, SEED.manager.name, "manager", { totpEnabled: true });
@@ -63,7 +64,7 @@ export default async function globalSetup() {
     await product(farmer2, SEED.productNoGcash);
     await product(farmer2, SEED.productDetails);
     await db.query(
-      `UPDATE "Product" SET seasonal = true, "storageNote" = '3 days in the fridge', "minOrder" = 2 WHERE name = $1`,
+      `UPDATE "Product" SET "harvestedOn" = DATE '2026-01-15' WHERE name = $1`,
       [SEED.productDetails],
     );
   } finally {

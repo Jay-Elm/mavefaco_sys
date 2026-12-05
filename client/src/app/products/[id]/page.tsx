@@ -2,14 +2,16 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
-import { ArrowLeft, Clock, Sprout } from 'lucide-react'
-import { CrateLabel, SeasonalTag } from '@/components/ProductCard'
+import { ArrowLeft, CalendarCheck, Sprout } from 'lucide-react'
+import { CrateLabel } from '@/components/ProductCard'
 import AddToCartButton from '@/components/AddToCartButton'
 import ReviewsSection from '@/components/ReviewsSection'
 import { redirectRoles } from '@/lib/serverSession'
 import { withComingSoon } from '@/lib/comingSoon'
 import { fmtDay, fmtWindow } from '@/components/cropDisplay'
-import { fmtQty, minBuyable } from '@/lib/units'
+import { deliveryMinimumNote } from '@/lib/deliveryMinimum'
+import { harvestedLabel } from '@/lib/harvested'
+import { toDateString } from '@/lib/planting'
 
 export default async function ProductDetailPage({
   params,
@@ -27,7 +29,7 @@ export default async function ProductDetailPage({
     where: { id: productId },
     include: {
       category: true,
-      farmer: { select: { id: true, name: true } },
+      farmer: { select: { id: true, name: true, deliveryMinimum: true } },
     },
   })
 
@@ -66,7 +68,6 @@ export default async function ProductDetailPage({
             <Link href={`/products?categoryId=${product.category.id}`} className="text-sm text-gray-600 hover:text-paddy">
               {product.category.name}
             </Link>
-            {product.seasonal && <SeasonalTag />}
           </div>
           <h1 className="mt-1 font-display text-5xl sm:text-6xl font-extrabold leading-[0.95]">{product.name}</h1>
 
@@ -79,14 +80,11 @@ export default async function ProductDetailPage({
             <p className="mt-5 text-[1.05rem] leading-relaxed text-gray-700 max-w-[60ch] whitespace-pre-wrap">{product.description}</p>
           )}
 
-          {product.storageNote && (
-            <div className="mt-5 rounded-lg bg-white border border-gray-200 px-4 py-3 text-sm flex items-start gap-2 max-w-[60ch]">
-              <Clock size={16} className="mt-0.5 shrink-0 text-paddy" aria-hidden="true" />
-              <p>
-                <span className="font-semibold">How long it keeps:</span>{' '}
-                <span className="text-gray-700 whitespace-pre-wrap">{product.storageNote}</span>
-              </p>
-            </div>
+          {product.harvestedOn && (
+            <p className="mt-5 inline-flex items-center gap-2 self-start rounded-lg bg-white border border-gray-200 px-4 py-2.5 text-sm font-semibold">
+              <CalendarCheck size={16} className="shrink-0 text-paddy" aria-hidden="true" />
+              {harvestedLabel(toDateString(product.harvestedOn))}
+            </p>
           )}
 
           {comingSoon && (
@@ -105,10 +103,10 @@ export default async function ProductDetailPage({
                 {product.stock > 0 ? `${parseFloat(product.stock.toFixed(2))} ${product.unit}` : 'Out of stock'}
               </dd>
             </div>
-            {product.minOrder ? (
+            {deliveryMinimumNote(product.farmer.deliveryMinimum ? Number(product.farmer.deliveryMinimum) : null) ? (
               <div className="flex justify-between gap-4 py-3">
-                <dt className="text-gray-600">Minimum order</dt>
-                <dd className="font-semibold tabular">{fmtQty(minBuyable(product.unit, product.minOrder))} {product.unit}</dd>
+                <dt className="text-gray-600">Delivery</dt>
+                <dd className="text-right">{deliveryMinimumNote(Number(product.farmer.deliveryMinimum))} <span className="text-gray-500">(no minimum for pickup)</span></dd>
               </div>
             ) : null}
             <div className="flex justify-between gap-4 py-3">
@@ -136,7 +134,6 @@ export default async function ProductDetailPage({
                 unit: product.unit,
                 farmerId: product.farmer.id,
                 farmerName: product.farmer.name,
-                minOrder: product.minOrder,
               }}
             />
           </div>

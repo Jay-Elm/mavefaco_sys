@@ -3,7 +3,8 @@ import { getActiveAuthUser } from '@/lib/getActiveAuthUser'
 import { NextRequest, NextResponse } from 'next/server'
 import { orderSchema } from '@/validators/order'
 import { ROLES } from '@/lib/roles'
-import { fmtQty, isValidQuantity, minBuyable, unitStep } from '@/lib/units'
+import { isValidQuantity, unitStep } from '@/lib/units'
+import { deliveryMinimumMessage, deliveryShortfall } from '@/lib/deliveryMinimum'
 import { DELIVERY_AREA_TEXT } from '@/lib/deliveryArea'
 
 export async function POST(req: NextRequest) {
@@ -40,10 +41,6 @@ export async function POST(req: NextRequest) {
             ? `"${product.name}" is sold in whole numbers (per ${product.unit})`
             : `"${product.name}" is sold in steps of ${unitStep(product.unit)} ${product.unit}`)
         }
-        // The farmer's minimum order (round up to a step, as the page does).
-        const min = minBuyable(product.unit, product.minOrder)
-        if (product.minOrder && item.quantity < min - 1e-9)
-          throw new Error(`"${product.name}" has a minimum order of ${fmtQty(min)} ${product.unit}`)
         if (product.stock < item.quantity) {
           throw new Error(`Insufficient stock for "${product.name}" (only ${product.stock} left)`)
         }
@@ -79,6 +76,14 @@ export async function POST(req: NextRequest) {
         const product = products.find(p => p.id === item.productId)!
         return sum + Number(product.price) * item.quantity
       }, 0)
+
+      // The farmer's delivery minimum, in pesos; pickup orders have none.
+      if (deliveryMethod === 'delivery') {
+        const farmer = await tx.user.findUnique({ where: { id: products[0].farmerId }, select: { name: true, deliveryMinimum: true } })
+        const minimum = farmer?.deliveryMinimum ? Number(farmer.deliveryMinimum) : null
+        if (minimum && deliveryShortfall(minimum, totalAmount) > 0)
+          throw new Error(deliveryMinimumMessage(farmer!.name, minimum, totalAmount))
+      }
 
       const created = await tx.order.create({
         data: {

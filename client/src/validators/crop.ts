@@ -16,7 +16,7 @@ const calendarDate = (label: string) =>
       }),
   );
 
-const notInFuture = (label: string) =>
+export const notInFuture = (label: string) =>
   calendarDate(label).refine((v) => v <= todayPH(), { message: `${label} can't be in the future` });
 
 // Kilograms or square metres: positive, with a generous upper bound.
@@ -43,6 +43,9 @@ const cropTypeFields = z.object({
     z.array(z.string().trim().toLowerCase().max(60, tooLong("Each other name", 60))).max(30, "At most 30 other names")
       .transform((a) => [...new Set(a.filter(Boolean))]),
   ).optional(),
+  // The months the crop is best planted, 1–12 (empty: not set).
+  plantingMonths: z.array(z.number().int().min(1, "Months run 1 to 12").max(12, "Months run 1 to 12")).max(12)
+    .transform((a) => [...new Set(a)].sort((x, y) => x - y)).optional(),
   // Optional citation for the range; blank clears it.
   source: z.preprocess(
     (v) => (typeof v === "string" && v.trim() ? v : null),

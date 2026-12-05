@@ -185,7 +185,7 @@ export default function NewProductPage() {
           onChange={(v) => setForm((prev) => ({ ...prev, cropTypeId: v }))}
         />
 
-        <ProductDetailsFields value={details} unit={form.unit} onChange={setDetails} />
+        <ProductDetailsFields value={details} onChange={setDetails} />
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Product Photo <span className="text-gray-500">(optional)</span></label>

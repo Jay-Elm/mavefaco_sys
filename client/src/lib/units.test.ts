@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isValidQuantity, maxBuyable, minBuyable, minOrderError, numericText, snapQuantity, stockError, unitStep } from './units'
+import { isValidQuantity, maxBuyable, minBuyable, numericText, snapQuantity, stockError, unitStep } from './units'
 
 describe('unitStep', () => {
   it('lets kilos and liters go in quarters', () => {
@@ -65,25 +65,14 @@ describe('numericText', () => {
   })
 })
 
-describe('minimum orders', () => {
+describe('the least a customer can buy', () => {
   it('starts at the minimum, rounded up to a step', () => {
     expect(minBuyable('kg')).toBe(0.25)
-    expect(minBuyable('kg', 2)).toBe(2)
-    expect(minBuyable('kg', 1.1)).toBe(1.25)
-    expect(minBuyable('piece', 0.5)).toBe(1)
+    expect(minBuyable('piece')).toBe(1)
   })
 
-  it('never snaps below the minimum, and gives up when less is left', () => {
-    expect(snapQuantity(0.25, 10, 'kg', 2)).toBe(2)
-    expect(snapQuantity(3, 10, 'kg', 2)).toBe(3)
-    expect(snapQuantity(5, 4, 'bundle', 3)).toBe(4)
-    expect(snapQuantity(5, 2, 'bundle', 3)).toBeNull()
-  })
-
-  it('must fit the unit', () => {
-    expect(minOrderError(null, 'kg')).toBeNull()
-    expect(minOrderError(1.5, 'kg')).toBeNull()
-    expect(minOrderError(1.1, 'kg')).toMatch(/steps of 0.25 kg/)
-    expect(minOrderError(2.5, 'bundle')).toMatch(/whole number/)
+  it('gives up when less than one step is left', () => {
+    expect(snapQuantity(5, 4, 'bundle')).toBe(4)
+    expect(snapQuantity(1, 0.2, 'kg')).toBeNull()
   })
 })

@@ -7,7 +7,8 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Trash2, Plus, Minus, ShoppingCart, Package, ArrowLeft, Loader2, Wallet, MapPin, AlertTriangle, LogIn, UserPlus, X, Info, CheckCircle2 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
-import { fmtQty, maxBuyable, minBuyable, unitStep } from '@/lib/units'
+import { fmtQty, maxBuyable, unitStep } from '@/lib/units'
+import { deliveryMinimumMessage, deliveryShortfall } from '@/lib/deliveryMinimum'
 import { DELIVERY_AREA_TEXT } from '@/lib/deliveryArea'
 import LocationPicker, { type SavedLocation } from '@/components/LocationPicker'
 import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
@@ -56,22 +57,24 @@ function CartView() {
   const [stockWarning, setStockWarning] = useState<string | null>(null)
   const [checkingStock, setCheckingStock] = useState(false)
   const stockChecked = useRef(false)
-  // GCash only when this farmer has set it up (null while checking).
-  const [gcash, setGcash] = useState<{ farmerId: number; ok: boolean } | null>(null)
+  // GCash only when this farmer has set it up (null while checking), and
+  // the least a delivery order from them must come to.
+  const [gcash, setGcash] = useState<{ farmerId: number; ok: boolean; deliveryMinimum: number | null } | null>(null)
   const [location, setLocation] = useState<SavedLocation | null>(null)
   const [picking, setPicking] = useState(false)
   const farmerId = active?.farmerId
   const gcashOk = gcash && gcash.farmerId === farmerId ? gcash.ok : null
+  const deliveryMinimum = gcash && gcash.farmerId === farmerId ? gcash.deliveryMinimum : null
 
   useEffect(() => {
     if (!token || !farmerId) return
     fetch(`/api/orders/options?farmerId=${farmerId}`, { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.json())
       .then(d => {
-        setGcash({ farmerId, ok: Boolean(d.gcash) })
+        setGcash({ farmerId, ok: Boolean(d.gcash), deliveryMinimum: typeof d.deliveryMinimum === 'number' ? d.deliveryMinimum : null })
         if (!d.gcash) setPaymentMethod(m => (m === 'gcash' ? 'cod' : m))
       })
-      .catch(() => setGcash({ farmerId, ok: false }))
+      .catch(() => setGcash({ farmerId, ok: false, deliveryMinimum: null }))
   }, [token, farmerId])
 
   useEffect(() => {
@@ -83,7 +86,9 @@ function CartView() {
   }, [token])
 
   const hasSpot = location?.deliveryLat != null && Boolean(location?.deliveryAddress)
-  const deliveryBlocked = deliveryMethod === 'delivery' && !(hasSpot && location?.deliveryTown)
+  // Below the farmer's delivery minimum: add more or choose Pickup.
+  const deliveryShort = deliveryMethod === 'delivery' ? deliveryShortfall(deliveryMinimum, totalAmount) : 0
+  const deliveryBlocked = deliveryMethod === 'delivery' && (!(hasSpot && location?.deliveryTown) || deliveryShort > 0)
 
   useEffect(() => {
     if (!cartReady || stockChecked.current || allItems.length === 0) return
@@ -287,8 +292,6 @@ function CartView() {
                     <button
                       aria-label={`Less ${item.name}`}
                       onClick={() => updateQuantity(item.productId, parseFloat((item.quantity - unitStep(item.unit)).toFixed(2)))}
-                      // At the farmer's minimum order, remove the item instead.
-                      disabled={Boolean(item.minOrder) && item.quantity - unitStep(item.unit) < minBuyable(item.unit, item.minOrder) - 1e-9}
                       className="px-2.5 py-1.5 hover:bg-gray-100 transition-colors text-gray-600 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <Minus size={14} />
@@ -307,7 +310,6 @@ function CartView() {
                   </div>
                   <span className="text-xs text-gray-500">
                     of {parseFloat(item.stock.toFixed(2))} {item.unit} available
-                    {item.minOrder ? <> · minimum {fmtQty(minBuyable(item.unit, item.minOrder))} {item.unit}</> : null}
                   </span>
                 </div>
               </div>
@@ -399,7 +401,20 @@ function CartView() {
               </div>
               <p className="mt-1.5 flex items-start gap-1 text-xs text-gray-500">
                 <Info size={12} className="shrink-0 mt-0.5" /> Delivery only within {DELIVERY_AREA_TEXT}.
+                {deliveryMinimum ? <> {active.farmerName} delivers orders of ₱{deliveryMinimum.toFixed(2)} or more.</> : null}
               </p>
+
+              {deliveryShort > 0 && deliveryMinimum && (
+                <div role="alert" className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+                  <AlertTriangle size={14} className="shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p>{deliveryMinimumMessage(active.farmerName, deliveryMinimum, totalAmount)}</p>
+                    <button type="button" onClick={() => setDeliveryMethod('pickup')} className="mt-1.5 font-medium text-paddy hover:underline">
+                      Choose Pickup
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {deliveryMethod === 'delivery' && (
                 <div className={`mt-3 rounded-lg border px-3 py-2.5 text-xs ${hasSpot && !location?.deliveryTown ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-gray-200 bg-gray-50 text-gray-600'}`}>

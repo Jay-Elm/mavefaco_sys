@@ -17,8 +17,6 @@ interface Props {
     unit: string
     farmerId: number
     farmerName: string
-    /** The farmer's minimum order, in the unit. */
-    minOrder: number | null
   }
 }
 
@@ -32,8 +30,8 @@ export default function AddToCartButton({ product }: Props) {
 
   const step = unitStep(product.unit)
   const maxQty = maxBuyable(product.stock, product.unit)
-  // The least they can buy: the farmer's minimum order, or one step.
-  const minQty = minBuyable(product.unit, product.minOrder)
+  // The least they can buy: one step of the unit.
+  const minQty = minBuyable(product.unit)
   const [showModal, setShowModal] = useState(false)
   const [quantity, setQuantity] = useState(minQty)
   // What's in the box while typing; snapped to a step when it loses focus.
@@ -57,7 +55,7 @@ export default function AddToCartButton({ product }: Props) {
 
   function changeQty(delta: number) {
     setQtyText(null)
-    setQuantity(q => snapQuantity(q + delta, product.stock, product.unit, product.minOrder) ?? q)
+    setQuantity(q => snapQuantity(q + delta, product.stock, product.unit) ?? q)
   }
 
   function handleQtyInput(val: string) {
@@ -65,7 +63,7 @@ export default function AddToCartButton({ product }: Props) {
     const cleaned = numericText(val, step < 1)
     setQtyText(cleaned)
     const n = parseFloat(cleaned)
-    if (!isNaN(n) && n > 0) setQuantity(snapQuantity(n, product.stock, product.unit, product.minOrder) ?? minQty)
+    if (!isNaN(n) && n > 0) setQuantity(snapQuantity(n, product.stock, product.unit) ?? minQty)
   }
 
   function commitQtyText() {
@@ -82,7 +80,6 @@ export default function AddToCartButton({ product }: Props) {
       unit: product.unit,
       farmerId: product.farmerId,
       farmerName: product.farmerName,
-      minOrder: product.minOrder,
     }, qty)
   }
 
@@ -107,11 +104,11 @@ export default function AddToCartButton({ product }: Props) {
   if (isAuthenticated && user?.role !== 'customer') return null
 
   if (maxQty < minQty - 1e-9) {
-    // Out of stock, or less left than the farmer's minimum order.
+    // Out of stock.
     return (
       <div className="space-y-2">
         <button disabled className="btn w-full bg-gray-100 text-gray-500 cursor-not-allowed">
-          {maxQty < step ? 'Out of Stock' : `Only ${fmtQty(maxQty)} ${product.unit} left (minimum ${fmtQty(minQty)})`}
+          Out of Stock
         </button>
         <button
           onClick={handleMessageFarmer}
@@ -205,9 +202,6 @@ export default function AddToCartButton({ product }: Props) {
                   <p className="text-xs text-gray-600 tabular">
                     {fmtQty(product.stock)} {product.unit} available · {step < 1 ? `in steps of ${step}` : 'whole numbers only'}
                   </p>
-                  {product.minOrder ? (
-                    <p className="text-xs font-semibold text-paddy-deep">Minimum order: {fmtQty(minQty)} {product.unit}</p>
-                  ) : null}
                 </div>
 
                 {/* Subtotal */}

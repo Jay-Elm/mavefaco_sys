@@ -59,6 +59,9 @@ model User {
   // short note about it. Both optional, written by the farmer.
   farmLocation String?
   farmAbout    String?
+  // The least a delivery order from this farmer must come to, in pesos
+  // (null: no minimum). Pickup orders have none.
+  deliveryMinimum Decimal? @db.Decimal(10, 2)
   // When the person ticked "I am 18 or older and agree to the Terms of
   // Service and Privacy Policy" at registration (null: registered before it).
   termsAcceptedAt DateTime?
@@ -201,12 +204,9 @@ model Product {
   cropType      CropType?   @relation(fields: [cropTypeId], references: [id], onDelete: SetNull)
   // Not a farm crop at all (processed goods, fish...): no crop to link.
   notACrop      Boolean     @default(false)
-  // Optional details the farmer adds: a "Seasonal" tag, how long it keeps
-  // (shown on the product page), and the least a customer can order, in
-  // the listing's unit (null: one step of the unit, see src/lib/units.ts).
-  seasonal      Boolean     @default(false)
-  storageNote   String?
-  minOrder      Float?
+  // When it was harvested, shown as "Harvested Dec 3" (null: not given).
+  // Set by the farmer, or by adding a recorded harvest to the stock.
+  harvestedOn   DateTime?   @db.Date
 
   orderItems    OrderItem[]
   reviews       Review[]
@@ -239,6 +239,10 @@ model CropType {
   // Other names in English, Filipino or Bikol; a listing named with any of
   // them is matched to this crop (src/lib/cropKeywords.ts).
   aliases          String[]   @default([])
+  // The months it is best planted, 1 (January) to 12, set by staff from the
+  // DA guides (empty: not set). Shown to farmers recording a planting and on
+  // the Market page (src/lib/plantingMonths.ts).
+  plantingMonths   Int[]      @default([])
   // The crop's PSA OpenSTAT series (src/lib/psa.ts): production table and
   // name, and farmgate price table and name when PSA prices it.
   psaProductionTable String?

@@ -50,6 +50,8 @@ export interface CropInfo {
   daysToHarvestMax: number | null;
   source?: string | null;
   category?: string;
+  /** Best planting months, 1–12 (empty: not set). */
+  plantingMonths?: number[];
 }
 
 /** A crop's planned harvest over the supply outlook (from expectedSupply()). */

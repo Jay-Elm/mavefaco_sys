@@ -4,7 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 /**
  * GET /api/orders/options?farmerId= — what checkout can offer for this
- * farmer's products: GCash only when the farmer has set it up.
+ * farmer's products: GCash only when the farmer has set it up, and the
+ * least a delivery order must come to (null: no minimum).
  */
 export async function GET(req: NextRequest) {
   const actor = await getActiveAuthUser(req);
@@ -15,7 +16,10 @@ export async function GET(req: NextRequest) {
 
   const farmer = await prisma.user.findFirst({
     where: { id: farmerId, role: "farmer", deletedAt: null },
-    select: { gcashName: true, gcashNumber: true },
+    select: { gcashName: true, gcashNumber: true, deliveryMinimum: true },
   });
-  return NextResponse.json({ gcash: Boolean(farmer?.gcashName && farmer.gcashNumber) });
+  return NextResponse.json({
+    gcash: Boolean(farmer?.gcashName && farmer.gcashNumber),
+    deliveryMinimum: farmer?.deliveryMinimum ? Number(farmer.deliveryMinimum) : null,
+  });
 }

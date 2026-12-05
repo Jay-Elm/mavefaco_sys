@@ -2,6 +2,7 @@ import { z } from "zod";
 import { MAX, tooLong } from "./limits";
 import { isSafeUrl } from "@/lib/url";
 import { requiredString } from "./helpers";
+import { notInFuture } from "./crop";
 
 const imageUrlField = z
   .string()
@@ -13,16 +14,10 @@ const imageUrlField = z
 // POST /api/products — farmer/admin/manager creating a new product.
 // Optional details the farmer adds (round 3 of the evaluators' suggestions).
 const extras = {
-  seasonal: z.boolean().optional(),
-  // How long it keeps; blank clears it.
-  storageNote: z.preprocess(
-    (v) => (typeof v === "string" ? v.trim() || null : v),
-    z.string().max(MAX.storageNote, tooLong("How long it keeps", MAX.storageNote)).nullable(),
-  ).optional(),
-  // The least a customer can order, in the listing's unit; blank clears it.
-  minOrder: z.preprocess(
+  // When it was harvested ("YYYY-MM-DD", today or earlier); blank clears it.
+  harvestedOn: z.preprocess(
     (v) => (v === "" || v === null ? null : v),
-    z.coerce.number().positive("The minimum order must be more than 0").max(100000, "That minimum order is too large").nullable(),
+    notInFuture("Harvest date").nullable(),
   ).optional(),
 };
 

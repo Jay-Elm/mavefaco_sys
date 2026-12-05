@@ -11,6 +11,8 @@ export interface CropType {
   source?: string | null
   category?: string
   aliases?: string[]
+  /** Best planting months, 1–12 (empty: not set). */
+  plantingMonths?: number[]
   psaProduction?: string | null
   psaPrice?: string | null
 }

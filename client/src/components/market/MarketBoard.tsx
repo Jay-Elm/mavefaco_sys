@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { AlertTriangle, ChevronRight, Info, Loader2, Megaphone, RefreshCw, Search, Sprout, TrendingUp } from 'lucide-react'
 import { CROP_CATEGORIES, byCategory } from '@/lib/cropCategories'
 import { searchCrops } from '@/lib/cropKeywords'
+import { MONTH_NAMES, monthOf, monthsLabel } from '@/lib/plantingMonths'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import { ANNOUNCEMENT_DRAFT_KEY } from '@/components/AiReportPanel'
@@ -74,6 +75,11 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
 
   const byId = new Map(data.rows.map((r) => [r.crop.id, r]))
   const suggestions = data.suggestions.map((id) => byId.get(id)!).filter(Boolean)
+  // Crops whose best planting months (set on Crop Types) include this month.
+  const thisMonth = monthOf(data.today)
+  const monthsSet = data.rows.some((r) => (r.crop.plantingMonths?.length ?? 0) > 0)
+  const inSeason = byCategory(data.rows.map((r) => r.crop))
+    .filter((c) => (c.plantingMonths ?? []).includes(thisMonth))
   const months = lastMonths(data.today)
   const w = data.demandWeeks
   // By default, crops with sales, planned harvests or listings; "Show all"
@@ -182,6 +188,28 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
               </li>
             ))}
           </ol>
+        )}
+      </section>
+
+      {/* Good to plant this month, by the crops' planting calendars */}
+      <section aria-labelledby="season-h">
+        <h2 id="season-h" className="text-lg font-semibold text-soil mb-1">Good to plant in {new Date(Date.UTC(2000, thisMonth - 1, 1)).toLocaleDateString('en-PH', { month: 'long', timeZone: 'UTC' })}</h2>
+        <p className="text-xs text-gray-500 mb-2">Crops whose best planting months include {MONTH_NAMES[thisMonth - 1]}, from the planting months on Crop Types.</p>
+        {inSeason.length === 0 ? (
+          <p className="text-sm text-gray-500">
+            {monthsSet
+              ? 'No crop has this month among its best planting months.'
+              : forStaff ? 'No best planting months are set yet. Set them for each crop on Crop Types.' : 'No best planting months are set yet.'}
+          </p>
+        ) : (
+          <ul className="flex flex-wrap gap-2">
+            {inSeason.map((c) => (
+              <li key={c.id} className="rounded-full border border-paddy/20 bg-white px-3 py-1 text-sm shadow-sm">
+                <span className="font-medium text-soil">{c.name}</span>{' '}
+                <span className="text-xs text-gray-500">({monthsLabel(c.plantingMonths)})</span>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

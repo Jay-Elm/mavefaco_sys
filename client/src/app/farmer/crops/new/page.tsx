@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { inPlantingSeason, monthsLabel } from '@/lib/plantingMonths'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
@@ -102,6 +103,7 @@ export default function NewPlantingPage() {
               {crop.daysToHarvestMin !== null
                 ? `Usually ready ${crop.daysToHarvestMin}–${crop.daysToHarvestMax} days after planting.`
                 : 'No typical growing time on record for this crop: enter when you expect to harvest below.'}
+              {monthsLabel(crop.plantingMonths) && <> <span className="font-medium text-soil">Best planted: {monthsLabel(crop.plantingMonths)}.</span></>}
             </p>
           )}
         </div>
@@ -110,6 +112,11 @@ export default function NewPlantingPage() {
           <label htmlFor="plantedOn" className="block text-xs font-medium text-gray-600 mb-1">Planting date</label>
           <input id="plantedOn" type="date" required max={todayPH()} value={plantedOn} onChange={(e) => setPlantedOn(e.target.value)} className={INPUT} />
           <p className="text-xs text-gray-500 mt-1">For seedlings, the day they went into the field.</p>
+          {crop && plantedOn && !inPlantingSeason(crop.plantingMonths, plantedOn) && (
+            <p role="note" className="mt-1.5 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              This date is outside the best planting months for {crop.name} ({monthsLabel(crop.plantingMonths)}). You can still record it.
+            </p>
+          )}
         </div>
 
         {cropTypeId && <PlantingMarketHint token={token} cropTypeId={cropTypeId} />}

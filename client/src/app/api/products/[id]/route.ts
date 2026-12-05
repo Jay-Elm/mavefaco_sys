@@ -6,7 +6,8 @@ import { cropLinkData } from "@/lib/cropLink";
 import { NextRequest, NextResponse } from "next/server";
 import { productUpdateSchema } from "@/validators/product";
 import { removeListing } from "@/lib/productRemoval";
-import { minOrderError, stockError } from "@/lib/units";
+import { stockError } from "@/lib/units";
+import { fromDateString } from "@/lib/planting";
 
 export async function GET(
   req: NextRequest,
@@ -72,27 +73,24 @@ export async function PATCH(
     const parsed = productUpdateSchema.safeParse(await req.json());
     if (!parsed.success)
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
-    const { name, description, price, stock, unit, imageUrl, categoryId, cropTypeId, notACrop, seasonal, storageNote, minOrder } = parsed.data;
+    const { name, description, price, stock, unit, imageUrl, categoryId, cropTypeId, notACrop, harvestedOn } = parsed.data;
     const link = await cropLinkData(cropTypeId, notACrop);
     if ("error" in link) return NextResponse.json({ error: link.error }, { status: 400 });
-    if (stock !== undefined || unit !== undefined || minOrder !== undefined) {
-      const badStock =
-        stockError(stock ?? product.stock, unit ?? product.unit) ??
-        minOrderError(minOrder !== undefined ? minOrder : product.minOrder, unit ?? product.unit);
+    if (stock !== undefined || unit !== undefined) {
+      const badStock = stockError(stock ?? product.stock, unit ?? product.unit);
       if (badStock) return NextResponse.json({ error: badStock }, { status: 400 });
     }
 
     // Did anything customers read actually change? (Stock alone doesn't
-    // count, nor do the crop the listing is counted under, the Seasonal tag
-    // or the minimum order: none of them is text that needs a review.)
+    // count, nor do the crop the listing is counted under or the harvest
+    // date: neither is text that needs a review.)
     const contentChanged =
       (name !== undefined && name !== product.name) ||
       (description !== undefined && description !== product.description) ||
       (price !== undefined && price !== Number(product.price)) ||
       (unit !== undefined && unit !== product.unit) ||
       (categoryId !== undefined && categoryId !== product.categoryId) ||
-      (imageUrl !== undefined && (imageUrl || null) !== product.imageUrl) ||
-      (storageNote !== undefined && storageNote !== product.storageNote);
+      (imageUrl !== undefined && (imageUrl || null) !== product.imageUrl);
 
     // An approved listing goes back for review; a suspended one is thereby
     // resubmitted: the suspension is lifted and it waits for review.
@@ -110,9 +108,7 @@ export async function PATCH(
         ...(unit !== undefined && { unit }),
         ...(imageUrl !== undefined && { imageUrl: imageUrl || null }),
         ...(categoryId !== undefined && { categoryId }),
-        ...(seasonal !== undefined && { seasonal }),
-        ...(storageNote !== undefined && { storageNote }),
-        ...(minOrder !== undefined && { minOrder }),
+        ...(harvestedOn !== undefined && { harvestedOn: harvestedOn ? fromDateString(harvestedOn) : null }),
         ...link.data,
         ...(contentChanged && { approved: false }),
         ...(resubmit && { suspendedAt: null, suspensionReasons: [], suspensionNote: null, suspendedById: null }),

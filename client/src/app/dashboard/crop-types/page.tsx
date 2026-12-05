@@ -9,11 +9,12 @@ import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import { CROP_CATEGORIES, byCategory } from '@/lib/cropCategories'
 import { searchCrops } from '@/lib/cropKeywords'
 import Pager, { usePaged } from '@/components/Pager'
+import { MONTH_NAMES, monthsLabel } from '@/lib/plantingMonths'
 
 type Row = CropType & { _count: { plantings: number; products: number } }
-type Form = { name: string; category: string; daysToHarvestMin: string; daysToHarvestMax: string; aliases: string; source: string }
+type Form = { name: string; category: string; daysToHarvestMin: string; daysToHarvestMax: string; aliases: string; source: string; plantingMonths: number[] }
 
-const EMPTY: Form = { name: '', category: 'Fruit vegetables', daysToHarvestMin: '', daysToHarvestMax: '', aliases: '', source: '' }
+const EMPTY: Form = { name: '', category: 'Fruit vegetables', daysToHarvestMin: '', daysToHarvestMax: '', aliases: '', source: '', plantingMonths: [] }
 const CELL_INPUT = 'w-full border border-gray-300 rounded-md px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-paddy'
 
 const toForm = (c: CropType): Form => ({
@@ -23,6 +24,7 @@ const toForm = (c: CropType): Form => ({
   daysToHarvestMax: c.daysToHarvestMax === null ? '' : String(c.daysToHarvestMax),
   aliases: (c.aliases ?? []).join(', '),
   source: c.source ?? '',
+  plantingMonths: c.plantingMonths ?? [],
 })
 const toBody = (f: Form) => ({
   name: f.name.trim(),
@@ -31,6 +33,7 @@ const toBody = (f: Form) => ({
   daysToHarvestMax: f.daysToHarvestMax.trim() === '' ? null : Number(f.daysToHarvestMax),
   aliases: f.aliases,
   source: f.source.trim(),
+  plantingMonths: f.plantingMonths,
 })
 
 export default function CropTypesPage() {
@@ -152,9 +155,31 @@ export default function CropTypesPage() {
         </label>
         <input id={`${idPrefix}-aliases`} value={f.aliases} onChange={(e) => set({ ...f, aliases: e.target.value })} placeholder="e.g. talong, eggplant" className={CELL_INPUT} />
       </div>
+      <fieldset className="col-span-2 md:col-span-4">
+        <legend className="block text-xs font-medium text-gray-600 mb-1">
+          Best planting months <span className="font-normal text-gray-500">(shown to farmers when they record a planting; leave all off if no guide says)</span>
+        </legend>
+        <div className="flex flex-wrap gap-1.5">
+          {MONTH_NAMES.map((name, i) => {
+            const m = i + 1
+            const on = f.plantingMonths.includes(m)
+            return (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={on}
+                onClick={() => set({ ...f, plantingMonths: on ? f.plantingMonths.filter((x) => x !== m) : [...f.plantingMonths, m].sort((a, b) => a - b) })}
+                className={`w-12 rounded-md border px-2 py-1 text-xs font-medium transition-colors ${on ? 'bg-paddy text-white border-paddy' : 'bg-white text-gray-600 border-gray-300 hover:border-paddy'}`}
+              >
+                {name}
+              </button>
+            )
+          })}
+        </div>
+      </fieldset>
       <div className="col-span-2 md:col-span-4">
         <label htmlFor={`${idPrefix}-source`} className="block text-xs font-medium text-gray-600 mb-1">
-          Source of the growing time <span className="font-normal text-gray-500">(optional, e.g. the DA production guide)</span>
+          Source of the growing time and months <span className="font-normal text-gray-500">(optional, e.g. the DA production guide)</span>
         </label>
         <input id={`${idPrefix}-source`} maxLength={300} value={f.source} onChange={(e) => set({ ...f, source: e.target.value })} className={CELL_INPUT} />
       </div>
@@ -211,11 +236,12 @@ export default function CropTypesPage() {
 
       <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
+          <table className="w-full min-w-[820px] text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
                 <th className="px-4 py-3 text-left font-medium text-gray-500">Crop</th>
                 <th className="px-4 py-3 text-left font-medium text-gray-500">Harvest (days after planting)</th>
+                <th className="px-4 py-3 text-left font-medium text-gray-500">Best planted</th>
                 <th className="px-4 py-3 text-left font-medium text-gray-500">PSA data</th>
                 <th className="px-4 py-3 text-center font-medium text-gray-500">Listings</th>
                 <th className="px-4 py-3 text-center font-medium text-gray-500">Plantings</th>
@@ -224,18 +250,18 @@ export default function CropTypesPage() {
             </thead>
             <tbody className="divide-y divide-gray-100">
               {shown.length === 0 ? (
-                <tr><td colSpan={6} className="text-center py-12 text-gray-500"><Sprout size={32} className="mx-auto mb-2" />No crops match</td></tr>
+                <tr><td colSpan={7} className="text-center py-12 text-gray-500"><Sprout size={32} className="mx-auto mb-2" />No crops match</td></tr>
               ) : pageItems.map((r, i) => {
                 // Each page starts with its category's heading.
                 const heading = !query.trim() && r.category !== pageItems[i - 1]?.category
                 return (
                   <React.Fragment key={r.id}>
                     {heading && (
-                      <tr className="bg-field"><td colSpan={6} className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">{r.category}</td></tr>
+                      <tr className="bg-field"><td colSpan={7} className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500">{r.category}</td></tr>
                     )}
                     {editingId === r.id ? (
                       <tr className="bg-field">
-                        <td colSpan={6} className="px-4 py-4">
+                        <td colSpan={7} className="px-4 py-4">
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
                             <div className="col-span-2 md:col-span-1">
                               <label htmlFor={`e-name-${r.id}`} className="block text-xs font-medium text-gray-600 mb-1">Name</label>
@@ -262,6 +288,9 @@ export default function CropTypesPage() {
                         </td>
                         <td className="px-4 py-3 text-gray-700 tabular-nums">
                           {r.daysToHarvestMin !== null ? `${r.daysToHarvestMin}–${r.daysToHarvestMax}` : <span className="text-gray-500">Not set</span>}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">
+                          {monthsLabel(r.plantingMonths) ?? <span className="text-gray-500">Not set</span>}
                         </td>
                         <td className="px-4 py-3 text-xs text-gray-600">
                           {r.psaProduction ? 'Production' : '—'}

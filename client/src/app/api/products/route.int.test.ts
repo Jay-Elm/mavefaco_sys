@@ -115,26 +115,24 @@ describe("GET /api/products", () => {
 });
 
 describe("POST /api/products: optional details", () => {
-  it("saves the Seasonal tag, how long it keeps and the minimum order", async () => {
+  it("saves the harvest date", async () => {
     const farmer = await verifiedFarmer();
 
-    const res = await create(farmer, { seasonal: true, storageNote: "  3 days in the fridge ", minOrder: 1.5 });
+    const res = await create(farmer, { harvestedOn: "2026-01-15" });
 
     expect(res.status).toBe(201);
     const { product } = await res.json();
-    expect(product).toMatchObject({ seasonal: true, storageNote: "3 days in the fridge", minOrder: 1.5 });
+    expect(product).toMatchObject({ harvestedOn: "2026-01-15T00:00:00.000Z" });
   });
 
-  it("leaves them off when blank, and refuses a minimum that doesn't fit the unit", async () => {
+  it("leaves them off when blank, and refuses a harvest date in the future or that doesn't exist", async () => {
     const farmer = await verifiedFarmer();
-    const blank = await (await create(farmer, { storageNote: "", minOrder: "" })).json();
-    expect(blank.product).toMatchObject({ seasonal: false, storageNote: null, minOrder: null });
-
-    const kg = await create(farmer, { minOrder: 1.1 });
-    expect(kg.status).toBe(400);
-    expect((await kg.json()).error).toMatch(/steps of 0.25 kg/);
-    expect((await create(farmer, { unit: "bundle", stock: 5, minOrder: 2.5 })).status).toBe(400);
-    expect((await create(farmer, { storageNote: "x".repeat(201) })).status).toBe(400);
+    const blank = await (await create(farmer, { harvestedOn: "" })).json();
+    expect(blank.product).toMatchObject({ harvestedOn: null });
+    const future = await create(farmer, { harvestedOn: "2999-01-01" });
+    expect(future.status).toBe(400);
+    expect((await future.json()).error).toBe("Harvest date can't be in the future");
+    expect((await create(farmer, { harvestedOn: "2026-02-30" })).status).toBe(400);
   });
 });
 

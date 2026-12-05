@@ -120,15 +120,17 @@ describe("PATCH /api/farmer/plantings/[id]", () => {
 });
 
 describe("POST /api/farmer/plantings/[id]/harvest", () => {
-  it("records the harvest and adds to the linked listing's stock without sending it back for review", async () => {
+  it("records the harvest and adds to the linked listing's stock, with its date, without sending it back for review", async () => {
     const farmer = await createUser({ role: "farmer" });
     const product = await createProduct(farmer.id, { stock: 5 });
     const p = await createPlanting(farmer.id, { productId: product.id, plantedOn: day(-80) });
 
-    const res = await harvestIt(p.id, farmer, { harvestedOn: today(), actualYield: 120, addToStock: 100 });
+    const res = await harvestIt(p.id, farmer, { harvestedOn: day(-1), actualYield: 120, addToStock: 100 });
 
-    expect(await res.json()).toMatchObject({ status: "harvested", harvestedOn: today(), actualYield: 120 });
-    expect(await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).toMatchObject({ stock: 105, approved: true });
+    expect(await res.json()).toMatchObject({ status: "harvested", harvestedOn: day(-1), actualYield: 120 });
+    const listing = await prisma.product.findUniqueOrThrow({ where: { id: product.id } });
+    expect(listing).toMatchObject({ stock: 105, approved: true });
+    expect(listing.harvestedOn?.toISOString().slice(0, 10)).toBe(day(-1));
   });
 
   it("changes nothing when the stock can't be added", async () => {

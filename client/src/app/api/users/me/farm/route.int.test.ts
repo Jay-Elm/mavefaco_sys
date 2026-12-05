@@ -13,11 +13,25 @@ describe("PUT /api/users/me/farm", () => {
     const farmer = await createUser({ role: "farmer" });
     const res = await save(farmer, { location: "  Buang, Tabaco City ", about: "Vegetables since 2010." });
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ farmLocation: "Buang, Tabaco City", farmAbout: "Vegetables since 2010." });
+    expect(await res.json()).toEqual({ farmLocation: "Buang, Tabaco City", farmAbout: "Vegetables since 2010.", deliveryMinimum: null });
     const profile = await (await me(request("/api/users/me", { as: farmer }))).json();
     expect(profile.farmLocation).toBe("Buang, Tabaco City");
 
-    expect(await (await save(farmer, { location: "", about: "   " })).json()).toEqual({ farmLocation: null, farmAbout: null });
+    expect(await (await save(farmer, { location: "", about: "   " })).json()).toEqual({ farmLocation: null, farmAbout: null, deliveryMinimum: null });
+  });
+
+  it("saves a delivery minimum in pesos; blank or 0 clears it, and leaving it out keeps it", async () => {
+    const farmer = await createUser({ role: "farmer" });
+    expect((await (await save(farmer, { deliveryMinimum: "300" })).json()).deliveryMinimum).toBe(300);
+    expect((await (await me(request("/api/users/me", { as: farmer }))).json()).deliveryMinimum).toBe(300);
+    // An older form that doesn't send it leaves it alone.
+    expect((await (await save(farmer, { location: "Buang" })).json()).deliveryMinimum).toBe(300);
+    expect((await (await save(farmer, { deliveryMinimum: 249.5 })).json()).deliveryMinimum).toBe(249.5);
+    expect((await (await save(farmer, { deliveryMinimum: "" })).json()).deliveryMinimum).toBeNull();
+    await save(farmer, { deliveryMinimum: 100 });
+    expect((await (await save(farmer, { deliveryMinimum: 0 })).json()).deliveryMinimum).toBeNull();
+
+    for (const bad of [-5, "abc", 100001, 10.555]) expect((await save(farmer, { deliveryMinimum: bad })).status).toBe(400);
   });
 
   it("is for farmers only, and limits the length", async () => {

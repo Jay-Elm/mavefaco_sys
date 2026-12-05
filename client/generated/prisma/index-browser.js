@@ -142,6 +142,7 @@ exports.Prisma.UserScalarFieldEnum = {
   gcashQrPath: 'gcashQrPath',
   farmLocation: 'farmLocation',
   farmAbout: 'farmAbout',
+  deliveryMinimum: 'deliveryMinimum',
   termsAcceptedAt: 'termsAcceptedAt',
   deliveryLat: 'deliveryLat',
   deliveryLng: 'deliveryLng',
@@ -213,9 +214,7 @@ exports.Prisma.ProductScalarFieldEnum = {
   categoryId: 'categoryId',
   cropTypeId: 'cropTypeId',
   notACrop: 'notACrop',
-  seasonal: 'seasonal',
-  storageNote: 'storageNote',
-  minOrder: 'minOrder'
+  harvestedOn: 'harvestedOn'
 };
 
 exports.Prisma.CropTypeScalarFieldEnum = {
@@ -226,6 +225,7 @@ exports.Prisma.CropTypeScalarFieldEnum = {
   source: 'source',
   category: 'category',
   aliases: 'aliases',
+  plantingMonths: 'plantingMonths',
   psaProductionTable: 'psaProductionTable',
   psaProduction: 'psaProduction',
   psaPriceTable: 'psaPriceTable',

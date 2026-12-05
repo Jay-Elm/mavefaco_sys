@@ -30,7 +30,6 @@ export const MAX = {
   cropSource: 300,
   farmLocation: 100,
   farmAbout: 500,
-  storageNote: 200,
 } as const;
 
 export const tooLong = (field: string, max: number) => `${field} must be at most ${max} characters`;

@@ -3562,6 +3562,7 @@ export namespace Prisma {
     id: number | null
     tokenVersion: number | null
     totpLastStep: number | null
+    deliveryMinimum: Decimal | null
     deliveryLat: number | null
     deliveryLng: number | null
   }
@@ -3570,6 +3571,7 @@ export namespace Prisma {
     id: number | null
     tokenVersion: number | null
     totpLastStep: number | null
+    deliveryMinimum: Decimal | null
     deliveryLat: number | null
     deliveryLng: number | null
   }
@@ -3596,6 +3598,7 @@ export namespace Prisma {
     gcashQrPath: string | null
     farmLocation: string | null
     farmAbout: string | null
+    deliveryMinimum: Decimal | null
     termsAcceptedAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
@@ -3627,6 +3630,7 @@ export namespace Prisma {
     gcashQrPath: string | null
     farmLocation: string | null
     farmAbout: string | null
+    deliveryMinimum: Decimal | null
     termsAcceptedAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
@@ -3658,6 +3662,7 @@ export namespace Prisma {
     gcashQrPath: number
     farmLocation: number
     farmAbout: number
+    deliveryMinimum: number
     termsAcceptedAt: number
     deliveryLat: number
     deliveryLng: number
@@ -3673,6 +3678,7 @@ export namespace Prisma {
     id?: true
     tokenVersion?: true
     totpLastStep?: true
+    deliveryMinimum?: true
     deliveryLat?: true
     deliveryLng?: true
   }
@@ -3681,6 +3687,7 @@ export namespace Prisma {
     id?: true
     tokenVersion?: true
     totpLastStep?: true
+    deliveryMinimum?: true
     deliveryLat?: true
     deliveryLng?: true
   }
@@ -3707,6 +3714,7 @@ export namespace Prisma {
     gcashQrPath?: true
     farmLocation?: true
     farmAbout?: true
+    deliveryMinimum?: true
     termsAcceptedAt?: true
     deliveryLat?: true
     deliveryLng?: true
@@ -3738,6 +3746,7 @@ export namespace Prisma {
     gcashQrPath?: true
     farmLocation?: true
     farmAbout?: true
+    deliveryMinimum?: true
     termsAcceptedAt?: true
     deliveryLat?: true
     deliveryLng?: true
@@ -3769,6 +3778,7 @@ export namespace Prisma {
     gcashQrPath?: true
     farmLocation?: true
     farmAbout?: true
+    deliveryMinimum?: true
     termsAcceptedAt?: true
     deliveryLat?: true
     deliveryLng?: true
@@ -3887,6 +3897,7 @@ export namespace Prisma {
     gcashQrPath: string | null
     farmLocation: string | null
     farmAbout: string | null
+    deliveryMinimum: Decimal | null
     termsAcceptedAt: Date | null
     deliveryLat: number | null
     deliveryLng: number | null
@@ -3937,6 +3948,7 @@ export namespace Prisma {
     gcashQrPath?: boolean
     farmLocation?: boolean
     farmAbout?: boolean
+    deliveryMinimum?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -3984,6 +3996,7 @@ export namespace Prisma {
     gcashQrPath?: boolean
     farmLocation?: boolean
     farmAbout?: boolean
+    deliveryMinimum?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -4015,6 +4028,7 @@ export namespace Prisma {
     gcashQrPath?: boolean
     farmLocation?: boolean
     farmAbout?: boolean
+    deliveryMinimum?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -4046,6 +4060,7 @@ export namespace Prisma {
     gcashQrPath?: boolean
     farmLocation?: boolean
     farmAbout?: boolean
+    deliveryMinimum?: boolean
     termsAcceptedAt?: boolean
     deliveryLat?: boolean
     deliveryLng?: boolean
@@ -4055,7 +4070,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "suspended" | "verified" | "verifiedAt" | "verifiedInPersonAt" | "emailVerifiedAt" | "tokenVersion" | "deletedAt" | "totpSecret" | "totpEnabled" | "totpLastStep" | "gcashName" | "gcashNumber" | "gcashQrUrl" | "gcashQrPath" | "farmLocation" | "farmAbout" | "termsAcceptedAt" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "suspended" | "verified" | "verifiedAt" | "verifiedInPersonAt" | "emailVerifiedAt" | "tokenVersion" | "deletedAt" | "totpSecret" | "totpEnabled" | "totpLastStep" | "gcashName" | "gcashNumber" | "gcashQrUrl" | "gcashQrPath" | "farmLocation" | "farmAbout" | "deliveryMinimum" | "termsAcceptedAt" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | User$productsArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
@@ -4118,6 +4133,7 @@ export namespace Prisma {
       gcashQrPath: string | null
       farmLocation: string | null
       farmAbout: string | null
+      deliveryMinimum: Prisma.Decimal | null
       termsAcceptedAt: Date | null
       deliveryLat: number | null
       deliveryLng: number | null
@@ -4584,6 +4600,7 @@ export namespace Prisma {
     readonly gcashQrPath: FieldRef<"User", 'String'>
     readonly farmLocation: FieldRef<"User", 'String'>
     readonly farmAbout: FieldRef<"User", 'String'>
+    readonly deliveryMinimum: FieldRef<"User", 'Decimal'>
     readonly termsAcceptedAt: FieldRef<"User", 'DateTime'>
     readonly deliveryLat: FieldRef<"User", 'Float'>
     readonly deliveryLng: FieldRef<"User", 'Float'>
@@ -10921,7 +10938,6 @@ export namespace Prisma {
     farmerId: number | null
     categoryId: number | null
     cropTypeId: number | null
-    minOrder: number | null
   }
 
   export type ProductSumAggregateOutputType = {
@@ -10932,7 +10948,6 @@ export namespace Prisma {
     farmerId: number | null
     categoryId: number | null
     cropTypeId: number | null
-    minOrder: number | null
   }
 
   export type ProductMinAggregateOutputType = {
@@ -10954,9 +10969,7 @@ export namespace Prisma {
     categoryId: number | null
     cropTypeId: number | null
     notACrop: boolean | null
-    seasonal: boolean | null
-    storageNote: string | null
-    minOrder: number | null
+    harvestedOn: Date | null
   }
 
   export type ProductMaxAggregateOutputType = {
@@ -10978,9 +10991,7 @@ export namespace Prisma {
     categoryId: number | null
     cropTypeId: number | null
     notACrop: boolean | null
-    seasonal: boolean | null
-    storageNote: string | null
-    minOrder: number | null
+    harvestedOn: Date | null
   }
 
   export type ProductCountAggregateOutputType = {
@@ -11003,9 +11014,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId: number
     notACrop: number
-    seasonal: number
-    storageNote: number
-    minOrder: number
+    harvestedOn: number
     _all: number
   }
 
@@ -11018,7 +11027,6 @@ export namespace Prisma {
     farmerId?: true
     categoryId?: true
     cropTypeId?: true
-    minOrder?: true
   }
 
   export type ProductSumAggregateInputType = {
@@ -11029,7 +11037,6 @@ export namespace Prisma {
     farmerId?: true
     categoryId?: true
     cropTypeId?: true
-    minOrder?: true
   }
 
   export type ProductMinAggregateInputType = {
@@ -11051,9 +11058,7 @@ export namespace Prisma {
     categoryId?: true
     cropTypeId?: true
     notACrop?: true
-    seasonal?: true
-    storageNote?: true
-    minOrder?: true
+    harvestedOn?: true
   }
 
   export type ProductMaxAggregateInputType = {
@@ -11075,9 +11080,7 @@ export namespace Prisma {
     categoryId?: true
     cropTypeId?: true
     notACrop?: true
-    seasonal?: true
-    storageNote?: true
-    minOrder?: true
+    harvestedOn?: true
   }
 
   export type ProductCountAggregateInputType = {
@@ -11100,9 +11103,7 @@ export namespace Prisma {
     categoryId?: true
     cropTypeId?: true
     notACrop?: true
-    seasonal?: true
-    storageNote?: true
-    minOrder?: true
+    harvestedOn?: true
     _all?: true
   }
 
@@ -11212,9 +11213,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId: number | null
     notACrop: boolean
-    seasonal: boolean
-    storageNote: string | null
-    minOrder: number | null
+    harvestedOn: Date | null
     _count: ProductCountAggregateOutputType | null
     _avg: ProductAvgAggregateOutputType | null
     _sum: ProductSumAggregateOutputType | null
@@ -11256,9 +11255,7 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: boolean
-    minOrder?: boolean
+    harvestedOn?: boolean
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     cropType?: boolean | Product$cropTypeArgs<ExtArgs>
@@ -11289,9 +11286,7 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: boolean
-    minOrder?: boolean
+    harvestedOn?: boolean
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     cropType?: boolean | Product$cropTypeArgs<ExtArgs>
@@ -11317,9 +11312,7 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: boolean
-    minOrder?: boolean
+    harvestedOn?: boolean
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     cropType?: boolean | Product$cropTypeArgs<ExtArgs>
@@ -11345,12 +11338,10 @@ export namespace Prisma {
     categoryId?: boolean
     cropTypeId?: boolean
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: boolean
-    minOrder?: boolean
+    harvestedOn?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "price" | "stock" | "unit" | "imageUrl" | "approved" | "archivedAt" | "suspendedAt" | "suspensionReasons" | "suspensionNote" | "suspendedById" | "createdAt" | "updatedAt" | "farmerId" | "categoryId" | "cropTypeId" | "notACrop" | "seasonal" | "storageNote" | "minOrder", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "price" | "stock" | "unit" | "imageUrl" | "approved" | "archivedAt" | "suspendedAt" | "suspensionReasons" | "suspensionNote" | "suspendedById" | "createdAt" | "updatedAt" | "farmerId" | "categoryId" | "cropTypeId" | "notACrop" | "harvestedOn", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     farmer?: boolean | UserDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
@@ -11403,9 +11394,7 @@ export namespace Prisma {
       categoryId: number
       cropTypeId: number | null
       notACrop: boolean
-      seasonal: boolean
-      storageNote: string | null
-      minOrder: number | null
+      harvestedOn: Date | null
     }, ExtArgs["result"]["product"]>
     composites: {}
   }
@@ -11855,9 +11844,7 @@ export namespace Prisma {
     readonly categoryId: FieldRef<"Product", 'Int'>
     readonly cropTypeId: FieldRef<"Product", 'Int'>
     readonly notACrop: FieldRef<"Product", 'Boolean'>
-    readonly seasonal: FieldRef<"Product", 'Boolean'>
-    readonly storageNote: FieldRef<"Product", 'String'>
-    readonly minOrder: FieldRef<"Product", 'Float'>
+    readonly harvestedOn: FieldRef<"Product", 'DateTime'>
   }
     
 
@@ -12408,12 +12395,14 @@ export namespace Prisma {
     id: number | null
     daysToHarvestMin: number | null
     daysToHarvestMax: number | null
+    plantingMonths: number | null
   }
 
   export type CropTypeSumAggregateOutputType = {
     id: number | null
     daysToHarvestMin: number | null
     daysToHarvestMax: number | null
+    plantingMonths: number[]
   }
 
   export type CropTypeMinAggregateOutputType = {
@@ -12452,6 +12441,7 @@ export namespace Prisma {
     source: number
     category: number
     aliases: number
+    plantingMonths: number
     psaProductionTable: number
     psaProduction: number
     psaPriceTable: number
@@ -12465,12 +12455,14 @@ export namespace Prisma {
     id?: true
     daysToHarvestMin?: true
     daysToHarvestMax?: true
+    plantingMonths?: true
   }
 
   export type CropTypeSumAggregateInputType = {
     id?: true
     daysToHarvestMin?: true
     daysToHarvestMax?: true
+    plantingMonths?: true
   }
 
   export type CropTypeMinAggregateInputType = {
@@ -12509,6 +12501,7 @@ export namespace Prisma {
     source?: true
     category?: true
     aliases?: true
+    plantingMonths?: true
     psaProductionTable?: true
     psaProduction?: true
     psaPriceTable?: true
@@ -12611,6 +12604,7 @@ export namespace Prisma {
     source: string | null
     category: string
     aliases: string[]
+    plantingMonths: number[]
     psaProductionTable: string | null
     psaProduction: string | null
     psaPriceTable: string | null
@@ -12645,6 +12639,7 @@ export namespace Prisma {
     source?: boolean
     category?: boolean
     aliases?: boolean
+    plantingMonths?: boolean
     psaProductionTable?: boolean
     psaProduction?: boolean
     psaPriceTable?: boolean
@@ -12665,6 +12660,7 @@ export namespace Prisma {
     source?: boolean
     category?: boolean
     aliases?: boolean
+    plantingMonths?: boolean
     psaProductionTable?: boolean
     psaProduction?: boolean
     psaPriceTable?: boolean
@@ -12680,6 +12676,7 @@ export namespace Prisma {
     source?: boolean
     category?: boolean
     aliases?: boolean
+    plantingMonths?: boolean
     psaProductionTable?: boolean
     psaProduction?: boolean
     psaPriceTable?: boolean
@@ -12695,6 +12692,7 @@ export namespace Prisma {
     source?: boolean
     category?: boolean
     aliases?: boolean
+    plantingMonths?: boolean
     psaProductionTable?: boolean
     psaProduction?: boolean
     psaPriceTable?: boolean
@@ -12702,7 +12700,7 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type CropTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "daysToHarvestMin" | "daysToHarvestMax" | "source" | "category" | "aliases" | "psaProductionTable" | "psaProduction" | "psaPriceTable" | "psaPrice" | "createdAt", ExtArgs["result"]["cropType"]>
+  export type CropTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "daysToHarvestMin" | "daysToHarvestMax" | "source" | "category" | "aliases" | "plantingMonths" | "psaProductionTable" | "psaProduction" | "psaPriceTable" | "psaPrice" | "createdAt", ExtArgs["result"]["cropType"]>
   export type CropTypeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     plantings?: boolean | CropType$plantingsArgs<ExtArgs>
     products?: boolean | CropType$productsArgs<ExtArgs>
@@ -12729,6 +12727,7 @@ export namespace Prisma {
       source: string | null
       category: string
       aliases: string[]
+      plantingMonths: number[]
       psaProductionTable: string | null
       psaProduction: string | null
       psaPriceTable: string | null
@@ -13168,6 +13167,7 @@ export namespace Prisma {
     readonly source: FieldRef<"CropType", 'String'>
     readonly category: FieldRef<"CropType", 'String'>
     readonly aliases: FieldRef<"CropType", 'String[]'>
+    readonly plantingMonths: FieldRef<"CropType", 'Int[]'>
     readonly psaProductionTable: FieldRef<"CropType", 'String'>
     readonly psaProduction: FieldRef<"CropType", 'String'>
     readonly psaPriceTable: FieldRef<"CropType", 'String'>
@@ -34198,6 +34198,7 @@ export namespace Prisma {
     gcashQrPath: 'gcashQrPath',
     farmLocation: 'farmLocation',
     farmAbout: 'farmAbout',
+    deliveryMinimum: 'deliveryMinimum',
     termsAcceptedAt: 'termsAcceptedAt',
     deliveryLat: 'deliveryLat',
     deliveryLng: 'deliveryLng',
@@ -34287,9 +34288,7 @@ export namespace Prisma {
     categoryId: 'categoryId',
     cropTypeId: 'cropTypeId',
     notACrop: 'notACrop',
-    seasonal: 'seasonal',
-    storageNote: 'storageNote',
-    minOrder: 'minOrder'
+    harvestedOn: 'harvestedOn'
   };
 
   export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
@@ -34303,6 +34302,7 @@ export namespace Prisma {
     source: 'source',
     category: 'category',
     aliases: 'aliases',
+    plantingMonths: 'plantingMonths',
     psaProductionTable: 'psaProductionTable',
     psaProduction: 'psaProduction',
     psaPriceTable: 'psaPriceTable',
@@ -34660,20 +34660,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float[]'
-   */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Decimal'
    */
   export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -34684,6 +34670,20 @@ export namespace Prisma {
    * Reference to a field of type 'Decimal[]'
    */
   export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -34729,6 +34729,7 @@ export namespace Prisma {
     gcashQrPath?: StringNullableFilter<"User"> | string | null
     farmLocation?: StringNullableFilter<"User"> | string | null
     farmAbout?: StringNullableFilter<"User"> | string | null
+    deliveryMinimum?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     deliveryLat?: FloatNullableFilter<"User"> | number | null
     deliveryLng?: FloatNullableFilter<"User"> | number | null
@@ -34775,6 +34776,7 @@ export namespace Prisma {
     gcashQrPath?: SortOrderInput | SortOrder
     farmLocation?: SortOrderInput | SortOrder
     farmAbout?: SortOrderInput | SortOrder
+    deliveryMinimum?: SortOrderInput | SortOrder
     termsAcceptedAt?: SortOrderInput | SortOrder
     deliveryLat?: SortOrderInput | SortOrder
     deliveryLng?: SortOrderInput | SortOrder
@@ -34824,6 +34826,7 @@ export namespace Prisma {
     gcashQrPath?: StringNullableFilter<"User"> | string | null
     farmLocation?: StringNullableFilter<"User"> | string | null
     farmAbout?: StringNullableFilter<"User"> | string | null
+    deliveryMinimum?: DecimalNullableFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     deliveryLat?: FloatNullableFilter<"User"> | number | null
     deliveryLng?: FloatNullableFilter<"User"> | number | null
@@ -34870,6 +34873,7 @@ export namespace Prisma {
     gcashQrPath?: SortOrderInput | SortOrder
     farmLocation?: SortOrderInput | SortOrder
     farmAbout?: SortOrderInput | SortOrder
+    deliveryMinimum?: SortOrderInput | SortOrder
     termsAcceptedAt?: SortOrderInput | SortOrder
     deliveryLat?: SortOrderInput | SortOrder
     deliveryLng?: SortOrderInput | SortOrder
@@ -34909,6 +34913,7 @@ export namespace Prisma {
     gcashQrPath?: StringNullableWithAggregatesFilter<"User"> | string | null
     farmLocation?: StringNullableWithAggregatesFilter<"User"> | string | null
     farmAbout?: StringNullableWithAggregatesFilter<"User"> | string | null
+    deliveryMinimum?: DecimalNullableWithAggregatesFilter<"User"> | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     deliveryLat?: FloatNullableWithAggregatesFilter<"User"> | number | null
     deliveryLng?: FloatNullableWithAggregatesFilter<"User"> | number | null
@@ -35236,9 +35241,7 @@ export namespace Prisma {
     categoryId?: IntFilter<"Product"> | number
     cropTypeId?: IntNullableFilter<"Product"> | number | null
     notACrop?: BoolFilter<"Product"> | boolean
-    seasonal?: BoolFilter<"Product"> | boolean
-    storageNote?: StringNullableFilter<"Product"> | string | null
-    minOrder?: FloatNullableFilter<"Product"> | number | null
+    harvestedOn?: DateTimeNullableFilter<"Product"> | Date | string | null
     farmer?: XOR<UserScalarRelationFilter, UserWhereInput>
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     cropType?: XOR<CropTypeNullableScalarRelationFilter, CropTypeWhereInput> | null
@@ -35268,9 +35271,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrderInput | SortOrder
     notACrop?: SortOrder
-    seasonal?: SortOrder
-    storageNote?: SortOrderInput | SortOrder
-    minOrder?: SortOrderInput | SortOrder
+    harvestedOn?: SortOrderInput | SortOrder
     farmer?: UserOrderByWithRelationInput
     category?: CategoryOrderByWithRelationInput
     cropType?: CropTypeOrderByWithRelationInput
@@ -35303,9 +35304,7 @@ export namespace Prisma {
     categoryId?: IntFilter<"Product"> | number
     cropTypeId?: IntNullableFilter<"Product"> | number | null
     notACrop?: BoolFilter<"Product"> | boolean
-    seasonal?: BoolFilter<"Product"> | boolean
-    storageNote?: StringNullableFilter<"Product"> | string | null
-    minOrder?: FloatNullableFilter<"Product"> | number | null
+    harvestedOn?: DateTimeNullableFilter<"Product"> | Date | string | null
     farmer?: XOR<UserScalarRelationFilter, UserWhereInput>
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     cropType?: XOR<CropTypeNullableScalarRelationFilter, CropTypeWhereInput> | null
@@ -35335,9 +35334,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrderInput | SortOrder
     notACrop?: SortOrder
-    seasonal?: SortOrder
-    storageNote?: SortOrderInput | SortOrder
-    minOrder?: SortOrderInput | SortOrder
+    harvestedOn?: SortOrderInput | SortOrder
     _count?: ProductCountOrderByAggregateInput
     _avg?: ProductAvgOrderByAggregateInput
     _max?: ProductMaxOrderByAggregateInput
@@ -35368,9 +35365,7 @@ export namespace Prisma {
     categoryId?: IntWithAggregatesFilter<"Product"> | number
     cropTypeId?: IntNullableWithAggregatesFilter<"Product"> | number | null
     notACrop?: BoolWithAggregatesFilter<"Product"> | boolean
-    seasonal?: BoolWithAggregatesFilter<"Product"> | boolean
-    storageNote?: StringNullableWithAggregatesFilter<"Product"> | string | null
-    minOrder?: FloatNullableWithAggregatesFilter<"Product"> | number | null
+    harvestedOn?: DateTimeNullableWithAggregatesFilter<"Product"> | Date | string | null
   }
 
   export type CropTypeWhereInput = {
@@ -35384,6 +35379,7 @@ export namespace Prisma {
     source?: StringNullableFilter<"CropType"> | string | null
     category?: StringFilter<"CropType"> | string
     aliases?: StringNullableListFilter<"CropType">
+    plantingMonths?: IntNullableListFilter<"CropType">
     psaProductionTable?: StringNullableFilter<"CropType"> | string | null
     psaProduction?: StringNullableFilter<"CropType"> | string | null
     psaPriceTable?: StringNullableFilter<"CropType"> | string | null
@@ -35403,6 +35399,7 @@ export namespace Prisma {
     source?: SortOrderInput | SortOrder
     category?: SortOrder
     aliases?: SortOrder
+    plantingMonths?: SortOrder
     psaProductionTable?: SortOrderInput | SortOrder
     psaProduction?: SortOrderInput | SortOrder
     psaPriceTable?: SortOrderInput | SortOrder
@@ -35425,6 +35422,7 @@ export namespace Prisma {
     source?: StringNullableFilter<"CropType"> | string | null
     category?: StringFilter<"CropType"> | string
     aliases?: StringNullableListFilter<"CropType">
+    plantingMonths?: IntNullableListFilter<"CropType">
     psaProductionTable?: StringNullableFilter<"CropType"> | string | null
     psaProduction?: StringNullableFilter<"CropType"> | string | null
     psaPriceTable?: StringNullableFilter<"CropType"> | string | null
@@ -35444,6 +35442,7 @@ export namespace Prisma {
     source?: SortOrderInput | SortOrder
     category?: SortOrder
     aliases?: SortOrder
+    plantingMonths?: SortOrder
     psaProductionTable?: SortOrderInput | SortOrder
     psaProduction?: SortOrderInput | SortOrder
     psaPriceTable?: SortOrderInput | SortOrder
@@ -35467,6 +35466,7 @@ export namespace Prisma {
     source?: StringNullableWithAggregatesFilter<"CropType"> | string | null
     category?: StringWithAggregatesFilter<"CropType"> | string
     aliases?: StringNullableListFilter<"CropType">
+    plantingMonths?: IntNullableListFilter<"CropType">
     psaProductionTable?: StringNullableWithAggregatesFilter<"CropType"> | string | null
     psaProduction?: StringNullableWithAggregatesFilter<"CropType"> | string | null
     psaPriceTable?: StringNullableWithAggregatesFilter<"CropType"> | string | null
@@ -36808,6 +36808,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -36854,6 +36855,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -36899,6 +36901,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -36945,6 +36948,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -36991,6 +36995,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -37021,6 +37026,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -37052,6 +37058,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -37356,9 +37363,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -37388,9 +37393,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -37413,9 +37416,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -37445,9 +37446,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -37474,9 +37473,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
   }
 
   export type ProductUpdateManyMutationInput = {
@@ -37495,9 +37492,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ProductUncheckedUpdateManyInput = {
@@ -37520,9 +37515,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type CropTypeCreateInput = {
@@ -37532,6 +37525,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -37551,6 +37545,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -37569,6 +37564,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37588,6 +37584,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37607,6 +37604,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -37621,6 +37619,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37636,6 +37635,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -39044,6 +39044,17 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type FloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
     in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
@@ -39233,6 +39244,7 @@ export namespace Prisma {
     gcashQrPath?: SortOrder
     farmLocation?: SortOrder
     farmAbout?: SortOrder
+    deliveryMinimum?: SortOrder
     termsAcceptedAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
@@ -39246,6 +39258,7 @@ export namespace Prisma {
     id?: SortOrder
     tokenVersion?: SortOrder
     totpLastStep?: SortOrder
+    deliveryMinimum?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
   }
@@ -39272,6 +39285,7 @@ export namespace Prisma {
     gcashQrPath?: SortOrder
     farmLocation?: SortOrder
     farmAbout?: SortOrder
+    deliveryMinimum?: SortOrder
     termsAcceptedAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
@@ -39303,6 +39317,7 @@ export namespace Prisma {
     gcashQrPath?: SortOrder
     farmLocation?: SortOrder
     farmAbout?: SortOrder
+    deliveryMinimum?: SortOrder
     termsAcceptedAt?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
@@ -39316,6 +39331,7 @@ export namespace Prisma {
     id?: SortOrder
     tokenVersion?: SortOrder
     totpLastStep?: SortOrder
+    deliveryMinimum?: SortOrder
     deliveryLat?: SortOrder
     deliveryLng?: SortOrder
   }
@@ -39408,6 +39424,22 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -39689,9 +39721,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrder
     notACrop?: SortOrder
-    seasonal?: SortOrder
-    storageNote?: SortOrder
-    minOrder?: SortOrder
+    harvestedOn?: SortOrder
   }
 
   export type ProductAvgOrderByAggregateInput = {
@@ -39702,7 +39732,6 @@ export namespace Prisma {
     farmerId?: SortOrder
     categoryId?: SortOrder
     cropTypeId?: SortOrder
-    minOrder?: SortOrder
   }
 
   export type ProductMaxOrderByAggregateInput = {
@@ -39724,9 +39753,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrder
     notACrop?: SortOrder
-    seasonal?: SortOrder
-    storageNote?: SortOrder
-    minOrder?: SortOrder
+    harvestedOn?: SortOrder
   }
 
   export type ProductMinOrderByAggregateInput = {
@@ -39748,9 +39775,7 @@ export namespace Prisma {
     categoryId?: SortOrder
     cropTypeId?: SortOrder
     notACrop?: SortOrder
-    seasonal?: SortOrder
-    storageNote?: SortOrder
-    minOrder?: SortOrder
+    harvestedOn?: SortOrder
   }
 
   export type ProductSumOrderByAggregateInput = {
@@ -39761,7 +39786,6 @@ export namespace Prisma {
     farmerId?: SortOrder
     categoryId?: SortOrder
     cropTypeId?: SortOrder
-    minOrder?: SortOrder
   }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -39796,6 +39820,14 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type IntNullableListFilter<$PrismaModel = never> = {
+    equals?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    has?: number | IntFieldRefInput<$PrismaModel> | null
+    hasEvery?: number[] | ListIntFieldRefInput<$PrismaModel>
+    hasSome?: number[] | ListIntFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type MarketPriceListRelationFilter = {
     every?: MarketPriceWhereInput
     some?: MarketPriceWhereInput
@@ -39824,6 +39856,7 @@ export namespace Prisma {
     source?: SortOrder
     category?: SortOrder
     aliases?: SortOrder
+    plantingMonths?: SortOrder
     psaProductionTable?: SortOrder
     psaProduction?: SortOrder
     psaPriceTable?: SortOrder
@@ -39835,6 +39868,7 @@ export namespace Prisma {
     id?: SortOrder
     daysToHarvestMin?: SortOrder
     daysToHarvestMax?: SortOrder
+    plantingMonths?: SortOrder
   }
 
   export type CropTypeMaxOrderByAggregateInput = {
@@ -39869,6 +39903,7 @@ export namespace Prisma {
     id?: SortOrder
     daysToHarvestMin?: SortOrder
     daysToHarvestMax?: SortOrder
+    plantingMonths?: SortOrder
   }
 
   export type CropTypeScalarRelationFilter = {
@@ -41041,6 +41076,14 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
   export type NullableFloatFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
@@ -41812,6 +41855,10 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type CropTypeCreateplantingMonthsInput = {
+    set: number[]
+  }
+
   export type PlantingCreateNestedManyWithoutCropTypeInput = {
     create?: XOR<PlantingCreateWithoutCropTypeInput, PlantingUncheckedCreateWithoutCropTypeInput> | PlantingCreateWithoutCropTypeInput[] | PlantingUncheckedCreateWithoutCropTypeInput[]
     connectOrCreate?: PlantingCreateOrConnectWithoutCropTypeInput | PlantingCreateOrConnectWithoutCropTypeInput[]
@@ -41871,6 +41918,11 @@ export namespace Prisma {
   export type CropTypeUpdatealiasesInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type CropTypeUpdateplantingMonthsInput = {
+    set?: number[]
+    push?: number | number[]
   }
 
   export type PlantingUpdateManyWithoutCropTypeNestedInput = {
@@ -42474,6 +42526,17 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type NestedFloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
     in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
@@ -42595,6 +42658,22 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
     in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
@@ -42707,9 +42786,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
@@ -42737,9 +42814,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -43243,9 +43318,7 @@ export namespace Prisma {
     categoryId?: IntFilter<"Product"> | number
     cropTypeId?: IntNullableFilter<"Product"> | number | null
     notACrop?: BoolFilter<"Product"> | boolean
-    seasonal?: BoolFilter<"Product"> | boolean
-    storageNote?: StringNullableFilter<"Product"> | string | null
-    minOrder?: FloatNullableFilter<"Product"> | number | null
+    harvestedOn?: DateTimeNullableFilter<"Product"> | Date | string | null
   }
 
   export type OrderUpsertWithWhereUniqueWithoutCustomerInput = {
@@ -43692,6 +43765,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43737,6 +43811,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43797,6 +43872,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -43842,6 +43918,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -43886,6 +43963,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43931,6 +44009,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -43991,6 +44070,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44036,6 +44116,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44080,6 +44161,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44125,6 +44207,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44185,6 +44268,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44230,6 +44314,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44274,6 +44359,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44319,6 +44405,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44379,6 +44466,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44424,6 +44512,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44463,9 +44552,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     farmer: UserCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
@@ -44493,9 +44580,7 @@ export namespace Prisma {
     farmerId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -44549,6 +44634,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44594,6 +44680,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -44645,6 +44732,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -44663,6 +44751,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -44832,6 +44921,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44877,6 +44967,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -44940,6 +45031,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -44958,6 +45050,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -45102,9 +45195,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
@@ -45132,9 +45223,7 @@ export namespace Prisma {
     farmerId: number
     categoryId: number
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -45316,6 +45405,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -45361,6 +45451,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -45396,6 +45487,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -45414,6 +45506,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -45445,9 +45538,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -45476,9 +45567,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     notices?: NoticeUncheckedCreateNestedManyWithoutProductInput
@@ -45546,6 +45635,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -45591,6 +45681,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -45632,6 +45723,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -45650,6 +45742,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -45687,9 +45780,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -45718,9 +45809,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     notices?: NoticeUncheckedUpdateManyWithoutProductNestedInput
@@ -45857,6 +45946,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -45902,6 +45992,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46016,6 +46107,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46061,6 +46153,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46188,9 +46281,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -46219,9 +46310,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
     notices?: NoticeUncheckedCreateNestedManyWithoutProductInput
@@ -46321,9 +46410,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -46352,9 +46439,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
     notices?: NoticeUncheckedUpdateManyWithoutProductNestedInput
@@ -46381,6 +46466,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46426,6 +46512,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46486,6 +46573,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46531,6 +46619,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46575,6 +46664,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46620,6 +46710,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46664,9 +46755,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -46695,9 +46784,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
     notices?: NoticeUncheckedCreateNestedManyWithoutProductInput
@@ -46740,6 +46827,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46785,6 +46873,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -46835,9 +46924,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -46866,9 +46953,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
     notices?: NoticeUncheckedUpdateManyWithoutProductNestedInput
@@ -46951,6 +47036,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -46996,6 +47082,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47045,6 +47132,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47090,6 +47178,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47212,6 +47301,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47257,6 +47347,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47312,6 +47403,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47357,6 +47449,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47401,6 +47494,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47446,6 +47540,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47490,9 +47585,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     farmer: UserCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     cropType?: CropTypeCreateNestedOneWithoutProductsInput
@@ -47521,9 +47614,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutProductInput
     plantings?: PlantingUncheckedCreateNestedManyWithoutProductInput
@@ -47566,6 +47657,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47611,6 +47703,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47661,9 +47754,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
@@ -47692,9 +47783,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -47721,6 +47810,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47766,6 +47856,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47826,6 +47917,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47871,6 +47963,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -47915,6 +48008,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -47960,6 +48054,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -48020,6 +48115,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -48065,6 +48161,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -48109,6 +48206,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -48154,6 +48252,7 @@ export namespace Prisma {
     gcashQrPath?: string | null
     farmLocation?: string | null
     farmAbout?: string | null
+    deliveryMinimum?: Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: Date | string | null
     deliveryLat?: number | null
     deliveryLng?: number | null
@@ -48214,6 +48313,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -48259,6 +48359,7 @@ export namespace Prisma {
     gcashQrPath?: NullableStringFieldUpdateOperationsInput | string | null
     farmLocation?: NullableStringFieldUpdateOperationsInput | string | null
     farmAbout?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryMinimum?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deliveryLat?: NullableFloatFieldUpdateOperationsInput | number | null
     deliveryLng?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -48289,6 +48390,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -48307,6 +48409,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -48340,6 +48443,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -48358,6 +48462,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -48375,6 +48480,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -48393,6 +48499,7 @@ export namespace Prisma {
     source?: string | null
     category?: string
     aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
     psaProductionTable?: string | null
     psaProduction?: string | null
     psaPriceTable?: string | null
@@ -48426,6 +48533,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -48444,6 +48552,7 @@ export namespace Prisma {
     source?: NullableStringFieldUpdateOperationsInput | string | null
     category?: StringFieldUpdateOperationsInput | string
     aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
     psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
@@ -48473,9 +48582,7 @@ export namespace Prisma {
     categoryId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
   }
 
   export type OrderCreateManyCustomerInput = {
@@ -48652,9 +48759,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
@@ -48682,9 +48787,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -48710,9 +48813,7 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type OrderUpdateWithoutCustomerInput = {
@@ -49200,9 +49301,7 @@ export namespace Prisma {
     farmerId: number
     cropTypeId?: number | null
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
   }
 
   export type ProductUpdateWithoutCategoryInput = {
@@ -49221,9 +49320,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     cropType?: CropTypeUpdateOneWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
@@ -49251,9 +49348,7 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -49279,9 +49374,7 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type OrderItemCreateManyProductInput = {
@@ -49485,9 +49578,7 @@ export namespace Prisma {
     farmerId: number
     categoryId: number
     notACrop?: boolean
-    seasonal?: boolean
-    storageNote?: string | null
-    minOrder?: number | null
+    harvestedOn?: Date | string | null
   }
 
   export type MarketPriceCreateManyCropTypeInput = {
@@ -49573,9 +49664,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     farmer?: UserUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
@@ -49603,9 +49692,7 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     categoryId?: IntFieldUpdateOperationsInput | number
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutProductNestedInput
     plantings?: PlantingUncheckedUpdateManyWithoutProductNestedInput
@@ -49631,9 +49718,7 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     categoryId?: IntFieldUpdateOperationsInput | number
     notACrop?: BoolFieldUpdateOperationsInput | boolean
-    seasonal?: BoolFieldUpdateOperationsInput | boolean
-    storageNote?: NullableStringFieldUpdateOperationsInput | string | null
-    minOrder?: NullableFloatFieldUpdateOperationsInput | number | null
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type MarketPriceUpdateWithoutCropTypeInput = {

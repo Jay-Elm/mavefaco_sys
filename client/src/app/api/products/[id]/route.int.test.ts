@@ -259,33 +259,19 @@ describe("admin product approval", () => {
   });
 });
 
-describe("product details (Seasonal, how long it keeps, minimum order)", () => {
-  it("sends the listing back for review only when the keeping note changes", async () => {
+describe("product details (harvest date)", () => {
+  it("never sends the listing back for review, and blank clears it", async () => {
     const farmer = await createUser({ role: "farmer" });
     const product = await createProduct(farmer.id);
     await prisma.product.update({ where: { id: product.id }, data: { unit: "kg" } });
 
-    expect((await patch(product.id, farmer, { seasonal: true, minOrder: 2 })).status).toBe(200);
+    expect((await patch(product.id, farmer, { harvestedOn: "2026-01-15" })).status).toBe(200);
     expect(await approval(product.id)).toBe(true);
+    const saved = await prisma.product.findUniqueOrThrow({ where: { id: product.id } });
+    expect(saved.harvestedOn?.toISOString().slice(0, 10)).toBe("2026-01-15");
 
-    expect((await patch(product.id, farmer, { storageNote: "A week in the fridge" })).status).toBe(200);
-    expect(await approval(product.id)).toBe(false);
-    expect(await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).toMatchObject({
-      seasonal: true,
-      minOrder: 2,
-      storageNote: "A week in the fridge",
-    });
-  });
-
-  it("checks the minimum order against the unit, including when the unit changes", async () => {
-    const farmer = await createUser({ role: "farmer" });
-    const product = await createProduct(farmer.id);
-    await prisma.product.update({ where: { id: product.id }, data: { unit: "kg", minOrder: 1.5 } });
-
-    expect((await patch(product.id, farmer, { unit: "bundle" })).status).toBe(400);
-    expect((await patch(product.id, farmer, { unit: "bundle", minOrder: 2 })).status).toBe(200);
-    expect((await patch(product.id, farmer, { minOrder: null })).status).toBe(200);
-    expect((await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).minOrder).toBeNull();
+    expect((await patch(product.id, farmer, { harvestedOn: null })).status).toBe(200);
+    expect((await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).harvestedOn).toBeNull();
   });
 
   it("shows the farmer's email to staff only", async () => {

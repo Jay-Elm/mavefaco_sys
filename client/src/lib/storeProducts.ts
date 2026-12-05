@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { withComingSoon } from "@/lib/comingSoon";
+import { toDateString } from "@/lib/planting";
 import type { Prisma } from "../../generated/prisma";
 
 /** All Products shows this many listings at a time ("Load more" for the next). */
@@ -80,7 +81,7 @@ export async function storeProductsPage(f: StoreFilters, skip: number) {
       stock: p.stock,
       unit: p.unit,
       imageUrl: p.imageUrl,
-      seasonal: p.seasonal,
+      harvestedOn: p.harvestedOn ? toDateString(p.harvestedOn) : null,
       category: p.category,
       farmer: p.farmer,
     })),

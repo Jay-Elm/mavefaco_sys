@@ -55,7 +55,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
           throw new HarvestError(`The listing is sold by the ${listing.unit}: add a whole number to its stock`, 400);
         const stocked = await tx.product.updateMany({
           where: { id: productId, farmerId: actor.id, archivedAt: null },
-          data: { stock: { increment: addToStock } },
+          // The listing now shows this harvest's date ("Harvested Dec 3").
+          data: { stock: { increment: addToStock }, harvestedOn: fromDateString(harvestedOn) },
         });
         if (stocked.count === 0) throw new HarvestError("The linked listing is no longer available", 409);
       }

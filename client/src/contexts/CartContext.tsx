@@ -14,8 +14,6 @@ export interface CartItem {
   unit: string
   farmerId: number
   farmerName: string
-  /** The farmer's minimum order, in the unit (none: one step). */
-  minOrder?: number | null
 }
 
 interface StockRefreshResult {
@@ -84,11 +82,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (existing) {
         return prev.map(i =>
           i.productId === product.productId
-            ? { ...i, minOrder: product.minOrder, quantity: snapQuantity(Math.min(i.quantity + qty, product.stock), product.stock, product.unit, product.minOrder) ?? i.quantity }
+            ? { ...i, quantity: snapQuantity(Math.min(i.quantity + qty, product.stock), product.stock, product.unit) ?? i.quantity }
             : i
         )
       }
-      const quantity = snapQuantity(qty, product.stock, product.unit, product.minOrder)
+      const quantity = snapQuantity(qty, product.stock, product.unit)
       return quantity === null ? prev : [...prev, { ...product, quantity }]
     })
   }
@@ -114,11 +112,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       snapshot.map(async item => {
         try {
           const res = await fetch(`/api/products/${item.productId}`)
-          if (!res.ok) return { item, stock: 0, minOrder: null, gone: true }
+          if (!res.ok) return { item, stock: 0, gone: true }
           const data = await res.json()
-          return { item, stock: data.stock as number, minOrder: (data.minOrder ?? null) as number | null, gone: false }
+          return { item, stock: data.stock as number, gone: false }
         } catch {
-          return { item, stock: item.stock, minOrder: item.minOrder ?? null, gone: false }
+          return { item, stock: item.stock, gone: false }
         }
       })
     )
@@ -131,13 +129,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (result.gone || result.stock <= 0) {
         removed.push(result.item.name)
       } else {
-        // Fewer left than in the cart, an amount that doesn't fit the unit's
-        // steps (carts saved before the rule) or below a minimum order the
-        // farmer has since set: keep what can be bought.
-        const newQty = snapQuantity(Math.min(result.item.quantity, result.stock), result.stock, result.item.unit, result.minOrder)
+        // Fewer left than in the cart, or an amount that doesn't fit the
+        // unit's steps (carts saved before the rule): keep what can be bought.
+        const newQty = snapQuantity(Math.min(result.item.quantity, result.stock), result.stock, result.item.unit)
         if (newQty === null) { removed.push(result.item.name); continue }
         if (newQty !== result.item.quantity) adjusted.push(result.item.name)
-        newItems.push({ ...result.item, stock: result.stock, minOrder: result.minOrder, quantity: newQty })
+        // Drop a per-product minimum saved by an older version of the cart.
+        const { minOrder: _old, ...kept } = result.item as CartItem & { minOrder?: unknown }
+        void _old
+        newItems.push({ ...kept, stock: result.stock, quantity: newQty })
       }
     }
 

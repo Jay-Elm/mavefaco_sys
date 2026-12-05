@@ -48,7 +48,7 @@ describe("checkout payment methods", () => {
     const product = await createProduct(farmer.id);
 
     const opts = await optionsRoute(request(`/api/orders/options?farmerId=${farmer.id}`, { as: customer }));
-    expect(await opts.json()).toEqual({ gcash: false });
+    expect(await opts.json()).toEqual({ gcash: false, deliveryMinimum: null });
 
     const res = await checkout(customer, product.id, "gcash");
     expect(res.status).toBe(400);
@@ -62,7 +62,7 @@ describe("checkout payment methods", () => {
     const product = await createProduct(farmer.id);
 
     const opts = await optionsRoute(request(`/api/orders/options?farmerId=${farmer.id}`, { as: customer }));
-    expect(await opts.json()).toEqual({ gcash: true });
+    expect(await opts.json()).toEqual({ gcash: true, deliveryMinimum: null });
 
     const res = await checkout(customer, product.id, "gcash");
     expect(res.status).toBe(201);
@@ -105,6 +105,28 @@ describe("checkout delivery", () => {
     expect(res.status).toBe(201);
     const order = await orderOf((await res.json()).id);
     expect(order).toMatchObject({ deliveryLat: TABACO.lat, deliveryLng: TABACO.lng, deliveryAddress: "123 Ziga Ave., near the church", deliveryTown: "Tabaco City" });
+  });
+
+  it("holds a delivery order to the farmer's minimum, but never a pickup order", async () => {
+    const farmer = await createUser({ role: "farmer", name: "Mario Santos" });
+    await prisma.user.update({ where: { id: farmer.id }, data: { deliveryMinimum: 300 } });
+    const product = await createProduct(farmer.id, { price: 50, stock: 20 });
+    const customer = await createUser();
+    await putLocation(request("/api/users/me/location", { method: "PUT", as: customer, body: { ...TABACO, address: "123 Ziga Ave." } }));
+    const buy = (quantity: number, deliveryMethod: string) =>
+      checkoutRoute(request("/api/orders", { method: "POST", as: customer, body: { items: [{ productId: product.id, quantity }], paymentMethod: "cod", deliveryMethod } }));
+
+    // Checkout tells the cart about it.
+    const options = await (await optionsRoute(request(`/api/orders/options?farmerId=${farmer.id}`, { as: customer }))).json();
+    expect(options.deliveryMinimum).toBe(300);
+
+    const short = await buy(2, "delivery"); // ₱100
+    expect(short.status).toBe(400);
+    expect((await short.json()).error).toBe("Mario Santos delivers orders of ₱300.00 or more. Add ₱200.00 more, or choose Pickup.");
+    expect((await prisma.product.findUniqueOrThrow({ where: { id: product.id } })).stock).toBe(20);
+
+    expect((await buy(2, "pickup")).status).toBe(201);
+    expect((await buy(6, "delivery")).status).toBe(201); // exactly ₱300
   });
 
   it("is for customers only, and checks the pin and details", async () => {

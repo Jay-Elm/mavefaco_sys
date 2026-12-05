@@ -153,6 +153,28 @@ test.describe.serial("Checkout limits", () => {
     await expect(page.getByRole("button", { name: "Place Order" })).toBeDisabled();
   });
 
+  test("a delivery below the farmer's minimum asks for more or Pickup; pickup has no minimum", async ({ page }) => {
+    await signInBySession(page, SEED.customer.email); // password logins are rate-limited per address
+    await page.goto("/products");
+    await page.getByRole("link", { name: SEED.product }).first().click();
+    await expect(page.getByText("Delivers orders of ₱300.00 or more")).toBeVisible();
+    await addToCart(page, SEED.product); // 0.25 kg at ₱80: ₱20
+    await saveLocation(page, 13.3594, 123.7311, "12 Rizal St., Brgy. Quinale");
+
+    await page.goto("/cart");
+    const prompt = page.getByRole("alert").filter({ hasText: "delivers orders of" });
+    await expect(prompt).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Place Order" })).toBeEnabled();
+
+    await page.getByRole("button", { name: "Delivery", exact: true }).click();
+    await expect(prompt).toHaveText(/Mario Santos delivers orders of ₱300\.00 or more\. Add ₱280\.00 more, or choose Pickup\./);
+    await expect(page.getByRole("button", { name: "Place Order" })).toBeDisabled();
+
+    await prompt.getByRole("button", { name: "Choose Pickup" }).click();
+    await expect(prompt).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Place Order" })).toBeEnabled();
+  });
+
   test("delivery inside the area goes through and shows the town", async ({ page }) => {
     await signIn(page, SEED.customer.email);
     // Each test has a fresh browser, and the cart lives in the browser.

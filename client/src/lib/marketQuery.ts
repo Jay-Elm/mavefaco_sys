@@ -14,7 +14,7 @@ export async function loadMarket(now: Date = new Date()) {
     prisma.cropType.findMany({
       orderBy: { name: "asc" },
       // aliases: the Market search finds crops by their Filipino and Bikol names too.
-      select: { id: true, name: true, daysToHarvestMin: true, daysToHarvestMax: true, source: true, category: true, aliases: true },
+      select: { id: true, name: true, daysToHarvestMin: true, daysToHarvestMax: true, source: true, category: true, aliases: true, plantingMonths: true },
     }),
     prisma.orderItem.findMany({
       where: {

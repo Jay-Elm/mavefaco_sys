@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       select: {
         id: true, name: true, email: true, role: true, verified: true, verifiedInPersonAt: true, createdAt: true,
         gcashName: true, gcashNumber: true, gcashQrUrl: true, gcashQrPath: true,
-        farmLocation: true, farmAbout: true,
+        farmLocation: true, farmAbout: true, deliveryMinimum: true,
         deliveryLat: true, deliveryLng: true, deliveryAddress: true, deliveryTown: true,
         idSubmissions: { where: { status: { not: "replaced" } }, orderBy: { createdAt: "desc" }, take: 1 },
       },
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     // A customer's private GCash QR comes as a short-lived view link, never its path.
     const { idSubmissions, gcashQrPath, ...rest } = user;
     const gcashQrViewUrl = gcashQrPath ? ((await signPrivateImages([gcashQrPath])).get(gcashQrPath) ?? null) : null;
-    return NextResponse.json({ ...rest, gcashQrViewUrl, idSubmission: idSubmissions[0] ? submissionSummary(idSubmissions[0]) : null });
+    return NextResponse.json({ ...rest, deliveryMinimum: rest.deliveryMinimum === null ? null : Number(rest.deliveryMinimum), gcashQrViewUrl, idSubmission: idSubmissions[0] ? submissionSummary(idSubmissions[0]) : null });
   } catch {
     return NextResponse.json({ error: "Failed to fetch profile" }, { status: 500 });
   }

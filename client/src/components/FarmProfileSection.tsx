@@ -12,6 +12,7 @@ const INPUT = 'w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:
 export default function FarmProfileSection({ token }: { token: string | null }) {
   const [location, setLocation] = useState('')
   const [about, setAbout] = useState('')
+  const [deliveryMinimum, setDeliveryMinimum] = useState('')
   const [loaded, setLoaded] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -25,6 +26,7 @@ export default function FarmProfileSection({ token }: { token: string | null }) 
         if (d) {
           setLocation(d.farmLocation ?? '')
           setAbout(d.farmAbout ?? '')
+          setDeliveryMinimum(d.deliveryMinimum ? String(d.deliveryMinimum) : '')
         }
         setLoaded(true)
       })
@@ -41,12 +43,13 @@ export default function FarmProfileSection({ token }: { token: string | null }) 
       const res = await fetch('/api/users/me/farm', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ location, about }),
+        body: JSON.stringify({ location, about, deliveryMinimum: deliveryMinimum.trim() }),
       })
       const data = await res.json()
       if (!res.ok) { setError(data.error ?? 'Could not save'); return }
       setLocation(data.farmLocation ?? '')
       setAbout(data.farmAbout ?? '')
+      setDeliveryMinimum(data.deliveryMinimum ? String(data.deliveryMinimum) : '')
       setSaved(true)
     } catch {
       setError('Could not save. Please try again.')
@@ -61,7 +64,7 @@ export default function FarmProfileSection({ token }: { token: string | null }) 
         <Tractor size={18} className="text-gray-600" />
         <h2 className="text-lg font-semibold text-soil">Your farm</h2>
       </div>
-      <p className="text-sm text-gray-500 mb-4">Shown to customers on the Farmers page and your farmer page. Both are optional.</p>
+      <p className="text-sm text-gray-500 mb-4">Shown to customers on the Farmers page, your farmer page and your products. All are optional.</p>
       <form onSubmit={save} className="space-y-4">
         <label className="block text-sm font-medium text-gray-700">
           Farm location
@@ -86,6 +89,21 @@ export default function FarmProfileSection({ token }: { token: string | null }) 
             className={`mt-1 font-normal ${INPUT}`}
           />
           <span className="mt-0.5 block text-xs font-normal text-gray-500 tabular">{about.length} of 500 characters</span>
+        </label>
+        <label className="block text-sm font-medium text-gray-700">
+          Minimum order for delivery (₱)
+          <input
+            value={deliveryMinimum}
+            onChange={(e) => setDeliveryMinimum(e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'))}
+            inputMode="decimal"
+            autoComplete="off"
+            disabled={!loaded}
+            placeholder="e.g. 300 (leave blank for no minimum)"
+            className={`mt-1 font-normal max-w-[16rem] ${INPUT}`}
+          />
+          <span className="mt-0.5 block text-xs font-normal text-gray-500">
+            A delivery order must come to at least this much. Pickup orders have no minimum.
+          </span>
         </label>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         {saved && (

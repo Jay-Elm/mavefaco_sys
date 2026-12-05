@@ -5,7 +5,8 @@ import { ROLES } from "@/lib/roles";
 import { cropLinkData } from "@/lib/cropLink";
 import { NextRequest, NextResponse } from "next/server";
 import { productCreateSchema } from "@/validators/product";
-import { minOrderError, stockError } from "@/lib/units";
+import { stockError } from "@/lib/units";
+import { fromDateString } from "@/lib/planting";
 
 export async function POST(req: NextRequest) {
   try {
@@ -24,8 +25,8 @@ export async function POST(req: NextRequest) {
     const parsed = productCreateSchema.safeParse(await req.json());
     if (!parsed.success)
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
-    const { name, description, price, stock, unit, categoryId, imageUrl, cropTypeId, notACrop, seasonal, storageNote, minOrder } = parsed.data;
-    const badStock = stockError(stock, unit) ?? minOrderError(minOrder, unit);
+    const { name, description, price, stock, unit, categoryId, imageUrl, cropTypeId, notACrop, harvestedOn } = parsed.data;
+    const badStock = stockError(stock, unit);
     if (badStock) return NextResponse.json({ error: badStock }, { status: 400 });
     const link = await cropLinkData(cropTypeId, notACrop);
     if ("error" in link) return NextResponse.json({ error: link.error }, { status: 400 });
@@ -40,9 +41,7 @@ export async function POST(req: NextRequest) {
         categoryId,
         ...link.data,
         imageUrl: imageUrl || null,
-        seasonal: seasonal ?? false,
-        storageNote: storageNote ?? null,
-        minOrder: minOrder ?? null,
+        harvestedOn: harvestedOn ? fromDateString(harvestedOn) : null,
         farmerId: actor.id,
         approved: false,
       },

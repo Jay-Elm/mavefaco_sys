@@ -34,4 +34,14 @@ const optionalText = (field: string, max: number) =>
 export const farmProfileSchema = z.object({
   location: optionalText("Farm location", MAX.farmLocation),
   about: optionalText("About your farm", MAX.farmAbout),
+  // The least a delivery order must come to, in pesos; blank or 0 means none.
+  // Optional so an older form that doesn't send it leaves it alone.
+  deliveryMinimum: z.preprocess(
+    (v) => (v === "" || v === null || v === 0 || v === "0" ? null : v),
+    z.coerce.number()
+      .positive("The delivery minimum must be more than ₱0")
+      .max(100000, "That delivery minimum is too large")
+      .refine((n) => Math.round(n * 100) === n * 100, "Use at most two decimal places")
+      .nullable(),
+  ).optional(),
 });

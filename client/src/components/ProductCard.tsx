@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Leaf, Sprout } from 'lucide-react'
+import { Sprout } from 'lucide-react'
 import { fmtDay, fmtWindow } from '@/components/cropDisplay'
+import { harvestedLabel } from '@/lib/harvested'
 
 export interface Product {
   id: number
@@ -14,8 +15,8 @@ export interface Product {
   category: { id: number; name: string }
   // Never the farmer's email: product cards reach the browser.
   farmer: { id: number; name: string }
-  // The farmer marked it as only around in its season.
-  seasonal?: boolean
+  // When it was harvested, "YYYY-MM-DD" (null: the farmer didn't say).
+  harvestedOn?: string | null
   // Out of stock, with a harvest on the way (src/lib/comingSoon.ts).
   comingSoon?: { harvestStart: string; harvestEnd: string } | null
 }
@@ -48,19 +49,6 @@ function stockBadge(product: Product) {
   if (product.stock === 0) return { label: 'Out of stock', className: 'bg-white text-red-700 border border-red-200', icon: false }
   if (product.stock <= 5) return { label: 'Low stock', className: 'bg-amber-100 text-amber-900', icon: false }
   return null
-}
-
-/** The farmer's "Seasonal" tag: only around in its season. */
-export function SeasonalTag({ className = '' }: { className?: string }) {
-  return (
-    <span
-      title="Only available in its season"
-      className={`inline-flex items-center gap-1 rounded-full bg-shoot text-paddy-deep font-semibold text-[10px] sm:text-xs px-2 py-0.5 ${className}`}
-    >
-      <Leaf size={11} aria-hidden="true" />
-      Seasonal
-    </span>
-  )
 }
 
 /**
@@ -108,7 +96,6 @@ export default function ProductCard({
           {product.imageUrl && (
             <Image src={product.imageUrl} alt={product.name} fill unoptimized className="object-cover" />
           )}
-          {product.seasonal && <SeasonalTag className="absolute top-2 left-2" />}
           {badge && (
             <span
               className={`absolute top-2 right-2 text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full flex items-center gap-1 ${badge.className}`}
@@ -130,6 +117,9 @@ export default function ProductCard({
             </span>
             <span className="text-xs text-gray-500">/ {product.unit}</span>
           </p>
+          {showDetails && product.harvestedOn && product.stock > 0 && (
+            <p className="mt-1 text-[11px] sm:text-xs text-gray-600">{harvestedLabel(product.harvestedOn)}</p>
+          )}
         </div>
       </Link>
 

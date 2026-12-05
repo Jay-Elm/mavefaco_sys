@@ -33,7 +33,7 @@ const SHELF_SELECT = {
   stock: true,
   unit: true,
   imageUrl: true,
-  seasonal: true,
+  harvestedOn: true,
   category: { select: { id: true, name: true } },
   // Never the email: shelves are sent to the browser.
   farmer: { select: { id: true, name: true } },
@@ -61,7 +61,7 @@ async function getShelves() {
       return {
         category: { id: c.id, name: c.name },
         total: c._count.products,
-        products: await withComingSoon(products.map((p) => ({ ...p, price: Number(p.price) }))),
+        products: await withComingSoon(products.map((p) => ({ ...p, price: Number(p.price), harvestedOn: p.harvestedOn ? toDateString(p.harvestedOn) : null }))),
       };
     }),
   );
