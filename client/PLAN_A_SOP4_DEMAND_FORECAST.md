@@ -76,7 +76,7 @@ For each crop with a growing time and a forecast:
 **Round A3: demand estimate and plant-now ranking** (done 2026-12-09)
 - `src/lib/demandEstimate.ts` (A) and `src/lib/plantNow.ts` (E), unit tested; `/api/market` gains `forecasts` and `plantNow`; farmer and staff routes, admin parity test updated.
 
-**Round A4: screens**
+**Round A4: screens** (done 2026-12-09)
 - Market page (staff and farmer): "Demand forecast" section with crop picker; graph of 5 years actual + 12 months forecast with shaded range (extends `components/market/PriceTrend.tsx`, no new chart library); switch between Price and Demand vs supply; table of the next 12 months; accuracy line; PSA credit and "estimate" label.
 - "What to plant now" card on the Market page and the farmer Overview; the planting form shows the forecast for the crop's harvest month.
 - Screenshots at phone, tablet and desktop widths.

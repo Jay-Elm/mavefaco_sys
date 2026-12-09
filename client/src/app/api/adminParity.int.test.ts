@@ -23,6 +23,7 @@ import { PATCH as editUser } from "./admin/users/[id]/route";
 import { POST as syncPsa } from "./admin/market/psa/route";
 import { GET as market } from "./market/route";
 import { GET as priceReference } from "./market/reference/route";
+import { GET as marketHistory } from "./market/history/route";
 import { GET as cropTypes, POST as addCropType } from "./crop-types/route";
 import { PUT as editCropType } from "./crop-types/[id]/route";
 import { GET as categories, POST as addCategory } from "./categories/route";
@@ -83,6 +84,10 @@ const calls: Record<string, () => Promise<Call>> = {
   "price reference": async () => {
     const crop = await createCropType();
     return (as) => priceReference(request(`/api/market/reference?cropTypeId=${crop.id}`, { as }));
+  },
+  "forecast history": async () => {
+    const crop = await createCropType();
+    return (as) => marketHistory(request(`/api/market/history?cropTypeId=${crop.id}`, { as }));
   },
   "update PSA figures": async () => (as) => syncPsa(request("/api/admin/market/psa", { method: "POST", as })),
   "crop types": async () => (as) => cropTypes(request("/api/crop-types", { as })),

@@ -39,7 +39,7 @@ describe("plantNowPick", () => {
     const p = plantNowPick(input({ price: { area: "albay", mape: 15, points: points({ "2027-02": 62 }) } }), TODAY)!;
     expect(p.price).toMatchObject({ value: 62, lower: 57, upper: 67, index: 122, area: "albay" });
     expect(p.score).toBeCloseTo(62 / 51 - 1, 3);
-    expect(p.reasons[1]).toBe("Price expected 22% above its usual at harvest (forecast PHP 62.00/kg, Albay).");
+    expect(p.reasons[1]).toBe("The price forecast for Albay is 22% above its usual at harvest.");
     expect(p.seasonalIndex).toBeNull();
   });
 
@@ -50,13 +50,13 @@ describe("plantNowPick", () => {
     expect(p.seasonalIndex).toBe(92);
     expect(p.price.index).toBe(122);
     expect(p.score).toBeCloseTo(-0.08, 3);
-    expect(p.reasons[1]).toBe("Over the last 5 years, February prices averaged 8% below the year's average (forecast PHP 62.00/kg, Albay).");
+    expect(p.reasons[1]).toBe("Over the last 5 years, February prices in Albay averaged 8% below the year's average.");
     expect(p.reasons.join(" ")).not.toContain("off by"); // the uncertain forecast isn't what scored it
     // A month with too few years falls back to the forecast.
     const q = plantNowPick(input({ seasonal: Array(12).fill(null) }), TODAY)!;
     expect(q.seasonalIndex).toBeNull();
     expect(plantNowPick(input({ seasonal: [100, 101, ...Array(10).fill(null)] }), TODAY)!.reasons[1]).toBe(
-      "February prices are usually about the year's average (forecast PHP 50.00/kg, Albay).",
+      "February prices in Albay are usually about the year's average.",
     );
   });
 
@@ -64,7 +64,7 @@ describe("plantNowPick", () => {
     const p = plantNowPick(input({ price: { area: "bicol", mape: 55, points: points({ "2027-02": 62 }) } }), TODAY)!;
     expect(p.score).toBeCloseTo((62 / 51 - 1) / 2, 3);
     expect(p.reasons.join(" ")).toContain("off by 55% when tested");
-    expect(p.reasons[1]).toContain("the Bicol region");
+    expect(p.reasons[1]).toBe("The price forecast for the Bicol region is 22% above its usual at harvest.");
   });
 
   it("adds the supply gap, the cooperative's signal, plantings already due and the season", () => {
@@ -74,7 +74,7 @@ describe("plantNowPick", () => {
     expect(p.inSeason).toBe(true);
     expect(p.reasons).toEqual([
       "Plant now, harvest around February 2027.",
-      "Price expected about usual at harvest (forecast PHP 50.00/kg, Albay).",
+      "The price forecast for Albay is about usual at harvest.",
       "Albay grows less than it eats (about 40% short, estimate).",
       "Cooperative customers are buying more than members plan to harvest.",
       "2 member plantings are already due around then.",

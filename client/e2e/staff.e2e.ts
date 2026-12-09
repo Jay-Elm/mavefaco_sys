@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { Client } from "pg";
 import { SEED, e2eDbUrl } from "./db";
-import { signIn, signInStaff } from "./helpers";
+import { signIn, signInBySession, signInStaff } from "./helpers";
 
 // In order: staff link a listing to its crop, and the Market pages then count it.
 test.describe.serial("Staff: crops, products and the Market", () => {
@@ -68,5 +68,46 @@ test.describe.serial("Staff: crops, products and the Market", () => {
     await page.getByLabel("Search crops").fill("eggplant");
     const row = page.getByRole("row", { name: /Eggplant/ }).first();
     await expect(row.getByRole("cell", { name: /₱61\.50\/kg\s*Bicol, August 2026/ })).toBeVisible();
+  });
+
+  test("Market: what to plant now, and the crop's 5-year prices and forecast", async ({ page }) => {
+    // A stored forecast (computed after each PSA update) from two months ago to 14 months ahead, and 5 years of Albay prices.
+    const now = new Date();
+    const base = now.getFullYear() * 12 + now.getMonth();
+    const points = Array.from({ length: 17 }, (_, k) => {
+      const t = base - 2 + k;
+      return { year: Math.floor(t / 12), period: (t % 12) + 1, value: 60, lower: 50, upper: 70 };
+    });
+    const db = new Client({ connectionString: e2eDbUrl() });
+    await db.connect();
+    const { rows } = await db.query(
+      `UPDATE "CropType" SET "daysToHarvestMin" = COALESCE("daysToHarvestMin", 60), "daysToHarvestMax" = COALESCE("daysToHarvestMax", 90)
+       WHERE name = 'Eggplant' RETURNING id`,
+    );
+    const id = rows[0].id;
+    await db.query(
+      `INSERT INTO "MarketPrice" ("cropTypeId", area, year, month, "pricePerKg", "fetchedAt")
+       SELECT $1, 'albay', t / 12, t % 12 + 1, 50 + (t % 12), now() FROM generate_series($2::int, $3::int) t
+       ON CONFLICT DO NOTHING`,
+      [id, base - 62, base - 3],
+    );
+    await db.query(
+      `INSERT INTO "CropForecast" ("cropTypeId", series, area, method, mape, "mapeHoltWinters", "mapeNaive", "lastYear", "lastPeriod", observations, points)
+       VALUES ($1, 'price', 'albay', 'holt-winters', 12.5, 12.5, 20, $2, $3, 60, $4)
+       ON CONFLICT ("cropTypeId", series) DO UPDATE SET points = EXCLUDED.points`,
+      [id, Math.floor((base - 3) / 12), ((base - 3) % 12) + 1, JSON.stringify(points)],
+    );
+    await db.end();
+
+    await signInBySession(page, SEED.farmer.email);
+    await page.goto("/farmer/market");
+    const card = page.getByRole("listitem").filter({ hasText: /Eggplant/ }).filter({ hasText: "Forecast price at harvest" }).first();
+    await expect(card).toContainText("₱60.00/kg");
+    await expect(card).toContainText(/prices in Albay averaged/);
+    await card.getByRole("button", { name: "See its forecast" }).click();
+    await expect(page.locator("figcaption", { hasText: /Eggplant: farmgate price per kg, Albay, last 5 years and forecast/ })).toBeVisible();
+    await expect(page.getByText(/off by 13% on average \(same month last year: 20%\)/)).toBeVisible();
+    await page.getByText("Month by month").click();
+    await expect(page.getByRole("cell", { name: "₱50.00–₱70.00" }).first()).toBeVisible();
   });
 });

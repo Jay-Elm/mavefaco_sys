@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { AlertTriangle, ChevronRight, Info, Loader2, Megaphone, RefreshCw, Search, Sprout, TrendingUp } from 'lucide-react'
+import { AlertTriangle, ChevronRight, Info, LineChart, Loader2, Megaphone, RefreshCw, Search, TrendingUp } from 'lucide-react'
 import { CROP_CATEGORIES, byCategory } from '@/lib/cropCategories'
 import { searchCrops } from '@/lib/cropKeywords'
 import { MONTH_NAMES, monthOf, monthsLabel } from '@/lib/plantingMonths'
@@ -11,12 +11,15 @@ import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import { ANNOUNCEMENT_DRAFT_KEY } from '@/components/AiReportPanel'
 import SignalBadge from './SignalBadge'
 import PriceTrend from './PriceTrend'
+import PlantNowList from './PlantNowList'
+import ForecastPanel, { hasForecast } from './ForecastPanel'
 import { fmtDate, fmtMonth, lastMonths, otherUnits, type MarketData, type MarketRow } from './marketTypes'
 
 /**
- * The Market page, for staff and farmers alike: alerts, crops worth
- * planting, and each crop's recent demand against planned harvests, with
- * its selling-price trend. Totals only; no farm or customer is named.
+ * The Market page, for staff and farmers alike: alerts, what to plant now,
+ * the PSA-based demand forecast, and each crop's recent demand against
+ * planned harvests, with its selling-price trend. Totals only; no farm or
+ * customer is named.
  */
 export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
   const { token } = useAuth()
@@ -31,6 +34,12 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [showAll, setShowAll] = useState(false)
+  const [forecastCrop, setForecastCrop] = useState<number | null>(null)
+
+  function showForecast(cropId: number) {
+    setForecastCrop(cropId)
+    document.getElementById('forecast-h')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   useEffect(() => {
     if (!token) return
@@ -56,7 +65,8 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
         return
       }
       const back = d.restored?.length ? ` Put back ${d.restored.length === 1 ? 'a missing crop' : `${d.restored.length} missing crops`}: ${d.restored.join(', ')}.` : ''
-      setSyncNote((d.errors?.length ? `Updated ${d.prices + d.production} figures; some PSA tables didn't answer (${d.errors[0]}).` : `Updated ${d.prices} prices and ${d.production} production figures.`) + back)
+      const fc = d.forecasts ? ` Forecasts recomputed for ${d.forecasts.price} crops' prices and ${d.forecasts.production} crops' production.` : ''
+      setSyncNote((d.errors?.length ? `Updated ${d.prices + d.production} figures; some PSA tables didn't answer (${d.errors[0]}).` : `Updated ${d.prices} prices, ${d.production} production and ${d.consumption ?? 0} consumption figures.`) + fc + back)
       setReload((n) => n + 1)
     } catch {
       setSyncNote('Could not update PSA figures')
@@ -73,8 +83,6 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
       </div>
     )
 
-  const byId = new Map(data.rows.map((r) => [r.crop.id, r]))
-  const suggestions = data.suggestions.map((id) => byId.get(id)!).filter(Boolean)
   // Crops whose best planting months (set on Crop Types) include this month.
   const thisMonth = monthOf(data.today)
   const monthsSet = data.rows.some((r) => (r.crop.plantingMonths?.length ?? 0) > 0)
@@ -94,14 +102,15 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
 
   function draftAdvisory() {
     const lines = data!.alerts.map((a) => `• ${a.message}`)
-    const plant = suggestions.slice(0, 3).map((r) => (r.plantTodayHarvest ? `${r.crop.name} (harvest about ${fmtDate(r.plantTodayHarvest.from)}–${fmtDate(r.plantTodayHarvest.to)} if planted now)` : r.crop.name))
+    const plant = data!.plantNow.filter((p) => p.score >= 0.1).slice(0, 3)
+      .map((p) => `${p.crop} (harvest about ${fmtDate(p.harvest.from)}–${fmtDate(p.harvest.to)} if planted now; forecast ₱${p.price.value.toFixed(2)}/kg)`)
     const body = [
       `From the marketplace's sales over the last ${w} weeks and members' planned harvests for the next ${w}:`,
       '',
       ...lines,
-      ...(plant.length ? ['', `Worth considering for your next planting: ${plant.join('; ')}.`] : []),
+      ...(plant.length ? ['', `Worth considering for your next planting, from PSA price patterns and forecasts: ${plant.join('; ')}.`] : []),
       '',
-      'These figures are guidance from our own marketplace, not a forecast.',
+      'Sales figures are from our own marketplace; forecasts are estimates from PSA data, not promises of price.',
     ].join('\n')
     try {
       sessionStorage.setItem(ANNOUNCEMENT_DRAFT_KEY, JSON.stringify({ title: 'Market update for members', body, type: 'advisory', audience: 'farmers' }))
@@ -117,8 +126,8 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
         <Info size={16} className="shrink-0 mt-0.5 text-gray-500" />
         <span>
           Demand is what customers bought on this marketplace in the last {w} weeks (cancelled orders left out). Planned supply is what
-          member farms expect to harvest in the next {w} weeks, from their recorded plantings. This is guidance from the cooperative&apos;s
-          own sales, not a market forecast.
+          member farms expect to harvest in the next {w} weeks, from their recorded plantings. &quot;What to plant now&quot; and the demand
+          forecast add PSA&apos;s public figures: five years of farmgate prices, production and consumption.
           {forStaff && data.unlinkedListings > 0 && (
             <> {data.unlinkedListings} live listing{data.unlinkedListings === 1 ? ' isn’t' : 's aren’t'} tied to a crop yet, so {data.unlinkedListings === 1 ? 'its' : 'their'} sales aren&apos;t counted.</>
           )}
@@ -144,7 +153,7 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
       <section aria-labelledby="alerts-h">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <h2 id="alerts-h" className="text-lg font-semibold text-soil">Market alerts</h2>
-          {forStaff && data.alerts.length > 0 && (
+          {forStaff && (data.alerts.length > 0 || data.plantNow.some((p) => p.score >= 0.1)) && (
             <button onClick={draftAdvisory} className="inline-flex items-center gap-1.5 text-sm font-medium text-paddy hover:underline">
               <Megaphone size={14} /> Draft an advisory for farmers
             </button>
@@ -164,31 +173,20 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
         )}
       </section>
 
-      {/* Crops worth planting */}
+      {/* What to plant now */}
       <section aria-labelledby="plant-h">
-        <h2 id="plant-h" className="text-lg font-semibold text-soil mb-2">{forStaff ? 'Crops to recommend planting' : 'Crops worth planting now'}</h2>
-        {suggestions.length === 0 ? (
-          <p className="text-sm text-gray-500">None right now: no crop&apos;s recent sales are ahead of what members plan to harvest.</p>
-        ) : (
-          <ol className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-            {suggestions.map((r, i) => (
-              <li key={r.crop.id} className="rounded-lg border border-paddy/20 bg-white px-4 py-3 shadow-sm">
-                <p className="flex items-center gap-2 font-semibold text-soil">
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-shoot text-[11px] text-paddy-deep">{i + 1}</span>
-                  <Sprout size={15} className="text-paddy" aria-hidden /> {r.crop.name}
-                </p>
-                <p className="mt-1 text-sm text-gray-700">
-                  {r.demand.kg} kg sold in {w} weeks; {r.supply.kg} kg planned. Room for about <strong>{Math.round(r.gapKg)} kg</strong> more.
-                </p>
-                {r.plantTodayHarvest && (
-                  <p className="mt-1 text-xs text-gray-500">
-                    Planted today, it would be ready about {fmtDate(r.plantTodayHarvest.from)}–{fmtDate(r.plantTodayHarvest.to)} ({r.crop.daysToHarvestMin}–{r.crop.daysToHarvestMax} days, DA figure).
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        )}
+        <h2 id="plant-h" className="text-lg font-semibold text-soil mb-1">{forStaff ? 'What to recommend planting now' : 'What to plant now'}</h2>
+        <PlantNowList data={data} forStaff={forStaff} onShowForecast={showForecast} />
+      </section>
+
+      {/* Demand forecast */}
+      <section aria-labelledby="forecast-h" className="scroll-mt-4">
+        <h2 id="forecast-h" className="text-lg font-semibold text-soil mb-1">Demand forecast</h2>
+        <p className="text-xs text-gray-500 mb-2 max-w-3xl">
+          No public source publishes monthly crop demand, so it is read from PSA&apos;s farmgate prices (a crop in demand fetches more) and
+          estimated yearly from PSA&apos;s food consumption per person and the population. Forecasts are recomputed after every PSA update.
+        </p>
+        <ForecastPanel data={data} token={token} cropId={forecastCrop} onCropChange={setForecastCrop} />
       </section>
 
       {/* Good to plant this month, by the crops' planting calendars */}
@@ -283,7 +281,7 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
                           })()}
                         </td>
                       </tr>
-                      {isOpen && <Detail row={r} months={months} w={w} />}
+                      {isOpen && <Detail row={r} months={months} w={w} onShowForecast={hasForecast(r) ? () => showForecast(r.crop.id) : undefined} />}
                     </React.Fragment>
                   )
                 })}
@@ -302,7 +300,7 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
 
 const activity = (r: MarketRow) => (r.demand.orders > 0 ? 4 : 0) + (r.supply.kg > 0 || r.supply.farms > 0 ? 2 : 0) + (r.listings > 0 ? 1 : 0)
 
-function Detail({ row: r, months, w }: { row: MarketRow; months: string[]; w: number }) {
+function Detail({ row: r, months, w, onShowForecast }: { row: MarketRow; months: string[]; w: number; onShowForecast?: () => void }) {
   return (
     <tr className="bg-shoot/40">
       <td colSpan={6} className="px-3 sm:px-6 pb-4 pt-1">
@@ -341,6 +339,11 @@ function Detail({ row: r, months, w }: { row: MarketRow; months: string[]; w: nu
                   })}
                 </dd>
               </div>
+            )}
+            {onShowForecast && (
+              <button onClick={onShowForecast} className="inline-flex items-center gap-1 text-xs font-medium text-paddy hover:underline">
+                <LineChart size={13} aria-hidden /> See its 5-year prices and forecast
+              </button>
             )}
             {r.crop.source && (
               <div>

@@ -280,3 +280,58 @@ export async function loadPriceReference(cropTypeId: number, now: Date = new Dat
   const psa = byCrop.get(cropTypeId) ?? emptyPsa();
   return { crop, albay: psa.latest.albay, bicol: psa.latest.bicol, source: summary.source };
 }
+
+/** Months and quarters of actual figures the forecast graph shows before the forecast. */
+export const HISTORY_MONTHS = 60;
+const HISTORY_QUARTERS = 24;
+
+/**
+ * One crop's actual PSA figures for its forecast graph: the last
+ * HISTORY_MONTHS monthly farmgate prices and HISTORY_QUARTERS quarters of
+ * production, each in the area its forecast uses (Albay if it has none).
+ * Null when the crop doesn't exist.
+ */
+export async function loadForecastHistory(cropTypeId: number) {
+  const crop = await prisma.cropType.findUnique({ where: { id: cropTypeId }, select: { id: true, name: true } });
+  if (!crop) return null;
+  const stored = await prisma.cropForecast.findMany({ where: { cropTypeId }, select: { series: true, area: true, lastYear: true, lastPeriod: true } });
+  const priceF = stored.find((f) => f.series === "price");
+  const prodF = stored.find((f) => f.series === "production");
+  const priceArea = (priceF?.area ?? "albay") as SyncArea;
+  const prodArea = (prodF?.area ?? "albay") as SyncArea;
+
+  const [prices, production] = await Promise.all([
+    prisma.marketPrice.findMany({
+      where: { cropTypeId, area: priceArea },
+      orderBy: [{ year: "desc" }, { month: "desc" }],
+      take: HISTORY_MONTHS,
+      select: { year: true, month: true, pricePerKg: true },
+    }),
+    prisma.marketProduction.findMany({
+      where: { cropTypeId, area: prodArea },
+      orderBy: [{ year: "desc" }, { quarter: "desc" }],
+      take: HISTORY_QUARTERS,
+      select: { year: true, quarter: true, tonnes: true },
+    }),
+  ]);
+  // Only months within HISTORY_MONTHS of the newest one (gaps don't stretch it back).
+  const newest = prices[0] ? prices[0].year * 12 + prices[0].month - 1 : 0;
+  const newestQ = production[0] ? production[0].year * 4 + production[0].quarter - 1 : 0;
+  return {
+    crop,
+    price: {
+      area: priceArea,
+      points: prices
+        .filter((p) => p.year * 12 + p.month - 1 > newest - HISTORY_MONTHS)
+        .reverse()
+        .map((p) => ({ month: ym(p.year, p.month), value: Math.round(p.pricePerKg * 100) / 100 })),
+    },
+    production: {
+      area: prodArea,
+      points: production
+        .filter((q) => q.year * 4 + q.quarter - 1 > newestQ - HISTORY_QUARTERS)
+        .reverse()
+        .map((q) => ({ year: q.year, quarter: q.quarter, tonnes: Math.round(q.tonnes * 10) / 10 })),
+    },
+  };
+}

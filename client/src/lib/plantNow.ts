@@ -105,7 +105,6 @@ export function plantNowPick(input: PlantNowInput, today: string): PlantNowPick 
   let score = 0;
 
   const where = AREA_NAME[price.area];
-  const expected = `forecast PHP ${at.value.toFixed(2)}/kg, ${where}`;
   const uncertain = price.mape > UNCERTAIN_MAPE;
   if (seasonalIndex !== null) {
     score += (seasonalIndex - 100) / 100;
@@ -113,16 +112,16 @@ export function plantNowPick(input: PlantNowInput, today: string): PlantNowPick 
     const name = MONTHS[Number(month.slice(5, 7)) - 1];
     reasons.push(
       pct < 3
-        ? `${name} prices are usually about the year's average (${expected}).`
-        : `Over the last ${SEASONAL_YEARS} years, ${name} prices averaged ${pct}% ${seasonalIndex > 100 ? "above" : "below"} the year's average (${expected}).`,
+        ? `${name} prices in ${where} are usually about the year's average.`
+        : `Over the last ${SEASONAL_YEARS} years, ${name} prices in ${where} averaged ${pct}% ${seasonalIndex > 100 ? "above" : "below"} the year's average.`,
     );
   } else {
     score += ((index - 100) / 100) * (uncertain ? 0.5 : 1);
     const pct = Math.round(Math.abs(index - 100));
     reasons.push(
       pct < 3
-        ? `Price expected about usual at harvest (${expected}).`
-        : `Price expected ${pct}% ${index > 100 ? "above" : "below"} its usual at harvest (${expected}).`,
+        ? `The price forecast for ${where} is about usual at harvest.`
+        : `The price forecast for ${where} is ${pct}% ${index > 100 ? "above" : "below"} its usual at harvest.`,
     );
     if (uncertain) reasons.push(`This crop's price forecast was off by ${Math.round(price.mape)}% when tested, so it counts for less.`);
   }
