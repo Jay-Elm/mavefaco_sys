@@ -25,6 +25,10 @@ export function fakeStorage({
     vi.fn(async (input: string | URL, init: RequestInit = {}) => {
       const url = String(input);
       const method = init.method ?? "GET";
+      // Live-update signals (src/lib/liveSignal.ts) go to the same host about
+      // 50 ms after any database write; they aren't storage calls, and on a
+      // slow machine one can land inside the next request.
+      if (url.includes("/realtime/v1/")) return new Response("{}", { status: 202 });
       if (method === "DELETE") {
         const { prefixes } = JSON.parse(String(init.body)) as { prefixes: string[] };
         calls.push({ method, url, paths: prefixes });
