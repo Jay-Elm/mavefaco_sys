@@ -101,11 +101,28 @@ async function loadPsa(today: string) {
   const from = new Date(Date.UTC(y, m - PRICE_MONTHS, 1));
   const fromKey = from.getUTCFullYear() * 100 + from.getUTCMonth() + 1;
 
-  const [prices, production, fetched] = await Promise.all([
-    prisma.marketPrice.findMany({ orderBy: [{ year: "asc" }, { month: "asc" }] }),
-    prisma.marketProduction.findMany({ orderBy: [{ year: "asc" }, { quarter: "asc" }] }),
+  // Only the local areas, and only the years shown (the tables hold every
+  // year since 2016 and national figures too, for the forecast); each
+  // crop's latest local price, however old, comes from a query of its own.
+  const [recent, latestRows, production, fetched] = await Promise.all([
+    prisma.marketPrice.findMany({
+      where: { area: { in: [...AREAS] }, year: { gte: from.getUTCFullYear() } },
+      orderBy: [{ year: "asc" }, { month: "asc" }],
+    }),
+    prisma.$queryRaw<{ cropTypeId: number; area: string; year: number; month: number; pricePerKg: number }[]>`
+      SELECT DISTINCT ON ("cropTypeId", "area") "cropTypeId", "area", "year", "month", "pricePerKg"
+      FROM "MarketPrice" WHERE "area" IN ('albay', 'bicol')
+      ORDER BY "cropTypeId", "area", "year" DESC, "month" DESC`,
+    prisma.marketProduction.findMany({
+      where: { area: { in: [...AREAS] }, year: { gte: y - 2 } },
+      orderBy: [{ year: "asc" }, { quarter: "asc" }],
+    }),
     prisma.marketPrice.aggregate({ _max: { fetchedAt: true } }),
   ]);
+  // Older latest prices first, then the recent months in order, so the
+  // loop below ends on each crop's newest price as before.
+  const recentKeys = new Set(recent.map((p) => `${p.cropTypeId}:${p.area}:${p.year}:${p.month}`));
+  const prices = [...latestRows.filter((p) => !recentKeys.has(`${p.cropTypeId}:${p.area}:${p.year}:${p.month}`)), ...recent];
 
   const byCrop = new Map<number, CropPsa>();
   const get = (id: number) => byCrop.get(id) ?? (byCrop.set(id, emptyPsa()), byCrop.get(id)!);

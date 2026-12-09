@@ -4,9 +4,13 @@ import catalogue from "@/lib/cropCatalogue.json";
 /**
  * Outside market data from the Philippine Statistics Authority's OpenSTAT
  * database (openstat.psa.gov.ph, PX-Web API): monthly farmgate prices and
- * quarterly production volumes for Albay and the whole Bicol region
- * (Region V). Copied into MarketPrice / MarketProduction by a weekly job, so
- * pages read our own copy and never call PSA.
+ * quarterly production volumes for Albay, the whole Bicol region (Region V)
+ * and the Philippines, from January 2016 on, and the yearly national
+ * consumption per person (Supply Utilization Accounts). Copied into
+ * MarketPrice / MarketProduction / MarketConsumption by a weekly job, so
+ * pages read our own copy and never call PSA. The whole history is fetched
+ * every run (all tables together take a few seconds), so a figure PSA
+ * revises is corrected too.
  *
  * Places and commodities are looked up by name from each table's metadata
  * on every run, since PSA numbers them differently from table to table.
@@ -16,8 +20,14 @@ import catalogue from "@/lib/cropCatalogue.json";
 
 export const PSA_API = "https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB";
 export const PSA_CREDIT = "Philippine Statistics Authority, OpenSTAT";
+/** The local areas the market pages show. */
 export const AREAS = ["albay", "bicol"] as const;
 export type Area = (typeof AREAS)[number];
+/** Every area fetched: the local ones, then the whole country (the forecast's last resort). */
+export const SYNC_AREAS = ["albay", "bicol", "philippines"] as const;
+export type SyncArea = (typeof SYNC_AREAS)[number];
+/** The first year of PSA figures kept. */
+export const HISTORY_FROM = 2016;
 
 /**
  * Each crop type stores its PSA series (CropType.psaProductionTable /
@@ -30,11 +40,12 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 /** PSA indents names with dots ("....Albay", "..Pechay, native"). */
 const clean = (s: string) => s.replace(/^\.+/, "").trim();
 
-/** Which of our areas a PSA place name is, if either. */
-export function areaOf(name: string): Area | null {
+/** Which of our areas a PSA place name is, if any. */
+export function areaOf(name: string): SyncArea | null {
   const n = clean(name);
   if (/^albay$/i.test(n)) return "albay";
   if (/^region v\b.*bicol/i.test(n)) return "bicol";
+  if (/^philippines$/i.test(n)) return "philippines";
   return null;
 }
 
@@ -65,7 +76,7 @@ export function csvLine(line: string): string[] {
   return out;
 }
 
-export interface PsaCell { commodity: string; area: Area; year: number; period: string; value: number }
+export interface PsaCell { commodity: string; area: SyncArea; year: number; period: string; value: number }
 
 /** 1–4 from "Quarter2" or "Quarter 2"; null otherwise. */
 export const quarterOf = (period: string) => {
@@ -125,23 +136,27 @@ const describe = (table: string, what: string, err: unknown) => {
 
 interface PxVariable { code: string; text: string; values: string[]; valueTexts: string[] }
 
-/** Builds the PX-Web query for these commodities, our two areas and the last `years` years. */
-async function query(fetchImpl: Fetch, table: string, commodities: string[], periodFilter: (p: string) => boolean, years = 2) {
-  let vars: PxVariable[];
+/** A table's variables (its dimensions and their values), from PX-Web. */
+async function metadata(fetchImpl: Fetch, table: string): Promise<PxVariable[]> {
   try {
     const meta = await fetchImpl(`${PSA_API}/${table}`, { cache: "no-store", signal: AbortSignal.timeout(PSA_TIMEOUT_MS) });
     if (!meta.ok) throw new Error(`HTTP ${meta.status}`);
-    vars = ((await meta.json()) as { variables: PxVariable[] }).variables;
+    return ((await meta.json()) as { variables: PxVariable[] }).variables;
   } catch (err) {
     throw new Error(describe(table, "metadata", err));
   }
+}
+
+/** Builds the PX-Web query for these commodities, our areas and every year from HISTORY_FROM. */
+async function query(fetchImpl: Fetch, table: string, commodities: string[], periodFilter: (p: string) => boolean) {
+  const vars = await metadata(fetchImpl, table);
   const pick = (v: PxVariable, keep: (text: string) => boolean) => v.values.filter((_, i) => keep(v.valueTexts[i]));
 
   const selection = vars.map((v) => {
     const code = v.code.toLowerCase();
     let values: string[];
     if (code === "geolocation" || code.startsWith("region")) values = pick(v, (t) => areaOf(t) !== null);
-    else if (code === "year") values = v.values.slice(-years);
+    else if (code === "year") values = pick(v, (t) => Number(t) >= HISTORY_FROM);
     else if (code === "period") values = pick(v, periodFilter);
     // The commodity, whatever the table calls it (Commodity, Crop, Ecosystem/Croptype).
     else values = pick(v, (t) => commodities.includes(clean(t)));
@@ -221,27 +236,105 @@ export async function restoreCatalogueCrops(): Promise<string[]> {
       psaProduction: c.psaProduction,
       psaPriceTable: c.psaPriceTable,
       psaPrice: c.psaPrice,
+      psaConsumptionTable: c.psaConsumptionTable,
+      psaConsumption: c.psaConsumption,
     })),
     skipDuplicates: true,
   });
   return missing.map((c) => c.name);
 }
 
+/** The two Supply Utilization Accounts items kept (PSA spells them slightly differently per table). */
+const isPerCapitaKg = (item: string) => /per capita/i.test(item) && /kg/i.test(item);
+const isNetFood = (item: string) => /total net food disposable/i.test(item);
+
+export interface ConsumptionCell { commodity: string; year: number; perCapitaKg: number | null; netFoodTonnes: number | null }
+
 /**
- * Puts back missing catalogue crops, then fetches the last two years of
- * farmgate prices and production for every crop type with a PSA series, and
- * saves them. Returns how many figures were saved and which crops came back;
- * a table that fails is reported and the rest still saved. Tables are
- * fetched side by side.
+ * PX-Web "json" answer of a Supply Utilization Accounts table: each data row
+ * has one key per variable (in the metadata's order) and one value. Returns
+ * a crop's two figures per year together.
+ */
+export function parseSuaJson(vars: PxVariable[], body: { data?: { key: string[]; values: string[] }[] }): ConsumptionCell[] {
+  if (!Array.isArray(body.data) || body.data.length === 0) return [];
+  const textOf = vars.map((v) => new Map(v.values.map((code, i) => [code, v.valueTexts[i]])));
+  const at = (name: string) => vars.findIndex((v) => v.code.toLowerCase() === name || v.text.toLowerCase() === name);
+  const iYear = at("year");
+  const iItem = at("item");
+  const iCrop = vars.findIndex((_, i) => i !== iYear && i !== iItem);
+  const cells = new Map<string, ConsumptionCell>();
+  for (const row of body.data) {
+    const commodity = clean(textOf[iCrop].get(row.key[iCrop]) ?? "");
+    const year = Number(textOf[iYear].get(row.key[iYear]));
+    const item = textOf[iItem].get(row.key[iItem]) ?? "";
+    const value = psaNumber(row.values[0] ?? "");
+    if (!commodity || !Number.isFinite(year) || value === null) continue;
+    const key = `${commodity}|${year}`;
+    const cell = cells.get(key) ?? cells.set(key, { commodity, year, perCapitaKg: null, netFoodTonnes: null }).get(key)!;
+    if (isPerCapitaKg(item)) cell.perCapitaKg = value;
+    else if (isNetFood(item)) cell.netFoodTonnes = value;
+  }
+  return [...cells.values()];
+}
+
+/** Every year from HISTORY_FROM of these commodities' consumption per person and net food disposable. */
+async function queryConsumption(fetchImpl: Fetch, table: string, commodities: string[]) {
+  const vars = await metadata(fetchImpl, table);
+  const selection = vars.map((v) => {
+    const pick = (keep: (text: string) => boolean) => v.values.filter((_, i) => keep(v.valueTexts[i]));
+    const code = v.code.toLowerCase();
+    let values: string[];
+    if (code === "year") values = pick((t) => Number(t) >= HISTORY_FROM);
+    else if (code === "item") values = pick((t) => isPerCapitaKg(t) || isNetFood(t));
+    else values = pick((t) => commodities.includes(clean(t)));
+    return { code: v.code, selection: { filter: "item", values } };
+  });
+  try {
+    const res = await fetchImpl(`${PSA_API}/${table}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: selection, response: { format: "json" } }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(PSA_TIMEOUT_MS),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return parseSuaJson(vars, (await res.json()) as { data?: { key: string[]; values: string[] }[] });
+  } catch (err) {
+    throw new Error(describe(table, "data", err));
+  }
+}
+
+/** Saves yearly consumption in one statement. */
+async function saveConsumption(rows: { cropTypeId: number; year: number; perCapitaKg: number; netFoodTonnes: number | null }[]) {
+  if (rows.length === 0) return;
+  await prisma.$executeRaw`
+    INSERT INTO "MarketConsumption" ("cropTypeId", "year", "perCapitaKg", "netFoodTonnes", "fetchedAt")
+    SELECT * , now() FROM unnest(
+      ${rows.map((r) => r.cropTypeId)}::int[], ${rows.map((r) => r.year)}::int[],
+      ${rows.map((r) => r.perCapitaKg)}::float8[], ${rows.map((r) => r.netFoodTonnes)}::float8[])
+    ON CONFLICT ("cropTypeId", "year")
+    DO UPDATE SET "perCapitaKg" = EXCLUDED."perCapitaKg", "netFoodTonnes" = EXCLUDED."netFoodTonnes", "fetchedAt" = now()`;
+}
+
+/**
+ * Puts back missing catalogue crops, then fetches every figure from
+ * HISTORY_FROM on (farmgate prices, production, consumption) for every crop
+ * type with a PSA series, and saves them. Returns how many figures were
+ * saved and which crops came back; a table that fails is reported and the
+ * rest still saved. Tables are fetched side by side.
  */
 export async function syncPsaMarket(fetchImpl: Fetch = fetch) {
   const restored = await restoreCatalogueCrops();
   const crops = await prisma.cropType.findMany({
-    select: { id: true, psaProductionTable: true, psaProduction: true, psaPriceTable: true, psaPrice: true },
+    select: {
+      id: true, psaProductionTable: true, psaProduction: true, psaPriceTable: true, psaPrice: true,
+      psaConsumptionTable: true, psaConsumption: true,
+    },
   });
   const errors: string[] = [];
   let prices = 0;
   let production = 0;
+  let consumption = 0;
   const fail = (err: unknown) => errors.push(err instanceof Error ? err.message : String(err));
 
   // table -> PSA name -> crop ids (two crops may share a series).
@@ -283,6 +376,21 @@ export async function syncPsaMarket(fetchImpl: Fetch = fetch) {
     }
   });
 
-  await Promise.all([...priceJobs, ...productionJobs]);
-  return { prices, production, errors, restored };
+  const consumptionJobs = [...group((c) => [c.psaConsumptionTable, c.psaConsumption])].map(async ([table, names]) => {
+    try {
+      const cells = await queryConsumption(fetchImpl, table, [...names.keys()]);
+      const rows = cells.flatMap((cell) =>
+        cell.perCapitaKg === null
+          ? []
+          : (names.get(cell.commodity) ?? []).map((cropTypeId) => ({ cropTypeId, year: cell.year, perCapitaKg: cell.perCapitaKg!, netFoodTonnes: cell.netFoodTonnes })),
+      );
+      await saveConsumption(rows);
+      consumption += rows.length;
+    } catch (err) {
+      fail(err);
+    }
+  });
+
+  await Promise.all([...priceJobs, ...productionJobs, ...consumptionJobs]);
+  return { prices, production, consumption, errors, restored };
 }

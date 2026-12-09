@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { areaOf, csvLine, parsePsaCsv, psaNumber, quarterOf } from "./psa";
+import { areaOf, csvLine, parsePsaCsv, parseSuaJson, psaNumber, quarterOf } from "./psa";
 
 describe("PSA parsing", () => {
-  it("knows Albay and the Bicol region by their PSA names", () => {
+  it("knows Albay, the Bicol region and the Philippines by their PSA names", () => {
     expect(areaOf("....Albay")).toBe("albay");
     expect(areaOf("..REGION V (BICOL REGION)")).toBe("bicol");
+    expect(areaOf("PHILIPPINES")).toBe("philippines");
     expect(areaOf("....Camarines Sur")).toBeNull();
     expect(areaOf("..REGION VI (WESTERN VISAYAS)")).toBeNull();
   });
@@ -55,5 +56,25 @@ describe("PSA parsing", () => {
     expect(quarterOf("Quarter2")).toBe(2);
     expect(quarterOf("Quarter 3")).toBe(3);
     expect(quarterOf("Semester1")).toBeNull();
+  });
+
+  it("reads a Supply Utilization Accounts answer: per person and net food disposable, per crop and year", () => {
+    const vars = [
+      { code: "Commodity", text: "Commodity", values: ["0", "5"], valueTexts: ["Ampalaya", "Cabbage"] },
+      { code: "Year", text: "Year", values: ["31", "32"], valueTexts: ["2021", "2022"] },
+      { code: "Item", text: "Item", values: ["7", "8"], valueTexts: ["UT Total Net Food Disposable", "UT Per Capita kg/yr"] },
+    ];
+    const body = {
+      data: [
+        { key: ["0", "32", "7"], values: ["82113.5"] },
+        { key: ["0", "32", "8"], values: ["0.73"] },
+        { key: ["5", "31", "8"], values: ["1.04"] },
+        { key: ["5", "32", "8"], values: [".."] },
+      ],
+    };
+    expect(parseSuaJson(vars, body)).toEqual([
+      { commodity: "Ampalaya", year: 2022, perCapitaKg: 0.73, netFoodTonnes: 82113.5 },
+      { commodity: "Cabbage", year: 2021, perCapitaKg: 1.04, netFoodTonnes: null },
+    ]);
   });
 });

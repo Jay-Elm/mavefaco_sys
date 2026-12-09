@@ -230,6 +230,8 @@ exports.Prisma.CropTypeScalarFieldEnum = {
   psaProduction: 'psaProduction',
   psaPriceTable: 'psaPriceTable',
   psaPrice: 'psaPrice',
+  psaConsumptionTable: 'psaConsumptionTable',
+  psaConsumption: 'psaConsumption',
   createdAt: 'createdAt'
 };
 
@@ -431,12 +433,43 @@ exports.Prisma.MarketProductionScalarFieldEnum = {
   fetchedAt: 'fetchedAt'
 };
 
+exports.Prisma.MarketConsumptionScalarFieldEnum = {
+  id: 'id',
+  cropTypeId: 'cropTypeId',
+  year: 'year',
+  perCapitaKg: 'perCapitaKg',
+  netFoodTonnes: 'netFoodTonnes',
+  fetchedAt: 'fetchedAt'
+};
+
+exports.Prisma.CropForecastScalarFieldEnum = {
+  id: 'id',
+  cropTypeId: 'cropTypeId',
+  series: 'series',
+  area: 'area',
+  method: 'method',
+  mape: 'mape',
+  mapeHoltWinters: 'mapeHoltWinters',
+  mapeNaive: 'mapeNaive',
+  params: 'params',
+  lastYear: 'lastYear',
+  lastPeriod: 'lastPeriod',
+  observations: 'observations',
+  points: 'points',
+  computedAt: 'computedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
 };
 
 exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
 };
 
@@ -483,7 +516,9 @@ exports.Prisma.ModelName = {
   AiReport: 'AiReport',
   RateLimit: 'RateLimit',
   MarketPrice: 'MarketPrice',
-  MarketProduction: 'MarketProduction'
+  MarketProduction: 'MarketProduction',
+  MarketConsumption: 'MarketConsumption',
+  CropForecast: 'CropForecast'
 };
 
 /**

@@ -249,10 +249,16 @@ model CropType {
   psaProduction      String?
   psaPriceTable      String?
   psaPrice           String?
+  // Its PSA Supply Utilization Accounts series (yearly, national): table and
+  // commodity name, when PSA publishes one for the crop.
+  psaConsumptionTable String?
+  psaConsumption      String?
   createdAt        DateTime   @default(now())
 
   plantings        Planting[]
   products         Product[]
+  consumption      MarketConsumption[]
+  forecasts        CropForecast[]
   marketPrices     MarketPrice[]
   marketProduction MarketProduction[]
 }
@@ -586,7 +592,9 @@ model RateLimit {
 
 // Outside market data from the Philippine Statistics Authority (OpenSTAT),
 // copied in weekly by /api/cron/psa-market (src/lib/psa.ts) so pages never
-// call PSA themselves. area: "albay" | "bicol" (the whole Region V).
+// call PSA themselves. area: "albay" | "bicol" (the whole Region V) |
+// "philippines" (national; used by the demand forecast when a crop has too
+// few Albay or Bicol figures). Kept from January 2016 on.
 
 // Farmgate price: what farmers are paid per kilo, monthly average.
 model MarketPrice {
@@ -614,4 +622,51 @@ model MarketProduction {
   fetchedAt  DateTime @default(now()) @updatedAt
 
   @@unique([cropTypeId, area, year, quarter])
+}
+
+// Consumption from PSA's Supply Utilization Accounts (yearly, national):
+// net food disposable, i.e. what is left for people to eat after exports,
+// seeds, feed, waste and processing. Used to estimate a crop's yearly demand
+// in an area (per person x population, src/lib/population.ts).
+model MarketConsumption {
+  id            Int      @id @default(autoincrement())
+  cropTypeId    Int
+  cropType      CropType @relation(fields: [cropTypeId], references: [id], onDelete: Cascade)
+  year          Int
+  perCapitaKg   Float
+  netFoodTonnes Float?
+  fetchedAt     DateTime @default(now()) @updatedAt
+
+  @@unique([cropTypeId, year])
+}
+
+// A crop's forecast for the next 12 months (price) or 4 quarters
+// (production), recomputed after each PSA update (src/lib/forecastJob.ts).
+// series: "price" | "production". area: where the figures came from (Albay,
+// else Bicol, else the Philippines). method: "holt-winters" or
+// "seasonal-naive" (same period last year), whichever was more accurate on
+// the last 12 months (4 quarters) held back; mape is that error, in percent.
+// points: [{ year, period, value, lower, upper }], period = month or quarter;
+// lower/upper bound the likely (80%) range.
+model CropForecast {
+  id          Int      @id @default(autoincrement())
+  cropTypeId  Int
+  cropType    CropType @relation(fields: [cropTypeId], references: [id], onDelete: Cascade)
+  series      String
+  area        String
+  method      String
+  mape        Float
+  mapeHoltWinters Float
+  mapeNaive   Float
+  // The smoothing weights Holt-Winters chose: level, trend, season, damping.
+  params      Json?
+  // The last actual figure the forecast starts from.
+  lastYear    Int
+  lastPeriod  Int
+  // How many actual figures it was fitted on.
+  observations Int
+  points      Json
+  computedAt  DateTime @default(now()) @updatedAt
+
+  @@unique([cropTypeId, series])
 }

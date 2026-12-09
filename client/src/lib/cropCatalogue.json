@@ -16,7 +16,9 @@
    60,
    75
   ],
-  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 60–75 days after emergence"
+  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 60–75 days after emergence",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Ampalaya"
  },
  {
   "name": "Eggplant",
@@ -30,7 +32,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Eggplant, long, purple",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Eggplant"
  },
  {
   "name": "Squash",
@@ -45,7 +49,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Squash fruit",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Squash"
  },
  {
   "name": "Tomato",
@@ -59,7 +65,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Tomato",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Tomato"
  },
  {
   "name": "Okra",
@@ -72,7 +80,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Okra [Lady's finger]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Okra"
  },
  {
   "name": "Upo",
@@ -86,7 +96,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Upo [Bottle gourd]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Patola",
@@ -101,7 +113,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Patola, Native",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Patola"
  },
  {
   "name": "Cucumber",
@@ -118,7 +132,9 @@
    50,
    65
   ],
-  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 50–65 days after planting"
+  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 50–65 days after planting",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Cucumber"
  },
  {
   "name": "Sayote",
@@ -132,7 +148,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Chayote fruit",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Chayote"
  },
  {
   "name": "Young Jackfruit",
@@ -147,7 +165,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Jackfruit, young",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Green Papaya",
@@ -162,7 +182,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Papaya, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Banana Blossom",
@@ -177,7 +199,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Banana Blossom",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Kamansi",
@@ -191,7 +215,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN05.px",
   "psaPrice": "Kamansi",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Kamias",
@@ -206,7 +232,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Kundol",
@@ -221,7 +249,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Bell Pepper",
@@ -239,7 +269,9 @@
    60,
    75
   ],
-  "source": "DA Regional Field Office 2, Pepper Production Guide: harvest starts 60–75 days after transplanting"
+  "source": "DA Regional Field Office 2, Pepper Production Guide: harvest starts 60–75 days after transplanting",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Bell Pepper"
  },
  {
   "name": "Young Corn",
@@ -253,7 +285,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Malunggay Pods",
@@ -268,7 +302,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Labong",
@@ -284,7 +320,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Pechay",
@@ -300,7 +338,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Pechay, native",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Pechay"
  },
  {
   "name": "Pechay Baguio",
@@ -317,7 +357,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Chinese cabbage (Wongbok, Pechay Baguio)",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Mustasa",
@@ -331,7 +373,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Mustard",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Kangkong",
@@ -346,7 +390,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Kangkong [Swamp cabbage]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Lettuce",
@@ -360,7 +406,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Lettuce",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Cabbage",
@@ -377,7 +425,9 @@
    55,
    60
   ],
-  "source": "DA Regional Field Office 2, Cabbage Production Guide: heads ready 55–60 days after transplanting"
+  "source": "DA Regional Field Office 2, Cabbage Production Guide: heads ready 55–60 days after transplanting",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Cabbage"
  },
  {
   "name": "Gabi Leaves",
@@ -393,7 +443,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Camote Tops",
@@ -408,7 +460,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Camote tops",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Malunggay",
@@ -423,7 +477,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Malunggay leaves",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Cassava Tops",
@@ -438,7 +494,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Pako",
@@ -453,7 +511,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Squash Tops",
@@ -467,7 +527,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Squash tops",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Alugbati",
@@ -484,7 +546,9 @@
    42,
    56
   ],
-  "source": "DA, Mga Katutubong Gulay (Indigenous Vegetables) guide, High Value Crops Development Program: young leaves and shoots from 6–8 weeks after planting"
+  "source": "DA, Mga Katutubong Gulay (Indigenous Vegetables) guide, High Value Crops Development Program: young leaves and shoots from 6–8 weeks after planting",
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Ampalaya Leaves",
@@ -498,7 +562,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Ampalaya leaves",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Chili Leaves",
@@ -513,7 +579,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Chili pepper leaves",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Sayote Tops",
@@ -527,7 +595,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN06.px",
   "psaPrice": "Chayote tops",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Saluyot",
@@ -544,7 +614,9 @@
    30,
    60
   ],
-  "source": "DA, Mga Katutubong Gulay (Indigenous Vegetables) guide, High Value Crops Development Program: harvested 30–60 days after planting"
+  "source": "DA, Mga Katutubong Gulay (Indigenous Vegetables) guide, High Value Crops Development Program: harvested 30–60 days after planting",
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Spinach",
@@ -557,7 +629,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Chinese Malunggay",
@@ -570,7 +644,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Gabi Runners",
@@ -584,7 +660,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Labog",
@@ -598,7 +676,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Talinum",
@@ -614,7 +694,9 @@
    42,
    56
   ],
-  "source": "DA, Mga Katutubong Gulay (Indigenous Vegetables) guide, High Value Crops Development Program: harvest starts 6–8 weeks after sowing"
+  "source": "DA, Mga Katutubong Gulay (Indigenous Vegetables) guide, High Value Crops Development Program: harvest starts 6–8 weeks after sowing",
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Lupo",
@@ -627,7 +709,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Sitaw",
@@ -644,7 +728,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN03.px",
   "psaPrice": "Sitao [Stringbeans]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Sigarilyas",
@@ -660,7 +746,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN03.px",
   "psaPrice": "Sigarilyas [Winged beans]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Munggo",
@@ -680,7 +768,9 @@
    65,
    72
   ],
-  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 65–72 days after planting"
+  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 65–72 days after planting",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Mongo"
  },
  {
   "name": "Habitchuelas",
@@ -699,7 +789,9 @@
    43,
    62
   ],
-  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): Burik 43, Blue Lake 47, Redford 52–62, Norman 52–59 days after planting"
+  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): Burik 43, Blue Lake 47, Redford 52–62, Norman 52–59 days after planting",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Habitchuelas"
  },
  {
   "name": "Paayap",
@@ -714,7 +806,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN03.px",
   "psaPrice": "Bush Sitao, Paayap [Cowpea]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Patani",
@@ -729,7 +823,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN03.px",
   "psaPrice": "Patani [Lima beans]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Kadios",
@@ -743,7 +839,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN03.px",
   "psaPrice": "Kadios [Pigeon pea]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Peanut",
@@ -757,7 +855,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN03.px",
   "psaPrice": "Peanut, with shell, dry",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Peanut"
  },
  {
   "name": "Kidney Beans",
@@ -771,7 +871,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Wonder Beans",
@@ -784,7 +886,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Camote",
@@ -802,7 +906,9 @@
    90,
    120
   ],
-  "source": "DA Regional Field Office 2, Sweet Potato Production Guide: recommended varieties harvested 3–4 months after planting"
+  "source": "DA Regional Field Office 2, Sweet Potato Production Guide: recommended varieties harvested 3–4 months after planting",
+  "psaConsumptionTable": "2B/AA/SU/0022B5ESUA1.px",
+  "psaConsumption": "Sweet Potato (Camote)"
  },
  {
   "name": "Cassava",
@@ -821,7 +927,9 @@
    300,
    365
   ],
-  "source": "DA Regional Field Office 3, Cassava production guide: harvested 10–12 months after planting"
+  "source": "DA Regional Field Office 3, Cassava production guide: harvested 10–12 months after planting",
+  "psaConsumptionTable": "2B/AA/SU/0022B5ESUA1.px",
+  "psaConsumption": "Cassava"
  },
  {
   "name": "Gabi",
@@ -835,7 +943,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN02.px",
   "psaPrice": "Gabi for sinigang, Tagalog [Taro]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0022B5ESUA1.px",
+  "psaConsumption": "Gabi"
  },
  {
   "name": "Ube",
@@ -854,7 +964,9 @@
    300,
    330
   ],
-  "source": "DA Regional Field Office 2, Ubi Production Guide: 10–11 months after planting (early harvest possible at 6–7 months)"
+  "source": "DA Regional Field Office 2, Ubi Production Guide: 10–11 months after planting (early harvest possible at 6–7 months)",
+  "psaConsumptionTable": "2B/AA/SU/0022B5ESUA1.px",
+  "psaConsumption": "Ubi"
  },
  {
   "name": "Singkamas",
@@ -868,7 +980,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN02.px",
   "psaPrice": "Singkamas [Turnip]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Pao Galiang",
@@ -881,7 +995,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN02.px",
   "psaPrice": "Pao Galiang",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Labanos",
@@ -895,7 +1011,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN02.px",
   "psaPrice": "Radish",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Radish"
  },
  {
   "name": "Tugui",
@@ -910,7 +1028,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0022B5ESUA1.px",
+  "psaConsumption": "Tugue"
  },
  {
   "name": "Potato",
@@ -927,7 +1047,9 @@
    75,
    90
   ],
-  "source": "DA Regional Field Office 2, White Potato Production Guide: most potatoes mature 75–90 days after planting"
+  "source": "DA Regional Field Office 2, White Potato Production Guide: most potatoes mature 75–90 days after planting",
+  "psaConsumptionTable": "2B/AA/SU/0022B5ESUA1.px",
+  "psaConsumption": "Potato"
  },
  {
   "name": "Carrot",
@@ -945,7 +1067,9 @@
    80,
    100
   ],
-  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 80–100 days after planting, by variety"
+  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 80–100 days after planting, by variety",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Carrots"
  },
  {
   "name": "Siling Labuyo",
@@ -962,7 +1086,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN04.px",
   "psaPrice": "Chili pepper fruit (Siling labuyo)",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Siling Haba",
@@ -981,7 +1107,9 @@
    60,
    75
   ],
-  "source": "DA Regional Field Office 2, Pepper Production Guide: harvest starts 60–75 days after transplanting"
+  "source": "DA Regional Field Office 2, Pepper Production Guide: harvest starts 60–75 days after transplanting",
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Ginger",
@@ -999,7 +1127,9 @@
    240,
    300
   ],
-  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 8–10 months after planting"
+  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): 8–10 months after planting",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Ginger"
  },
  {
   "name": "Luyang Dilaw",
@@ -1014,7 +1144,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Tanglad",
@@ -1029,7 +1161,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Spring Onion",
@@ -1045,7 +1179,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN04.px",
   "psaPrice": "Spring onion",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Sibuyas Tagalog",
@@ -1061,7 +1197,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN04.px",
   "psaPrice": "Onion, red shallot (Sibuyas Tagalog)",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Leeks",
@@ -1076,7 +1214,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN04.px",
   "psaPrice": "Onion Leeks",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Black Pepper",
@@ -1090,7 +1230,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN04.px",
   "psaPrice": "Paminta [Black pepper]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Black Pepper"
  },
  {
   "name": "Pandan",
@@ -1104,7 +1246,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Basil",
@@ -1118,7 +1262,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Sangig",
@@ -1131,7 +1277,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Atsuete",
@@ -1146,7 +1294,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Garlic",
@@ -1164,7 +1314,9 @@
    95,
    120
   ],
-  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): Ilocos White 95–100, Batangas Purple 115–120 days after planting"
+  "source": "DA Bicol, Guiya sa Pagtanom nin Gulay (2021): Ilocos White 95–100, Batangas Purple 115–120 days after planting",
+  "psaConsumptionTable": "2B/AA/SU/0032B5ESUA2.px",
+  "psaConsumption": "Garlic"
  },
  {
   "name": "Mushroom",
@@ -1179,7 +1331,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Ubod",
@@ -1194,7 +1348,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Pineapple",
@@ -1209,7 +1365,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Pineapple Formosa",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Pineapple"
  },
  {
   "name": "Saba",
@@ -1224,7 +1382,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Banana Saba, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Lakatan",
@@ -1238,7 +1398,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Banana Lakatan, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Latundan",
@@ -1252,7 +1414,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Banana Latundan, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Bungulan",
@@ -1266,7 +1430,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Banana Bungulan, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Cavendish",
@@ -1280,7 +1446,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Banana Cavendish",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Banana (other varieties)",
@@ -1294,7 +1462,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Banana, Other Variety",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Watermelon",
@@ -1308,7 +1478,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Watermelon",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Watermelon"
  },
  {
   "name": "Papaya",
@@ -1322,7 +1494,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Papaya native",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Papaya"
  },
  {
   "name": "Jackfruit",
@@ -1337,7 +1511,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Jackfruit, ripe",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Jackfruit"
  },
  {
   "name": "Calamansi",
@@ -1352,7 +1528,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Calamansi",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Calamansi"
  },
  {
   "name": "Mango Carabao",
@@ -1367,7 +1545,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Mango Carabao, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Mango Indian",
@@ -1381,7 +1561,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Mango Indian, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Mango Piko",
@@ -1396,7 +1578,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Mango Piko, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Mango (other varieties)",
@@ -1410,7 +1594,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Mango, Other Variety",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Avocado",
@@ -1424,7 +1610,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Avocado",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Avocado"
  },
  {
   "name": "Guava",
@@ -1439,7 +1627,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Guava",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Santol",
@@ -1452,7 +1642,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Santol native",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Rambutan",
@@ -1465,7 +1657,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Rambutan",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Pomelo",
@@ -1480,7 +1674,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Pomelo",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Pomelo"
  },
  {
   "name": "Caimito",
@@ -1495,7 +1691,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Starapple",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Caimito"
  },
  {
   "name": "Guyabano",
@@ -1510,7 +1708,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Guayabano [Soursop]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Guyabano"
  },
  {
   "name": "Mandarin",
@@ -1525,7 +1725,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Mandarin Ladu",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Mandarin"
  },
  {
   "name": "Dragon Fruit",
@@ -1539,7 +1741,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Dragon fruit",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Lanzones",
@@ -1554,7 +1758,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Lanzones",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Lanzones"
  },
  {
   "name": "Melon",
@@ -1570,7 +1776,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Muskmelon",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Golden Melon",
@@ -1583,7 +1791,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Golden Melon",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Chico",
@@ -1598,7 +1808,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Chico [Sapota]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Chico"
  },
  {
   "name": "Sampalok",
@@ -1613,7 +1825,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Tamarind",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Lemon",
@@ -1626,7 +1840,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Lemon",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Lime",
@@ -1640,7 +1856,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Lime",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Orange",
@@ -1654,7 +1872,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Orange",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Orange"
  },
  {
   "name": "Rimas",
@@ -1668,7 +1888,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Breadfruit",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Lipote",
@@ -1681,7 +1903,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Balimbing",
@@ -1697,7 +1921,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Balimbing",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Atis",
@@ -1712,7 +1938,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Atis [Sugarapple]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Atis"
  },
  {
   "name": "Makopa",
@@ -1727,7 +1955,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Makopa",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Miracle Fruit",
@@ -1740,7 +1970,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Canistel",
@@ -1755,7 +1987,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Canistel",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Tiesa"
  },
  {
   "name": "Aratelis",
@@ -1770,7 +2004,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Aratelis (Manzanita)",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Duhat",
@@ -1784,7 +2020,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Duhat",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Passion Fruit",
@@ -1798,7 +2036,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Passion fruit",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Bignay",
@@ -1811,7 +2051,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Bignay",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Mabolo",
@@ -1825,7 +2067,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Mulberry",
@@ -1839,7 +2083,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Marang",
@@ -1852,7 +2098,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Marang",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Marang"
  },
  {
   "name": "Sineguelas",
@@ -1868,7 +2116,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Siniguelas [Jamaica plum]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Tambis",
@@ -1882,7 +2132,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Tambis",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Mangosteen",
@@ -1895,7 +2147,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Mangosteen",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Mangosteen"
  },
  {
   "name": "Batwan",
@@ -1909,7 +2163,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Anonas",
@@ -1923,7 +2179,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Anonas",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Grapes",
@@ -1937,7 +2195,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Grapes, green",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Durian",
@@ -1950,7 +2210,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Durian",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Durian"
  },
  {
   "name": "Strawberry",
@@ -1964,7 +2226,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN07.px",
   "psaPrice": "Strawberry",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0052B5ESUA4.px",
+  "psaConsumption": "Strawberry"
  },
  {
   "name": "Granada",
@@ -1978,7 +2242,9 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Palay",
@@ -1997,7 +2263,9 @@
    107,
    115
   ],
-  "source": "PhilRice, Top popular rice varieties (2018): Rc 160 107, Rc 216 112, Rc 222 114, Rc 300 115 days after sowing"
+  "source": "PhilRice, Top popular rice varieties (2018): Rc 160 107, Rc 216 112, Rc 222 114, Rc 300 115 days after sowing",
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Corn",
@@ -2016,7 +2284,9 @@
    95,
    120
   ],
-  "source": "DA Regional Field Office 2, Corn Techno Guide: matures 95–120 days after planting, by variety, season and location"
+  "source": "DA Regional Field Office 2, Corn Techno Guide: matures 95–120 days after planting, by variety, season and location",
+  "psaConsumptionTable": "2B/AA/SU/0012B5ESUA0.px",
+  "psaConsumption": "Corn"
  },
  {
   "name": "Coconut",
@@ -2031,7 +2301,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN08.px",
   "psaPrice": "Coconut matured",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0062B5ESUA5.px",
+  "psaConsumption": "Coconut"
  },
  {
   "name": "Buko",
@@ -2045,7 +2317,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN08.px",
   "psaPrice": "Coconut green, young 'buko'",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  },
  {
   "name": "Pili",
@@ -2060,7 +2334,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN08.px",
   "psaPrice": "Pili Nut, with shell",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0042B5ESUA3.px",
+  "psaConsumption": "Pili Nut"
  },
  {
   "name": "Cacao",
@@ -2075,7 +2351,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN08.px",
   "psaPrice": "Cacao, dry beans [Cocoa beans]",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0062B5ESUA5.px",
+  "psaConsumption": "Cacao"
  },
  {
   "name": "Coffee",
@@ -2090,7 +2368,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN08.px",
   "psaPrice": "Coffee Robusta, green coffee beans",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0062B5ESUA5.px",
+  "psaConsumption": "Coffee"
  },
  {
   "name": "Sugarcane",
@@ -2104,7 +2384,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN08.px",
   "psaPrice": "Sugarcane for Chewing",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0062B5ESUA5.px",
+  "psaConsumption": "Sugarcane"
  },
  {
   "name": "Kasoy",
@@ -2118,7 +2400,9 @@
   "psaPriceTable": "2M/NFG/0032M4AFN08.px",
   "psaPrice": "Cashew Nut, without shell",
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": "2B/AA/SU/0042B5ESUA3.px",
+  "psaConsumption": "Cashew Nut"
  },
  {
   "name": "Linga",
@@ -2132,6 +2416,8 @@
   "psaPriceTable": null,
   "psaPrice": null,
   "days": null,
-  "source": null
+  "source": null,
+  "psaConsumptionTable": null,
+  "psaConsumption": null
  }
 ]

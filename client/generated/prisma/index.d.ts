@@ -146,6 +146,16 @@ export type MarketPrice = $Result.DefaultSelection<Prisma.$MarketPricePayload>
  * 
  */
 export type MarketProduction = $Result.DefaultSelection<Prisma.$MarketProductionPayload>
+/**
+ * Model MarketConsumption
+ * 
+ */
+export type MarketConsumption = $Result.DefaultSelection<Prisma.$MarketConsumptionPayload>
+/**
+ * Model CropForecast
+ * 
+ */
+export type CropForecast = $Result.DefaultSelection<Prisma.$CropForecastPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -527,6 +537,26 @@ export class PrismaClient<
     * ```
     */
   get marketProduction(): Prisma.MarketProductionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.marketConsumption`: Exposes CRUD operations for the **MarketConsumption** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MarketConsumptions
+    * const marketConsumptions = await prisma.marketConsumption.findMany()
+    * ```
+    */
+  get marketConsumption(): Prisma.MarketConsumptionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.cropForecast`: Exposes CRUD operations for the **CropForecast** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CropForecasts
+    * const cropForecasts = await prisma.cropForecast.findMany()
+    * ```
+    */
+  get cropForecast(): Prisma.CropForecastDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -999,7 +1029,9 @@ export namespace Prisma {
     AiReport: 'AiReport',
     RateLimit: 'RateLimit',
     MarketPrice: 'MarketPrice',
-    MarketProduction: 'MarketProduction'
+    MarketProduction: 'MarketProduction',
+    MarketConsumption: 'MarketConsumption',
+    CropForecast: 'CropForecast'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1015,7 +1047,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "emailVerificationToken" | "passwordResetToken" | "emailChangeToken" | "totpBackupCode" | "category" | "product" | "cropType" | "planting" | "cropLog" | "order" | "orderItem" | "announcement" | "banner" | "faq" | "siteContent" | "review" | "message" | "conversationHide" | "notice" | "auditLog" | "idSubmission" | "aiReport" | "rateLimit" | "marketPrice" | "marketProduction"
+      modelProps: "user" | "emailVerificationToken" | "passwordResetToken" | "emailChangeToken" | "totpBackupCode" | "category" | "product" | "cropType" | "planting" | "cropLog" | "order" | "orderItem" | "announcement" | "banner" | "faq" | "siteContent" | "review" | "message" | "conversationHide" | "notice" | "auditLog" | "idSubmission" | "aiReport" | "rateLimit" | "marketPrice" | "marketProduction" | "marketConsumption" | "cropForecast"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2943,6 +2975,154 @@ export namespace Prisma {
           }
         }
       }
+      MarketConsumption: {
+        payload: Prisma.$MarketConsumptionPayload<ExtArgs>
+        fields: Prisma.MarketConsumptionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MarketConsumptionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MarketConsumptionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>
+          }
+          findFirst: {
+            args: Prisma.MarketConsumptionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MarketConsumptionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>
+          }
+          findMany: {
+            args: Prisma.MarketConsumptionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>[]
+          }
+          create: {
+            args: Prisma.MarketConsumptionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>
+          }
+          createMany: {
+            args: Prisma.MarketConsumptionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MarketConsumptionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>[]
+          }
+          delete: {
+            args: Prisma.MarketConsumptionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>
+          }
+          update: {
+            args: Prisma.MarketConsumptionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>
+          }
+          deleteMany: {
+            args: Prisma.MarketConsumptionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MarketConsumptionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MarketConsumptionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>[]
+          }
+          upsert: {
+            args: Prisma.MarketConsumptionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketConsumptionPayload>
+          }
+          aggregate: {
+            args: Prisma.MarketConsumptionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMarketConsumption>
+          }
+          groupBy: {
+            args: Prisma.MarketConsumptionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MarketConsumptionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MarketConsumptionCountArgs<ExtArgs>
+            result: $Utils.Optional<MarketConsumptionCountAggregateOutputType> | number
+          }
+        }
+      }
+      CropForecast: {
+        payload: Prisma.$CropForecastPayload<ExtArgs>
+        fields: Prisma.CropForecastFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CropForecastFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CropForecastFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>
+          }
+          findFirst: {
+            args: Prisma.CropForecastFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CropForecastFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>
+          }
+          findMany: {
+            args: Prisma.CropForecastFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>[]
+          }
+          create: {
+            args: Prisma.CropForecastCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>
+          }
+          createMany: {
+            args: Prisma.CropForecastCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CropForecastCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>[]
+          }
+          delete: {
+            args: Prisma.CropForecastDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>
+          }
+          update: {
+            args: Prisma.CropForecastUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>
+          }
+          deleteMany: {
+            args: Prisma.CropForecastDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CropForecastUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CropForecastUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>[]
+          }
+          upsert: {
+            args: Prisma.CropForecastUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CropForecastPayload>
+          }
+          aggregate: {
+            args: Prisma.CropForecastAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCropForecast>
+          }
+          groupBy: {
+            args: Prisma.CropForecastGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CropForecastGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CropForecastCountArgs<ExtArgs>
+            result: $Utils.Optional<CropForecastCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3092,6 +3272,8 @@ export namespace Prisma {
     rateLimit?: RateLimitOmit
     marketPrice?: MarketPriceOmit
     marketProduction?: MarketProductionOmit
+    marketConsumption?: MarketConsumptionOmit
+    cropForecast?: CropForecastOmit
   }
 
   /* Types for Logging */
@@ -3420,6 +3602,8 @@ export namespace Prisma {
   export type CropTypeCountOutputType = {
     plantings: number
     products: number
+    consumption: number
+    forecasts: number
     marketPrices: number
     marketProduction: number
   }
@@ -3427,6 +3611,8 @@ export namespace Prisma {
   export type CropTypeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     plantings?: boolean | CropTypeCountOutputTypeCountPlantingsArgs
     products?: boolean | CropTypeCountOutputTypeCountProductsArgs
+    consumption?: boolean | CropTypeCountOutputTypeCountConsumptionArgs
+    forecasts?: boolean | CropTypeCountOutputTypeCountForecastsArgs
     marketPrices?: boolean | CropTypeCountOutputTypeCountMarketPricesArgs
     marketProduction?: boolean | CropTypeCountOutputTypeCountMarketProductionArgs
   }
@@ -3454,6 +3640,20 @@ export namespace Prisma {
    */
   export type CropTypeCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductWhereInput
+  }
+
+  /**
+   * CropTypeCountOutputType without action
+   */
+  export type CropTypeCountOutputTypeCountConsumptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarketConsumptionWhereInput
+  }
+
+  /**
+   * CropTypeCountOutputType without action
+   */
+  export type CropTypeCountOutputTypeCountForecastsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CropForecastWhereInput
   }
 
   /**
@@ -12416,6 +12616,8 @@ export namespace Prisma {
     psaProduction: string | null
     psaPriceTable: string | null
     psaPrice: string | null
+    psaConsumptionTable: string | null
+    psaConsumption: string | null
     createdAt: Date | null
   }
 
@@ -12430,6 +12632,8 @@ export namespace Prisma {
     psaProduction: string | null
     psaPriceTable: string | null
     psaPrice: string | null
+    psaConsumptionTable: string | null
+    psaConsumption: string | null
     createdAt: Date | null
   }
 
@@ -12446,6 +12650,8 @@ export namespace Prisma {
     psaProduction: number
     psaPriceTable: number
     psaPrice: number
+    psaConsumptionTable: number
+    psaConsumption: number
     createdAt: number
     _all: number
   }
@@ -12476,6 +12682,8 @@ export namespace Prisma {
     psaProduction?: true
     psaPriceTable?: true
     psaPrice?: true
+    psaConsumptionTable?: true
+    psaConsumption?: true
     createdAt?: true
   }
 
@@ -12490,6 +12698,8 @@ export namespace Prisma {
     psaProduction?: true
     psaPriceTable?: true
     psaPrice?: true
+    psaConsumptionTable?: true
+    psaConsumption?: true
     createdAt?: true
   }
 
@@ -12506,6 +12716,8 @@ export namespace Prisma {
     psaProduction?: true
     psaPriceTable?: true
     psaPrice?: true
+    psaConsumptionTable?: true
+    psaConsumption?: true
     createdAt?: true
     _all?: true
   }
@@ -12609,6 +12821,8 @@ export namespace Prisma {
     psaProduction: string | null
     psaPriceTable: string | null
     psaPrice: string | null
+    psaConsumptionTable: string | null
+    psaConsumption: string | null
     createdAt: Date
     _count: CropTypeCountAggregateOutputType | null
     _avg: CropTypeAvgAggregateOutputType | null
@@ -12644,9 +12858,13 @@ export namespace Prisma {
     psaProduction?: boolean
     psaPriceTable?: boolean
     psaPrice?: boolean
+    psaConsumptionTable?: boolean
+    psaConsumption?: boolean
     createdAt?: boolean
     plantings?: boolean | CropType$plantingsArgs<ExtArgs>
     products?: boolean | CropType$productsArgs<ExtArgs>
+    consumption?: boolean | CropType$consumptionArgs<ExtArgs>
+    forecasts?: boolean | CropType$forecastsArgs<ExtArgs>
     marketPrices?: boolean | CropType$marketPricesArgs<ExtArgs>
     marketProduction?: boolean | CropType$marketProductionArgs<ExtArgs>
     _count?: boolean | CropTypeCountOutputTypeDefaultArgs<ExtArgs>
@@ -12665,6 +12883,8 @@ export namespace Prisma {
     psaProduction?: boolean
     psaPriceTable?: boolean
     psaPrice?: boolean
+    psaConsumptionTable?: boolean
+    psaConsumption?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["cropType"]>
 
@@ -12681,6 +12901,8 @@ export namespace Prisma {
     psaProduction?: boolean
     psaPriceTable?: boolean
     psaPrice?: boolean
+    psaConsumptionTable?: boolean
+    psaConsumption?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["cropType"]>
 
@@ -12697,13 +12919,17 @@ export namespace Prisma {
     psaProduction?: boolean
     psaPriceTable?: boolean
     psaPrice?: boolean
+    psaConsumptionTable?: boolean
+    psaConsumption?: boolean
     createdAt?: boolean
   }
 
-  export type CropTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "daysToHarvestMin" | "daysToHarvestMax" | "source" | "category" | "aliases" | "plantingMonths" | "psaProductionTable" | "psaProduction" | "psaPriceTable" | "psaPrice" | "createdAt", ExtArgs["result"]["cropType"]>
+  export type CropTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "daysToHarvestMin" | "daysToHarvestMax" | "source" | "category" | "aliases" | "plantingMonths" | "psaProductionTable" | "psaProduction" | "psaPriceTable" | "psaPrice" | "psaConsumptionTable" | "psaConsumption" | "createdAt", ExtArgs["result"]["cropType"]>
   export type CropTypeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     plantings?: boolean | CropType$plantingsArgs<ExtArgs>
     products?: boolean | CropType$productsArgs<ExtArgs>
+    consumption?: boolean | CropType$consumptionArgs<ExtArgs>
+    forecasts?: boolean | CropType$forecastsArgs<ExtArgs>
     marketPrices?: boolean | CropType$marketPricesArgs<ExtArgs>
     marketProduction?: boolean | CropType$marketProductionArgs<ExtArgs>
     _count?: boolean | CropTypeCountOutputTypeDefaultArgs<ExtArgs>
@@ -12716,6 +12942,8 @@ export namespace Prisma {
     objects: {
       plantings: Prisma.$PlantingPayload<ExtArgs>[]
       products: Prisma.$ProductPayload<ExtArgs>[]
+      consumption: Prisma.$MarketConsumptionPayload<ExtArgs>[]
+      forecasts: Prisma.$CropForecastPayload<ExtArgs>[]
       marketPrices: Prisma.$MarketPricePayload<ExtArgs>[]
       marketProduction: Prisma.$MarketProductionPayload<ExtArgs>[]
     }
@@ -12732,6 +12960,8 @@ export namespace Prisma {
       psaProduction: string | null
       psaPriceTable: string | null
       psaPrice: string | null
+      psaConsumptionTable: string | null
+      psaConsumption: string | null
       createdAt: Date
     }, ExtArgs["result"]["cropType"]>
     composites: {}
@@ -13129,6 +13359,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     plantings<T extends CropType$plantingsArgs<ExtArgs> = {}>(args?: Subset<T, CropType$plantingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlantingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     products<T extends CropType$productsArgs<ExtArgs> = {}>(args?: Subset<T, CropType$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    consumption<T extends CropType$consumptionArgs<ExtArgs> = {}>(args?: Subset<T, CropType$consumptionArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    forecasts<T extends CropType$forecastsArgs<ExtArgs> = {}>(args?: Subset<T, CropType$forecastsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     marketPrices<T extends CropType$marketPricesArgs<ExtArgs> = {}>(args?: Subset<T, CropType$marketPricesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     marketProduction<T extends CropType$marketProductionArgs<ExtArgs> = {}>(args?: Subset<T, CropType$marketProductionArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketProductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -13172,6 +13404,8 @@ export namespace Prisma {
     readonly psaProduction: FieldRef<"CropType", 'String'>
     readonly psaPriceTable: FieldRef<"CropType", 'String'>
     readonly psaPrice: FieldRef<"CropType", 'String'>
+    readonly psaConsumptionTable: FieldRef<"CropType", 'String'>
+    readonly psaConsumption: FieldRef<"CropType", 'String'>
     readonly createdAt: FieldRef<"CropType", 'DateTime'>
   }
     
@@ -13611,6 +13845,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductScalarFieldEnum | ProductScalarFieldEnum[]
+  }
+
+  /**
+   * CropType.consumption
+   */
+  export type CropType$consumptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    where?: MarketConsumptionWhereInput
+    orderBy?: MarketConsumptionOrderByWithRelationInput | MarketConsumptionOrderByWithRelationInput[]
+    cursor?: MarketConsumptionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MarketConsumptionScalarFieldEnum | MarketConsumptionScalarFieldEnum[]
+  }
+
+  /**
+   * CropType.forecasts
+   */
+  export type CropType$forecastsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    where?: CropForecastWhereInput
+    orderBy?: CropForecastOrderByWithRelationInput | CropForecastOrderByWithRelationInput[]
+    cursor?: CropForecastWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CropForecastScalarFieldEnum | CropForecastScalarFieldEnum[]
   }
 
   /**
@@ -34163,6 +34445,2366 @@ export namespace Prisma {
 
 
   /**
+   * Model MarketConsumption
+   */
+
+  export type AggregateMarketConsumption = {
+    _count: MarketConsumptionCountAggregateOutputType | null
+    _avg: MarketConsumptionAvgAggregateOutputType | null
+    _sum: MarketConsumptionSumAggregateOutputType | null
+    _min: MarketConsumptionMinAggregateOutputType | null
+    _max: MarketConsumptionMaxAggregateOutputType | null
+  }
+
+  export type MarketConsumptionAvgAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    year: number | null
+    perCapitaKg: number | null
+    netFoodTonnes: number | null
+  }
+
+  export type MarketConsumptionSumAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    year: number | null
+    perCapitaKg: number | null
+    netFoodTonnes: number | null
+  }
+
+  export type MarketConsumptionMinAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    year: number | null
+    perCapitaKg: number | null
+    netFoodTonnes: number | null
+    fetchedAt: Date | null
+  }
+
+  export type MarketConsumptionMaxAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    year: number | null
+    perCapitaKg: number | null
+    netFoodTonnes: number | null
+    fetchedAt: Date | null
+  }
+
+  export type MarketConsumptionCountAggregateOutputType = {
+    id: number
+    cropTypeId: number
+    year: number
+    perCapitaKg: number
+    netFoodTonnes: number
+    fetchedAt: number
+    _all: number
+  }
+
+
+  export type MarketConsumptionAvgAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    year?: true
+    perCapitaKg?: true
+    netFoodTonnes?: true
+  }
+
+  export type MarketConsumptionSumAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    year?: true
+    perCapitaKg?: true
+    netFoodTonnes?: true
+  }
+
+  export type MarketConsumptionMinAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    year?: true
+    perCapitaKg?: true
+    netFoodTonnes?: true
+    fetchedAt?: true
+  }
+
+  export type MarketConsumptionMaxAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    year?: true
+    perCapitaKg?: true
+    netFoodTonnes?: true
+    fetchedAt?: true
+  }
+
+  export type MarketConsumptionCountAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    year?: true
+    perCapitaKg?: true
+    netFoodTonnes?: true
+    fetchedAt?: true
+    _all?: true
+  }
+
+  export type MarketConsumptionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketConsumption to aggregate.
+     */
+    where?: MarketConsumptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketConsumptions to fetch.
+     */
+    orderBy?: MarketConsumptionOrderByWithRelationInput | MarketConsumptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MarketConsumptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketConsumptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketConsumptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MarketConsumptions
+    **/
+    _count?: true | MarketConsumptionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MarketConsumptionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MarketConsumptionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MarketConsumptionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MarketConsumptionMaxAggregateInputType
+  }
+
+  export type GetMarketConsumptionAggregateType<T extends MarketConsumptionAggregateArgs> = {
+        [P in keyof T & keyof AggregateMarketConsumption]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMarketConsumption[P]>
+      : GetScalarType<T[P], AggregateMarketConsumption[P]>
+  }
+
+
+
+
+  export type MarketConsumptionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarketConsumptionWhereInput
+    orderBy?: MarketConsumptionOrderByWithAggregationInput | MarketConsumptionOrderByWithAggregationInput[]
+    by: MarketConsumptionScalarFieldEnum[] | MarketConsumptionScalarFieldEnum
+    having?: MarketConsumptionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MarketConsumptionCountAggregateInputType | true
+    _avg?: MarketConsumptionAvgAggregateInputType
+    _sum?: MarketConsumptionSumAggregateInputType
+    _min?: MarketConsumptionMinAggregateInputType
+    _max?: MarketConsumptionMaxAggregateInputType
+  }
+
+  export type MarketConsumptionGroupByOutputType = {
+    id: number
+    cropTypeId: number
+    year: number
+    perCapitaKg: number
+    netFoodTonnes: number | null
+    fetchedAt: Date
+    _count: MarketConsumptionCountAggregateOutputType | null
+    _avg: MarketConsumptionAvgAggregateOutputType | null
+    _sum: MarketConsumptionSumAggregateOutputType | null
+    _min: MarketConsumptionMinAggregateOutputType | null
+    _max: MarketConsumptionMaxAggregateOutputType | null
+  }
+
+  type GetMarketConsumptionGroupByPayload<T extends MarketConsumptionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MarketConsumptionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MarketConsumptionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MarketConsumptionGroupByOutputType[P]>
+            : GetScalarType<T[P], MarketConsumptionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MarketConsumptionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cropTypeId?: boolean
+    year?: boolean
+    perCapitaKg?: boolean
+    netFoodTonnes?: boolean
+    fetchedAt?: boolean
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marketConsumption"]>
+
+  export type MarketConsumptionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cropTypeId?: boolean
+    year?: boolean
+    perCapitaKg?: boolean
+    netFoodTonnes?: boolean
+    fetchedAt?: boolean
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marketConsumption"]>
+
+  export type MarketConsumptionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cropTypeId?: boolean
+    year?: boolean
+    perCapitaKg?: boolean
+    netFoodTonnes?: boolean
+    fetchedAt?: boolean
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["marketConsumption"]>
+
+  export type MarketConsumptionSelectScalar = {
+    id?: boolean
+    cropTypeId?: boolean
+    year?: boolean
+    perCapitaKg?: boolean
+    netFoodTonnes?: boolean
+    fetchedAt?: boolean
+  }
+
+  export type MarketConsumptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cropTypeId" | "year" | "perCapitaKg" | "netFoodTonnes" | "fetchedAt", ExtArgs["result"]["marketConsumption"]>
+  export type MarketConsumptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }
+  export type MarketConsumptionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }
+  export type MarketConsumptionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $MarketConsumptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MarketConsumption"
+    objects: {
+      cropType: Prisma.$CropTypePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      cropTypeId: number
+      year: number
+      perCapitaKg: number
+      netFoodTonnes: number | null
+      fetchedAt: Date
+    }, ExtArgs["result"]["marketConsumption"]>
+    composites: {}
+  }
+
+  type MarketConsumptionGetPayload<S extends boolean | null | undefined | MarketConsumptionDefaultArgs> = $Result.GetResult<Prisma.$MarketConsumptionPayload, S>
+
+  type MarketConsumptionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MarketConsumptionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MarketConsumptionCountAggregateInputType | true
+    }
+
+  export interface MarketConsumptionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MarketConsumption'], meta: { name: 'MarketConsumption' } }
+    /**
+     * Find zero or one MarketConsumption that matches the filter.
+     * @param {MarketConsumptionFindUniqueArgs} args - Arguments to find a MarketConsumption
+     * @example
+     * // Get one MarketConsumption
+     * const marketConsumption = await prisma.marketConsumption.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MarketConsumptionFindUniqueArgs>(args: SelectSubset<T, MarketConsumptionFindUniqueArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MarketConsumption that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MarketConsumptionFindUniqueOrThrowArgs} args - Arguments to find a MarketConsumption
+     * @example
+     * // Get one MarketConsumption
+     * const marketConsumption = await prisma.marketConsumption.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MarketConsumptionFindUniqueOrThrowArgs>(args: SelectSubset<T, MarketConsumptionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarketConsumption that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketConsumptionFindFirstArgs} args - Arguments to find a MarketConsumption
+     * @example
+     * // Get one MarketConsumption
+     * const marketConsumption = await prisma.marketConsumption.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MarketConsumptionFindFirstArgs>(args?: SelectSubset<T, MarketConsumptionFindFirstArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MarketConsumption that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketConsumptionFindFirstOrThrowArgs} args - Arguments to find a MarketConsumption
+     * @example
+     * // Get one MarketConsumption
+     * const marketConsumption = await prisma.marketConsumption.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MarketConsumptionFindFirstOrThrowArgs>(args?: SelectSubset<T, MarketConsumptionFindFirstOrThrowArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MarketConsumptions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketConsumptionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MarketConsumptions
+     * const marketConsumptions = await prisma.marketConsumption.findMany()
+     * 
+     * // Get first 10 MarketConsumptions
+     * const marketConsumptions = await prisma.marketConsumption.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const marketConsumptionWithIdOnly = await prisma.marketConsumption.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MarketConsumptionFindManyArgs>(args?: SelectSubset<T, MarketConsumptionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MarketConsumption.
+     * @param {MarketConsumptionCreateArgs} args - Arguments to create a MarketConsumption.
+     * @example
+     * // Create one MarketConsumption
+     * const MarketConsumption = await prisma.marketConsumption.create({
+     *   data: {
+     *     // ... data to create a MarketConsumption
+     *   }
+     * })
+     * 
+     */
+    create<T extends MarketConsumptionCreateArgs>(args: SelectSubset<T, MarketConsumptionCreateArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MarketConsumptions.
+     * @param {MarketConsumptionCreateManyArgs} args - Arguments to create many MarketConsumptions.
+     * @example
+     * // Create many MarketConsumptions
+     * const marketConsumption = await prisma.marketConsumption.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MarketConsumptionCreateManyArgs>(args?: SelectSubset<T, MarketConsumptionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MarketConsumptions and returns the data saved in the database.
+     * @param {MarketConsumptionCreateManyAndReturnArgs} args - Arguments to create many MarketConsumptions.
+     * @example
+     * // Create many MarketConsumptions
+     * const marketConsumption = await prisma.marketConsumption.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MarketConsumptions and only return the `id`
+     * const marketConsumptionWithIdOnly = await prisma.marketConsumption.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MarketConsumptionCreateManyAndReturnArgs>(args?: SelectSubset<T, MarketConsumptionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MarketConsumption.
+     * @param {MarketConsumptionDeleteArgs} args - Arguments to delete one MarketConsumption.
+     * @example
+     * // Delete one MarketConsumption
+     * const MarketConsumption = await prisma.marketConsumption.delete({
+     *   where: {
+     *     // ... filter to delete one MarketConsumption
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MarketConsumptionDeleteArgs>(args: SelectSubset<T, MarketConsumptionDeleteArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MarketConsumption.
+     * @param {MarketConsumptionUpdateArgs} args - Arguments to update one MarketConsumption.
+     * @example
+     * // Update one MarketConsumption
+     * const marketConsumption = await prisma.marketConsumption.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MarketConsumptionUpdateArgs>(args: SelectSubset<T, MarketConsumptionUpdateArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MarketConsumptions.
+     * @param {MarketConsumptionDeleteManyArgs} args - Arguments to filter MarketConsumptions to delete.
+     * @example
+     * // Delete a few MarketConsumptions
+     * const { count } = await prisma.marketConsumption.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MarketConsumptionDeleteManyArgs>(args?: SelectSubset<T, MarketConsumptionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarketConsumptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketConsumptionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MarketConsumptions
+     * const marketConsumption = await prisma.marketConsumption.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MarketConsumptionUpdateManyArgs>(args: SelectSubset<T, MarketConsumptionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarketConsumptions and returns the data updated in the database.
+     * @param {MarketConsumptionUpdateManyAndReturnArgs} args - Arguments to update many MarketConsumptions.
+     * @example
+     * // Update many MarketConsumptions
+     * const marketConsumption = await prisma.marketConsumption.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MarketConsumptions and only return the `id`
+     * const marketConsumptionWithIdOnly = await prisma.marketConsumption.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MarketConsumptionUpdateManyAndReturnArgs>(args: SelectSubset<T, MarketConsumptionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MarketConsumption.
+     * @param {MarketConsumptionUpsertArgs} args - Arguments to update or create a MarketConsumption.
+     * @example
+     * // Update or create a MarketConsumption
+     * const marketConsumption = await prisma.marketConsumption.upsert({
+     *   create: {
+     *     // ... data to create a MarketConsumption
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MarketConsumption we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MarketConsumptionUpsertArgs>(args: SelectSubset<T, MarketConsumptionUpsertArgs<ExtArgs>>): Prisma__MarketConsumptionClient<$Result.GetResult<Prisma.$MarketConsumptionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MarketConsumptions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketConsumptionCountArgs} args - Arguments to filter MarketConsumptions to count.
+     * @example
+     * // Count the number of MarketConsumptions
+     * const count = await prisma.marketConsumption.count({
+     *   where: {
+     *     // ... the filter for the MarketConsumptions we want to count
+     *   }
+     * })
+    **/
+    count<T extends MarketConsumptionCountArgs>(
+      args?: Subset<T, MarketConsumptionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MarketConsumptionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MarketConsumption.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketConsumptionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MarketConsumptionAggregateArgs>(args: Subset<T, MarketConsumptionAggregateArgs>): Prisma.PrismaPromise<GetMarketConsumptionAggregateType<T>>
+
+    /**
+     * Group by MarketConsumption.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketConsumptionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MarketConsumptionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MarketConsumptionGroupByArgs['orderBy'] }
+        : { orderBy?: MarketConsumptionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MarketConsumptionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMarketConsumptionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MarketConsumption model
+   */
+  readonly fields: MarketConsumptionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MarketConsumption.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MarketConsumptionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    cropType<T extends CropTypeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CropTypeDefaultArgs<ExtArgs>>): Prisma__CropTypeClient<$Result.GetResult<Prisma.$CropTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MarketConsumption model
+   */
+  interface MarketConsumptionFieldRefs {
+    readonly id: FieldRef<"MarketConsumption", 'Int'>
+    readonly cropTypeId: FieldRef<"MarketConsumption", 'Int'>
+    readonly year: FieldRef<"MarketConsumption", 'Int'>
+    readonly perCapitaKg: FieldRef<"MarketConsumption", 'Float'>
+    readonly netFoodTonnes: FieldRef<"MarketConsumption", 'Float'>
+    readonly fetchedAt: FieldRef<"MarketConsumption", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MarketConsumption findUnique
+   */
+  export type MarketConsumptionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * Filter, which MarketConsumption to fetch.
+     */
+    where: MarketConsumptionWhereUniqueInput
+  }
+
+  /**
+   * MarketConsumption findUniqueOrThrow
+   */
+  export type MarketConsumptionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * Filter, which MarketConsumption to fetch.
+     */
+    where: MarketConsumptionWhereUniqueInput
+  }
+
+  /**
+   * MarketConsumption findFirst
+   */
+  export type MarketConsumptionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * Filter, which MarketConsumption to fetch.
+     */
+    where?: MarketConsumptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketConsumptions to fetch.
+     */
+    orderBy?: MarketConsumptionOrderByWithRelationInput | MarketConsumptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketConsumptions.
+     */
+    cursor?: MarketConsumptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketConsumptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketConsumptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketConsumptions.
+     */
+    distinct?: MarketConsumptionScalarFieldEnum | MarketConsumptionScalarFieldEnum[]
+  }
+
+  /**
+   * MarketConsumption findFirstOrThrow
+   */
+  export type MarketConsumptionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * Filter, which MarketConsumption to fetch.
+     */
+    where?: MarketConsumptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketConsumptions to fetch.
+     */
+    orderBy?: MarketConsumptionOrderByWithRelationInput | MarketConsumptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketConsumptions.
+     */
+    cursor?: MarketConsumptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketConsumptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketConsumptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketConsumptions.
+     */
+    distinct?: MarketConsumptionScalarFieldEnum | MarketConsumptionScalarFieldEnum[]
+  }
+
+  /**
+   * MarketConsumption findMany
+   */
+  export type MarketConsumptionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * Filter, which MarketConsumptions to fetch.
+     */
+    where?: MarketConsumptionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketConsumptions to fetch.
+     */
+    orderBy?: MarketConsumptionOrderByWithRelationInput | MarketConsumptionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MarketConsumptions.
+     */
+    cursor?: MarketConsumptionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketConsumptions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketConsumptions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketConsumptions.
+     */
+    distinct?: MarketConsumptionScalarFieldEnum | MarketConsumptionScalarFieldEnum[]
+  }
+
+  /**
+   * MarketConsumption create
+   */
+  export type MarketConsumptionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MarketConsumption.
+     */
+    data: XOR<MarketConsumptionCreateInput, MarketConsumptionUncheckedCreateInput>
+  }
+
+  /**
+   * MarketConsumption createMany
+   */
+  export type MarketConsumptionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MarketConsumptions.
+     */
+    data: MarketConsumptionCreateManyInput | MarketConsumptionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MarketConsumption createManyAndReturn
+   */
+  export type MarketConsumptionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * The data used to create many MarketConsumptions.
+     */
+    data: MarketConsumptionCreateManyInput | MarketConsumptionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MarketConsumption update
+   */
+  export type MarketConsumptionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MarketConsumption.
+     */
+    data: XOR<MarketConsumptionUpdateInput, MarketConsumptionUncheckedUpdateInput>
+    /**
+     * Choose, which MarketConsumption to update.
+     */
+    where: MarketConsumptionWhereUniqueInput
+  }
+
+  /**
+   * MarketConsumption updateMany
+   */
+  export type MarketConsumptionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MarketConsumptions.
+     */
+    data: XOR<MarketConsumptionUpdateManyMutationInput, MarketConsumptionUncheckedUpdateManyInput>
+    /**
+     * Filter which MarketConsumptions to update
+     */
+    where?: MarketConsumptionWhereInput
+    /**
+     * Limit how many MarketConsumptions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarketConsumption updateManyAndReturn
+   */
+  export type MarketConsumptionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * The data used to update MarketConsumptions.
+     */
+    data: XOR<MarketConsumptionUpdateManyMutationInput, MarketConsumptionUncheckedUpdateManyInput>
+    /**
+     * Filter which MarketConsumptions to update
+     */
+    where?: MarketConsumptionWhereInput
+    /**
+     * Limit how many MarketConsumptions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MarketConsumption upsert
+   */
+  export type MarketConsumptionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MarketConsumption to update in case it exists.
+     */
+    where: MarketConsumptionWhereUniqueInput
+    /**
+     * In case the MarketConsumption found by the `where` argument doesn't exist, create a new MarketConsumption with this data.
+     */
+    create: XOR<MarketConsumptionCreateInput, MarketConsumptionUncheckedCreateInput>
+    /**
+     * In case the MarketConsumption was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MarketConsumptionUpdateInput, MarketConsumptionUncheckedUpdateInput>
+  }
+
+  /**
+   * MarketConsumption delete
+   */
+  export type MarketConsumptionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+    /**
+     * Filter which MarketConsumption to delete.
+     */
+    where: MarketConsumptionWhereUniqueInput
+  }
+
+  /**
+   * MarketConsumption deleteMany
+   */
+  export type MarketConsumptionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketConsumptions to delete
+     */
+    where?: MarketConsumptionWhereInput
+    /**
+     * Limit how many MarketConsumptions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MarketConsumption without action
+   */
+  export type MarketConsumptionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketConsumption
+     */
+    select?: MarketConsumptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MarketConsumption
+     */
+    omit?: MarketConsumptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MarketConsumptionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CropForecast
+   */
+
+  export type AggregateCropForecast = {
+    _count: CropForecastCountAggregateOutputType | null
+    _avg: CropForecastAvgAggregateOutputType | null
+    _sum: CropForecastSumAggregateOutputType | null
+    _min: CropForecastMinAggregateOutputType | null
+    _max: CropForecastMaxAggregateOutputType | null
+  }
+
+  export type CropForecastAvgAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    mape: number | null
+    mapeHoltWinters: number | null
+    mapeNaive: number | null
+    lastYear: number | null
+    lastPeriod: number | null
+    observations: number | null
+  }
+
+  export type CropForecastSumAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    mape: number | null
+    mapeHoltWinters: number | null
+    mapeNaive: number | null
+    lastYear: number | null
+    lastPeriod: number | null
+    observations: number | null
+  }
+
+  export type CropForecastMinAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    series: string | null
+    area: string | null
+    method: string | null
+    mape: number | null
+    mapeHoltWinters: number | null
+    mapeNaive: number | null
+    lastYear: number | null
+    lastPeriod: number | null
+    observations: number | null
+    computedAt: Date | null
+  }
+
+  export type CropForecastMaxAggregateOutputType = {
+    id: number | null
+    cropTypeId: number | null
+    series: string | null
+    area: string | null
+    method: string | null
+    mape: number | null
+    mapeHoltWinters: number | null
+    mapeNaive: number | null
+    lastYear: number | null
+    lastPeriod: number | null
+    observations: number | null
+    computedAt: Date | null
+  }
+
+  export type CropForecastCountAggregateOutputType = {
+    id: number
+    cropTypeId: number
+    series: number
+    area: number
+    method: number
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params: number
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: number
+    computedAt: number
+    _all: number
+  }
+
+
+  export type CropForecastAvgAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    mape?: true
+    mapeHoltWinters?: true
+    mapeNaive?: true
+    lastYear?: true
+    lastPeriod?: true
+    observations?: true
+  }
+
+  export type CropForecastSumAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    mape?: true
+    mapeHoltWinters?: true
+    mapeNaive?: true
+    lastYear?: true
+    lastPeriod?: true
+    observations?: true
+  }
+
+  export type CropForecastMinAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    series?: true
+    area?: true
+    method?: true
+    mape?: true
+    mapeHoltWinters?: true
+    mapeNaive?: true
+    lastYear?: true
+    lastPeriod?: true
+    observations?: true
+    computedAt?: true
+  }
+
+  export type CropForecastMaxAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    series?: true
+    area?: true
+    method?: true
+    mape?: true
+    mapeHoltWinters?: true
+    mapeNaive?: true
+    lastYear?: true
+    lastPeriod?: true
+    observations?: true
+    computedAt?: true
+  }
+
+  export type CropForecastCountAggregateInputType = {
+    id?: true
+    cropTypeId?: true
+    series?: true
+    area?: true
+    method?: true
+    mape?: true
+    mapeHoltWinters?: true
+    mapeNaive?: true
+    params?: true
+    lastYear?: true
+    lastPeriod?: true
+    observations?: true
+    points?: true
+    computedAt?: true
+    _all?: true
+  }
+
+  export type CropForecastAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CropForecast to aggregate.
+     */
+    where?: CropForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CropForecasts to fetch.
+     */
+    orderBy?: CropForecastOrderByWithRelationInput | CropForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CropForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CropForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CropForecasts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CropForecasts
+    **/
+    _count?: true | CropForecastCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CropForecastAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CropForecastSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CropForecastMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CropForecastMaxAggregateInputType
+  }
+
+  export type GetCropForecastAggregateType<T extends CropForecastAggregateArgs> = {
+        [P in keyof T & keyof AggregateCropForecast]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCropForecast[P]>
+      : GetScalarType<T[P], AggregateCropForecast[P]>
+  }
+
+
+
+
+  export type CropForecastGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CropForecastWhereInput
+    orderBy?: CropForecastOrderByWithAggregationInput | CropForecastOrderByWithAggregationInput[]
+    by: CropForecastScalarFieldEnum[] | CropForecastScalarFieldEnum
+    having?: CropForecastScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CropForecastCountAggregateInputType | true
+    _avg?: CropForecastAvgAggregateInputType
+    _sum?: CropForecastSumAggregateInputType
+    _min?: CropForecastMinAggregateInputType
+    _max?: CropForecastMaxAggregateInputType
+  }
+
+  export type CropForecastGroupByOutputType = {
+    id: number
+    cropTypeId: number
+    series: string
+    area: string
+    method: string
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params: JsonValue | null
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: JsonValue
+    computedAt: Date
+    _count: CropForecastCountAggregateOutputType | null
+    _avg: CropForecastAvgAggregateOutputType | null
+    _sum: CropForecastSumAggregateOutputType | null
+    _min: CropForecastMinAggregateOutputType | null
+    _max: CropForecastMaxAggregateOutputType | null
+  }
+
+  type GetCropForecastGroupByPayload<T extends CropForecastGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CropForecastGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CropForecastGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CropForecastGroupByOutputType[P]>
+            : GetScalarType<T[P], CropForecastGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CropForecastSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cropTypeId?: boolean
+    series?: boolean
+    area?: boolean
+    method?: boolean
+    mape?: boolean
+    mapeHoltWinters?: boolean
+    mapeNaive?: boolean
+    params?: boolean
+    lastYear?: boolean
+    lastPeriod?: boolean
+    observations?: boolean
+    points?: boolean
+    computedAt?: boolean
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cropForecast"]>
+
+  export type CropForecastSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cropTypeId?: boolean
+    series?: boolean
+    area?: boolean
+    method?: boolean
+    mape?: boolean
+    mapeHoltWinters?: boolean
+    mapeNaive?: boolean
+    params?: boolean
+    lastYear?: boolean
+    lastPeriod?: boolean
+    observations?: boolean
+    points?: boolean
+    computedAt?: boolean
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cropForecast"]>
+
+  export type CropForecastSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cropTypeId?: boolean
+    series?: boolean
+    area?: boolean
+    method?: boolean
+    mape?: boolean
+    mapeHoltWinters?: boolean
+    mapeNaive?: boolean
+    params?: boolean
+    lastYear?: boolean
+    lastPeriod?: boolean
+    observations?: boolean
+    points?: boolean
+    computedAt?: boolean
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cropForecast"]>
+
+  export type CropForecastSelectScalar = {
+    id?: boolean
+    cropTypeId?: boolean
+    series?: boolean
+    area?: boolean
+    method?: boolean
+    mape?: boolean
+    mapeHoltWinters?: boolean
+    mapeNaive?: boolean
+    params?: boolean
+    lastYear?: boolean
+    lastPeriod?: boolean
+    observations?: boolean
+    points?: boolean
+    computedAt?: boolean
+  }
+
+  export type CropForecastOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cropTypeId" | "series" | "area" | "method" | "mape" | "mapeHoltWinters" | "mapeNaive" | "params" | "lastYear" | "lastPeriod" | "observations" | "points" | "computedAt", ExtArgs["result"]["cropForecast"]>
+  export type CropForecastInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }
+  export type CropForecastIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }
+  export type CropForecastIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $CropForecastPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CropForecast"
+    objects: {
+      cropType: Prisma.$CropTypePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      cropTypeId: number
+      series: string
+      area: string
+      method: string
+      mape: number
+      mapeHoltWinters: number
+      mapeNaive: number
+      params: Prisma.JsonValue | null
+      lastYear: number
+      lastPeriod: number
+      observations: number
+      points: Prisma.JsonValue
+      computedAt: Date
+    }, ExtArgs["result"]["cropForecast"]>
+    composites: {}
+  }
+
+  type CropForecastGetPayload<S extends boolean | null | undefined | CropForecastDefaultArgs> = $Result.GetResult<Prisma.$CropForecastPayload, S>
+
+  type CropForecastCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CropForecastFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CropForecastCountAggregateInputType | true
+    }
+
+  export interface CropForecastDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CropForecast'], meta: { name: 'CropForecast' } }
+    /**
+     * Find zero or one CropForecast that matches the filter.
+     * @param {CropForecastFindUniqueArgs} args - Arguments to find a CropForecast
+     * @example
+     * // Get one CropForecast
+     * const cropForecast = await prisma.cropForecast.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CropForecastFindUniqueArgs>(args: SelectSubset<T, CropForecastFindUniqueArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CropForecast that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CropForecastFindUniqueOrThrowArgs} args - Arguments to find a CropForecast
+     * @example
+     * // Get one CropForecast
+     * const cropForecast = await prisma.cropForecast.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CropForecastFindUniqueOrThrowArgs>(args: SelectSubset<T, CropForecastFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CropForecast that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CropForecastFindFirstArgs} args - Arguments to find a CropForecast
+     * @example
+     * // Get one CropForecast
+     * const cropForecast = await prisma.cropForecast.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CropForecastFindFirstArgs>(args?: SelectSubset<T, CropForecastFindFirstArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CropForecast that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CropForecastFindFirstOrThrowArgs} args - Arguments to find a CropForecast
+     * @example
+     * // Get one CropForecast
+     * const cropForecast = await prisma.cropForecast.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CropForecastFindFirstOrThrowArgs>(args?: SelectSubset<T, CropForecastFindFirstOrThrowArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CropForecasts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CropForecastFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CropForecasts
+     * const cropForecasts = await prisma.cropForecast.findMany()
+     * 
+     * // Get first 10 CropForecasts
+     * const cropForecasts = await prisma.cropForecast.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cropForecastWithIdOnly = await prisma.cropForecast.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CropForecastFindManyArgs>(args?: SelectSubset<T, CropForecastFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CropForecast.
+     * @param {CropForecastCreateArgs} args - Arguments to create a CropForecast.
+     * @example
+     * // Create one CropForecast
+     * const CropForecast = await prisma.cropForecast.create({
+     *   data: {
+     *     // ... data to create a CropForecast
+     *   }
+     * })
+     * 
+     */
+    create<T extends CropForecastCreateArgs>(args: SelectSubset<T, CropForecastCreateArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CropForecasts.
+     * @param {CropForecastCreateManyArgs} args - Arguments to create many CropForecasts.
+     * @example
+     * // Create many CropForecasts
+     * const cropForecast = await prisma.cropForecast.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CropForecastCreateManyArgs>(args?: SelectSubset<T, CropForecastCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CropForecasts and returns the data saved in the database.
+     * @param {CropForecastCreateManyAndReturnArgs} args - Arguments to create many CropForecasts.
+     * @example
+     * // Create many CropForecasts
+     * const cropForecast = await prisma.cropForecast.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CropForecasts and only return the `id`
+     * const cropForecastWithIdOnly = await prisma.cropForecast.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CropForecastCreateManyAndReturnArgs>(args?: SelectSubset<T, CropForecastCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CropForecast.
+     * @param {CropForecastDeleteArgs} args - Arguments to delete one CropForecast.
+     * @example
+     * // Delete one CropForecast
+     * const CropForecast = await prisma.cropForecast.delete({
+     *   where: {
+     *     // ... filter to delete one CropForecast
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CropForecastDeleteArgs>(args: SelectSubset<T, CropForecastDeleteArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CropForecast.
+     * @param {CropForecastUpdateArgs} args - Arguments to update one CropForecast.
+     * @example
+     * // Update one CropForecast
+     * const cropForecast = await prisma.cropForecast.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CropForecastUpdateArgs>(args: SelectSubset<T, CropForecastUpdateArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CropForecasts.
+     * @param {CropForecastDeleteManyArgs} args - Arguments to filter CropForecasts to delete.
+     * @example
+     * // Delete a few CropForecasts
+     * const { count } = await prisma.cropForecast.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CropForecastDeleteManyArgs>(args?: SelectSubset<T, CropForecastDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CropForecasts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CropForecastUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CropForecasts
+     * const cropForecast = await prisma.cropForecast.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CropForecastUpdateManyArgs>(args: SelectSubset<T, CropForecastUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CropForecasts and returns the data updated in the database.
+     * @param {CropForecastUpdateManyAndReturnArgs} args - Arguments to update many CropForecasts.
+     * @example
+     * // Update many CropForecasts
+     * const cropForecast = await prisma.cropForecast.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CropForecasts and only return the `id`
+     * const cropForecastWithIdOnly = await prisma.cropForecast.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CropForecastUpdateManyAndReturnArgs>(args: SelectSubset<T, CropForecastUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CropForecast.
+     * @param {CropForecastUpsertArgs} args - Arguments to update or create a CropForecast.
+     * @example
+     * // Update or create a CropForecast
+     * const cropForecast = await prisma.cropForecast.upsert({
+     *   create: {
+     *     // ... data to create a CropForecast
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CropForecast we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CropForecastUpsertArgs>(args: SelectSubset<T, CropForecastUpsertArgs<ExtArgs>>): Prisma__CropForecastClient<$Result.GetResult<Prisma.$CropForecastPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CropForecasts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CropForecastCountArgs} args - Arguments to filter CropForecasts to count.
+     * @example
+     * // Count the number of CropForecasts
+     * const count = await prisma.cropForecast.count({
+     *   where: {
+     *     // ... the filter for the CropForecasts we want to count
+     *   }
+     * })
+    **/
+    count<T extends CropForecastCountArgs>(
+      args?: Subset<T, CropForecastCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CropForecastCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CropForecast.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CropForecastAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CropForecastAggregateArgs>(args: Subset<T, CropForecastAggregateArgs>): Prisma.PrismaPromise<GetCropForecastAggregateType<T>>
+
+    /**
+     * Group by CropForecast.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CropForecastGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CropForecastGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CropForecastGroupByArgs['orderBy'] }
+        : { orderBy?: CropForecastGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CropForecastGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCropForecastGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CropForecast model
+   */
+  readonly fields: CropForecastFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CropForecast.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CropForecastClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    cropType<T extends CropTypeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CropTypeDefaultArgs<ExtArgs>>): Prisma__CropTypeClient<$Result.GetResult<Prisma.$CropTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CropForecast model
+   */
+  interface CropForecastFieldRefs {
+    readonly id: FieldRef<"CropForecast", 'Int'>
+    readonly cropTypeId: FieldRef<"CropForecast", 'Int'>
+    readonly series: FieldRef<"CropForecast", 'String'>
+    readonly area: FieldRef<"CropForecast", 'String'>
+    readonly method: FieldRef<"CropForecast", 'String'>
+    readonly mape: FieldRef<"CropForecast", 'Float'>
+    readonly mapeHoltWinters: FieldRef<"CropForecast", 'Float'>
+    readonly mapeNaive: FieldRef<"CropForecast", 'Float'>
+    readonly params: FieldRef<"CropForecast", 'Json'>
+    readonly lastYear: FieldRef<"CropForecast", 'Int'>
+    readonly lastPeriod: FieldRef<"CropForecast", 'Int'>
+    readonly observations: FieldRef<"CropForecast", 'Int'>
+    readonly points: FieldRef<"CropForecast", 'Json'>
+    readonly computedAt: FieldRef<"CropForecast", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CropForecast findUnique
+   */
+  export type CropForecastFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which CropForecast to fetch.
+     */
+    where: CropForecastWhereUniqueInput
+  }
+
+  /**
+   * CropForecast findUniqueOrThrow
+   */
+  export type CropForecastFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which CropForecast to fetch.
+     */
+    where: CropForecastWhereUniqueInput
+  }
+
+  /**
+   * CropForecast findFirst
+   */
+  export type CropForecastFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which CropForecast to fetch.
+     */
+    where?: CropForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CropForecasts to fetch.
+     */
+    orderBy?: CropForecastOrderByWithRelationInput | CropForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CropForecasts.
+     */
+    cursor?: CropForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CropForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CropForecasts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CropForecasts.
+     */
+    distinct?: CropForecastScalarFieldEnum | CropForecastScalarFieldEnum[]
+  }
+
+  /**
+   * CropForecast findFirstOrThrow
+   */
+  export type CropForecastFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which CropForecast to fetch.
+     */
+    where?: CropForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CropForecasts to fetch.
+     */
+    orderBy?: CropForecastOrderByWithRelationInput | CropForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CropForecasts.
+     */
+    cursor?: CropForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CropForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CropForecasts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CropForecasts.
+     */
+    distinct?: CropForecastScalarFieldEnum | CropForecastScalarFieldEnum[]
+  }
+
+  /**
+   * CropForecast findMany
+   */
+  export type CropForecastFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * Filter, which CropForecasts to fetch.
+     */
+    where?: CropForecastWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CropForecasts to fetch.
+     */
+    orderBy?: CropForecastOrderByWithRelationInput | CropForecastOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CropForecasts.
+     */
+    cursor?: CropForecastWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CropForecasts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CropForecasts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CropForecasts.
+     */
+    distinct?: CropForecastScalarFieldEnum | CropForecastScalarFieldEnum[]
+  }
+
+  /**
+   * CropForecast create
+   */
+  export type CropForecastCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CropForecast.
+     */
+    data: XOR<CropForecastCreateInput, CropForecastUncheckedCreateInput>
+  }
+
+  /**
+   * CropForecast createMany
+   */
+  export type CropForecastCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CropForecasts.
+     */
+    data: CropForecastCreateManyInput | CropForecastCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CropForecast createManyAndReturn
+   */
+  export type CropForecastCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * The data used to create many CropForecasts.
+     */
+    data: CropForecastCreateManyInput | CropForecastCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CropForecast update
+   */
+  export type CropForecastUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CropForecast.
+     */
+    data: XOR<CropForecastUpdateInput, CropForecastUncheckedUpdateInput>
+    /**
+     * Choose, which CropForecast to update.
+     */
+    where: CropForecastWhereUniqueInput
+  }
+
+  /**
+   * CropForecast updateMany
+   */
+  export type CropForecastUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CropForecasts.
+     */
+    data: XOR<CropForecastUpdateManyMutationInput, CropForecastUncheckedUpdateManyInput>
+    /**
+     * Filter which CropForecasts to update
+     */
+    where?: CropForecastWhereInput
+    /**
+     * Limit how many CropForecasts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CropForecast updateManyAndReturn
+   */
+  export type CropForecastUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * The data used to update CropForecasts.
+     */
+    data: XOR<CropForecastUpdateManyMutationInput, CropForecastUncheckedUpdateManyInput>
+    /**
+     * Filter which CropForecasts to update
+     */
+    where?: CropForecastWhereInput
+    /**
+     * Limit how many CropForecasts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CropForecast upsert
+   */
+  export type CropForecastUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CropForecast to update in case it exists.
+     */
+    where: CropForecastWhereUniqueInput
+    /**
+     * In case the CropForecast found by the `where` argument doesn't exist, create a new CropForecast with this data.
+     */
+    create: XOR<CropForecastCreateInput, CropForecastUncheckedCreateInput>
+    /**
+     * In case the CropForecast was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CropForecastUpdateInput, CropForecastUncheckedUpdateInput>
+  }
+
+  /**
+   * CropForecast delete
+   */
+  export type CropForecastDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+    /**
+     * Filter which CropForecast to delete.
+     */
+    where: CropForecastWhereUniqueInput
+  }
+
+  /**
+   * CropForecast deleteMany
+   */
+  export type CropForecastDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CropForecasts to delete
+     */
+    where?: CropForecastWhereInput
+    /**
+     * Limit how many CropForecasts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CropForecast without action
+   */
+  export type CropForecastDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CropForecast
+     */
+    select?: CropForecastSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CropForecast
+     */
+    omit?: CropForecastOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CropForecastInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -34307,6 +36949,8 @@ export namespace Prisma {
     psaProduction: 'psaProduction',
     psaPriceTable: 'psaPriceTable',
     psaPrice: 'psaPrice',
+    psaConsumptionTable: 'psaConsumptionTable',
+    psaConsumption: 'psaConsumption',
     createdAt: 'createdAt'
   };
 
@@ -34565,6 +37209,38 @@ export namespace Prisma {
   export type MarketProductionScalarFieldEnum = (typeof MarketProductionScalarFieldEnum)[keyof typeof MarketProductionScalarFieldEnum]
 
 
+  export const MarketConsumptionScalarFieldEnum: {
+    id: 'id',
+    cropTypeId: 'cropTypeId',
+    year: 'year',
+    perCapitaKg: 'perCapitaKg',
+    netFoodTonnes: 'netFoodTonnes',
+    fetchedAt: 'fetchedAt'
+  };
+
+  export type MarketConsumptionScalarFieldEnum = (typeof MarketConsumptionScalarFieldEnum)[keyof typeof MarketConsumptionScalarFieldEnum]
+
+
+  export const CropForecastScalarFieldEnum: {
+    id: 'id',
+    cropTypeId: 'cropTypeId',
+    series: 'series',
+    area: 'area',
+    method: 'method',
+    mape: 'mape',
+    mapeHoltWinters: 'mapeHoltWinters',
+    mapeNaive: 'mapeNaive',
+    params: 'params',
+    lastYear: 'lastYear',
+    lastPeriod: 'lastPeriod',
+    observations: 'observations',
+    points: 'points',
+    computedAt: 'computedAt'
+  };
+
+  export type CropForecastScalarFieldEnum = (typeof CropForecastScalarFieldEnum)[keyof typeof CropForecastScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -34578,6 +37254,14 @@ export namespace Prisma {
   };
 
   export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const QueryMode: {
@@ -35384,9 +38068,13 @@ export namespace Prisma {
     psaProduction?: StringNullableFilter<"CropType"> | string | null
     psaPriceTable?: StringNullableFilter<"CropType"> | string | null
     psaPrice?: StringNullableFilter<"CropType"> | string | null
+    psaConsumptionTable?: StringNullableFilter<"CropType"> | string | null
+    psaConsumption?: StringNullableFilter<"CropType"> | string | null
     createdAt?: DateTimeFilter<"CropType"> | Date | string
     plantings?: PlantingListRelationFilter
     products?: ProductListRelationFilter
+    consumption?: MarketConsumptionListRelationFilter
+    forecasts?: CropForecastListRelationFilter
     marketPrices?: MarketPriceListRelationFilter
     marketProduction?: MarketProductionListRelationFilter
   }
@@ -35404,9 +38092,13 @@ export namespace Prisma {
     psaProduction?: SortOrderInput | SortOrder
     psaPriceTable?: SortOrderInput | SortOrder
     psaPrice?: SortOrderInput | SortOrder
+    psaConsumptionTable?: SortOrderInput | SortOrder
+    psaConsumption?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     plantings?: PlantingOrderByRelationAggregateInput
     products?: ProductOrderByRelationAggregateInput
+    consumption?: MarketConsumptionOrderByRelationAggregateInput
+    forecasts?: CropForecastOrderByRelationAggregateInput
     marketPrices?: MarketPriceOrderByRelationAggregateInput
     marketProduction?: MarketProductionOrderByRelationAggregateInput
   }
@@ -35427,9 +38119,13 @@ export namespace Prisma {
     psaProduction?: StringNullableFilter<"CropType"> | string | null
     psaPriceTable?: StringNullableFilter<"CropType"> | string | null
     psaPrice?: StringNullableFilter<"CropType"> | string | null
+    psaConsumptionTable?: StringNullableFilter<"CropType"> | string | null
+    psaConsumption?: StringNullableFilter<"CropType"> | string | null
     createdAt?: DateTimeFilter<"CropType"> | Date | string
     plantings?: PlantingListRelationFilter
     products?: ProductListRelationFilter
+    consumption?: MarketConsumptionListRelationFilter
+    forecasts?: CropForecastListRelationFilter
     marketPrices?: MarketPriceListRelationFilter
     marketProduction?: MarketProductionListRelationFilter
   }, "id" | "name">
@@ -35447,6 +38143,8 @@ export namespace Prisma {
     psaProduction?: SortOrderInput | SortOrder
     psaPriceTable?: SortOrderInput | SortOrder
     psaPrice?: SortOrderInput | SortOrder
+    psaConsumptionTable?: SortOrderInput | SortOrder
+    psaConsumption?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: CropTypeCountOrderByAggregateInput
     _avg?: CropTypeAvgOrderByAggregateInput
@@ -35471,6 +38169,8 @@ export namespace Prisma {
     psaProduction?: StringNullableWithAggregatesFilter<"CropType"> | string | null
     psaPriceTable?: StringNullableWithAggregatesFilter<"CropType"> | string | null
     psaPrice?: StringNullableWithAggregatesFilter<"CropType"> | string | null
+    psaConsumptionTable?: StringNullableWithAggregatesFilter<"CropType"> | string | null
+    psaConsumption?: StringNullableWithAggregatesFilter<"CropType"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"CropType"> | Date | string
   }
 
@@ -36787,6 +39487,172 @@ export namespace Prisma {
     fetchedAt?: DateTimeWithAggregatesFilter<"MarketProduction"> | Date | string
   }
 
+  export type MarketConsumptionWhereInput = {
+    AND?: MarketConsumptionWhereInput | MarketConsumptionWhereInput[]
+    OR?: MarketConsumptionWhereInput[]
+    NOT?: MarketConsumptionWhereInput | MarketConsumptionWhereInput[]
+    id?: IntFilter<"MarketConsumption"> | number
+    cropTypeId?: IntFilter<"MarketConsumption"> | number
+    year?: IntFilter<"MarketConsumption"> | number
+    perCapitaKg?: FloatFilter<"MarketConsumption"> | number
+    netFoodTonnes?: FloatNullableFilter<"MarketConsumption"> | number | null
+    fetchedAt?: DateTimeFilter<"MarketConsumption"> | Date | string
+    cropType?: XOR<CropTypeScalarRelationFilter, CropTypeWhereInput>
+  }
+
+  export type MarketConsumptionOrderByWithRelationInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    year?: SortOrder
+    perCapitaKg?: SortOrder
+    netFoodTonnes?: SortOrderInput | SortOrder
+    fetchedAt?: SortOrder
+    cropType?: CropTypeOrderByWithRelationInput
+  }
+
+  export type MarketConsumptionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    cropTypeId_year?: MarketConsumptionCropTypeIdYearCompoundUniqueInput
+    AND?: MarketConsumptionWhereInput | MarketConsumptionWhereInput[]
+    OR?: MarketConsumptionWhereInput[]
+    NOT?: MarketConsumptionWhereInput | MarketConsumptionWhereInput[]
+    cropTypeId?: IntFilter<"MarketConsumption"> | number
+    year?: IntFilter<"MarketConsumption"> | number
+    perCapitaKg?: FloatFilter<"MarketConsumption"> | number
+    netFoodTonnes?: FloatNullableFilter<"MarketConsumption"> | number | null
+    fetchedAt?: DateTimeFilter<"MarketConsumption"> | Date | string
+    cropType?: XOR<CropTypeScalarRelationFilter, CropTypeWhereInput>
+  }, "id" | "cropTypeId_year">
+
+  export type MarketConsumptionOrderByWithAggregationInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    year?: SortOrder
+    perCapitaKg?: SortOrder
+    netFoodTonnes?: SortOrderInput | SortOrder
+    fetchedAt?: SortOrder
+    _count?: MarketConsumptionCountOrderByAggregateInput
+    _avg?: MarketConsumptionAvgOrderByAggregateInput
+    _max?: MarketConsumptionMaxOrderByAggregateInput
+    _min?: MarketConsumptionMinOrderByAggregateInput
+    _sum?: MarketConsumptionSumOrderByAggregateInput
+  }
+
+  export type MarketConsumptionScalarWhereWithAggregatesInput = {
+    AND?: MarketConsumptionScalarWhereWithAggregatesInput | MarketConsumptionScalarWhereWithAggregatesInput[]
+    OR?: MarketConsumptionScalarWhereWithAggregatesInput[]
+    NOT?: MarketConsumptionScalarWhereWithAggregatesInput | MarketConsumptionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"MarketConsumption"> | number
+    cropTypeId?: IntWithAggregatesFilter<"MarketConsumption"> | number
+    year?: IntWithAggregatesFilter<"MarketConsumption"> | number
+    perCapitaKg?: FloatWithAggregatesFilter<"MarketConsumption"> | number
+    netFoodTonnes?: FloatNullableWithAggregatesFilter<"MarketConsumption"> | number | null
+    fetchedAt?: DateTimeWithAggregatesFilter<"MarketConsumption"> | Date | string
+  }
+
+  export type CropForecastWhereInput = {
+    AND?: CropForecastWhereInput | CropForecastWhereInput[]
+    OR?: CropForecastWhereInput[]
+    NOT?: CropForecastWhereInput | CropForecastWhereInput[]
+    id?: IntFilter<"CropForecast"> | number
+    cropTypeId?: IntFilter<"CropForecast"> | number
+    series?: StringFilter<"CropForecast"> | string
+    area?: StringFilter<"CropForecast"> | string
+    method?: StringFilter<"CropForecast"> | string
+    mape?: FloatFilter<"CropForecast"> | number
+    mapeHoltWinters?: FloatFilter<"CropForecast"> | number
+    mapeNaive?: FloatFilter<"CropForecast"> | number
+    params?: JsonNullableFilter<"CropForecast">
+    lastYear?: IntFilter<"CropForecast"> | number
+    lastPeriod?: IntFilter<"CropForecast"> | number
+    observations?: IntFilter<"CropForecast"> | number
+    points?: JsonFilter<"CropForecast">
+    computedAt?: DateTimeFilter<"CropForecast"> | Date | string
+    cropType?: XOR<CropTypeScalarRelationFilter, CropTypeWhereInput>
+  }
+
+  export type CropForecastOrderByWithRelationInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    series?: SortOrder
+    area?: SortOrder
+    method?: SortOrder
+    mape?: SortOrder
+    mapeHoltWinters?: SortOrder
+    mapeNaive?: SortOrder
+    params?: SortOrderInput | SortOrder
+    lastYear?: SortOrder
+    lastPeriod?: SortOrder
+    observations?: SortOrder
+    points?: SortOrder
+    computedAt?: SortOrder
+    cropType?: CropTypeOrderByWithRelationInput
+  }
+
+  export type CropForecastWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    cropTypeId_series?: CropForecastCropTypeIdSeriesCompoundUniqueInput
+    AND?: CropForecastWhereInput | CropForecastWhereInput[]
+    OR?: CropForecastWhereInput[]
+    NOT?: CropForecastWhereInput | CropForecastWhereInput[]
+    cropTypeId?: IntFilter<"CropForecast"> | number
+    series?: StringFilter<"CropForecast"> | string
+    area?: StringFilter<"CropForecast"> | string
+    method?: StringFilter<"CropForecast"> | string
+    mape?: FloatFilter<"CropForecast"> | number
+    mapeHoltWinters?: FloatFilter<"CropForecast"> | number
+    mapeNaive?: FloatFilter<"CropForecast"> | number
+    params?: JsonNullableFilter<"CropForecast">
+    lastYear?: IntFilter<"CropForecast"> | number
+    lastPeriod?: IntFilter<"CropForecast"> | number
+    observations?: IntFilter<"CropForecast"> | number
+    points?: JsonFilter<"CropForecast">
+    computedAt?: DateTimeFilter<"CropForecast"> | Date | string
+    cropType?: XOR<CropTypeScalarRelationFilter, CropTypeWhereInput>
+  }, "id" | "cropTypeId_series">
+
+  export type CropForecastOrderByWithAggregationInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    series?: SortOrder
+    area?: SortOrder
+    method?: SortOrder
+    mape?: SortOrder
+    mapeHoltWinters?: SortOrder
+    mapeNaive?: SortOrder
+    params?: SortOrderInput | SortOrder
+    lastYear?: SortOrder
+    lastPeriod?: SortOrder
+    observations?: SortOrder
+    points?: SortOrder
+    computedAt?: SortOrder
+    _count?: CropForecastCountOrderByAggregateInput
+    _avg?: CropForecastAvgOrderByAggregateInput
+    _max?: CropForecastMaxOrderByAggregateInput
+    _min?: CropForecastMinOrderByAggregateInput
+    _sum?: CropForecastSumOrderByAggregateInput
+  }
+
+  export type CropForecastScalarWhereWithAggregatesInput = {
+    AND?: CropForecastScalarWhereWithAggregatesInput | CropForecastScalarWhereWithAggregatesInput[]
+    OR?: CropForecastScalarWhereWithAggregatesInput[]
+    NOT?: CropForecastScalarWhereWithAggregatesInput | CropForecastScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"CropForecast"> | number
+    cropTypeId?: IntWithAggregatesFilter<"CropForecast"> | number
+    series?: StringWithAggregatesFilter<"CropForecast"> | string
+    area?: StringWithAggregatesFilter<"CropForecast"> | string
+    method?: StringWithAggregatesFilter<"CropForecast"> | string
+    mape?: FloatWithAggregatesFilter<"CropForecast"> | number
+    mapeHoltWinters?: FloatWithAggregatesFilter<"CropForecast"> | number
+    mapeNaive?: FloatWithAggregatesFilter<"CropForecast"> | number
+    params?: JsonNullableWithAggregatesFilter<"CropForecast">
+    lastYear?: IntWithAggregatesFilter<"CropForecast"> | number
+    lastPeriod?: IntWithAggregatesFilter<"CropForecast"> | number
+    observations?: IntWithAggregatesFilter<"CropForecast"> | number
+    points?: JsonWithAggregatesFilter<"CropForecast">
+    computedAt?: DateTimeWithAggregatesFilter<"CropForecast"> | Date | string
+  }
+
   export type UserCreateInput = {
     name: string
     email: string
@@ -37530,9 +40396,13 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingCreateNestedManyWithoutCropTypeInput
     products?: ProductCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionCreateNestedManyWithoutCropTypeInput
   }
@@ -37550,9 +40420,13 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingUncheckedCreateNestedManyWithoutCropTypeInput
     products?: ProductUncheckedCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionUncheckedCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastUncheckedCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceUncheckedCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionUncheckedCreateNestedManyWithoutCropTypeInput
   }
@@ -37569,9 +40443,13 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUpdateManyWithoutCropTypeNestedInput
     products?: ProductUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUpdateManyWithoutCropTypeNestedInput
   }
@@ -37589,9 +40467,13 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUncheckedUpdateManyWithoutCropTypeNestedInput
     products?: ProductUncheckedUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUncheckedUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUncheckedUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUncheckedUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUncheckedUpdateManyWithoutCropTypeNestedInput
   }
@@ -37609,6 +40491,8 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
   }
 
@@ -37624,6 +40508,8 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -37640,6 +40526,8 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -38976,6 +41864,180 @@ export namespace Prisma {
     fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MarketConsumptionCreateInput = {
+    year: number
+    perCapitaKg: number
+    netFoodTonnes?: number | null
+    fetchedAt?: Date | string
+    cropType: CropTypeCreateNestedOneWithoutConsumptionInput
+  }
+
+  export type MarketConsumptionUncheckedCreateInput = {
+    id?: number
+    cropTypeId: number
+    year: number
+    perCapitaKg: number
+    netFoodTonnes?: number | null
+    fetchedAt?: Date | string
+  }
+
+  export type MarketConsumptionUpdateInput = {
+    year?: IntFieldUpdateOperationsInput | number
+    perCapitaKg?: FloatFieldUpdateOperationsInput | number
+    netFoodTonnes?: NullableFloatFieldUpdateOperationsInput | number | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cropType?: CropTypeUpdateOneRequiredWithoutConsumptionNestedInput
+  }
+
+  export type MarketConsumptionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cropTypeId?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    perCapitaKg?: FloatFieldUpdateOperationsInput | number
+    netFoodTonnes?: NullableFloatFieldUpdateOperationsInput | number | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketConsumptionCreateManyInput = {
+    id?: number
+    cropTypeId: number
+    year: number
+    perCapitaKg: number
+    netFoodTonnes?: number | null
+    fetchedAt?: Date | string
+  }
+
+  export type MarketConsumptionUpdateManyMutationInput = {
+    year?: IntFieldUpdateOperationsInput | number
+    perCapitaKg?: FloatFieldUpdateOperationsInput | number
+    netFoodTonnes?: NullableFloatFieldUpdateOperationsInput | number | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketConsumptionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cropTypeId?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    perCapitaKg?: FloatFieldUpdateOperationsInput | number
+    netFoodTonnes?: NullableFloatFieldUpdateOperationsInput | number | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CropForecastCreateInput = {
+    series: string
+    area: string
+    method: string
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: JsonNullValueInput | InputJsonValue
+    computedAt?: Date | string
+    cropType: CropTypeCreateNestedOneWithoutForecastsInput
+  }
+
+  export type CropForecastUncheckedCreateInput = {
+    id?: number
+    cropTypeId: number
+    series: string
+    area: string
+    method: string
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: JsonNullValueInput | InputJsonValue
+    computedAt?: Date | string
+  }
+
+  export type CropForecastUpdateInput = {
+    series?: StringFieldUpdateOperationsInput | string
+    area?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    mape?: FloatFieldUpdateOperationsInput | number
+    mapeHoltWinters?: FloatFieldUpdateOperationsInput | number
+    mapeNaive?: FloatFieldUpdateOperationsInput | number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear?: IntFieldUpdateOperationsInput | number
+    lastPeriod?: IntFieldUpdateOperationsInput | number
+    observations?: IntFieldUpdateOperationsInput | number
+    points?: JsonNullValueInput | InputJsonValue
+    computedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cropType?: CropTypeUpdateOneRequiredWithoutForecastsNestedInput
+  }
+
+  export type CropForecastUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cropTypeId?: IntFieldUpdateOperationsInput | number
+    series?: StringFieldUpdateOperationsInput | string
+    area?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    mape?: FloatFieldUpdateOperationsInput | number
+    mapeHoltWinters?: FloatFieldUpdateOperationsInput | number
+    mapeNaive?: FloatFieldUpdateOperationsInput | number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear?: IntFieldUpdateOperationsInput | number
+    lastPeriod?: IntFieldUpdateOperationsInput | number
+    observations?: IntFieldUpdateOperationsInput | number
+    points?: JsonNullValueInput | InputJsonValue
+    computedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CropForecastCreateManyInput = {
+    id?: number
+    cropTypeId: number
+    series: string
+    area: string
+    method: string
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: JsonNullValueInput | InputJsonValue
+    computedAt?: Date | string
+  }
+
+  export type CropForecastUpdateManyMutationInput = {
+    series?: StringFieldUpdateOperationsInput | string
+    area?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    mape?: FloatFieldUpdateOperationsInput | number
+    mapeHoltWinters?: FloatFieldUpdateOperationsInput | number
+    mapeNaive?: FloatFieldUpdateOperationsInput | number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear?: IntFieldUpdateOperationsInput | number
+    lastPeriod?: IntFieldUpdateOperationsInput | number
+    observations?: IntFieldUpdateOperationsInput | number
+    points?: JsonNullValueInput | InputJsonValue
+    computedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CropForecastUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cropTypeId?: IntFieldUpdateOperationsInput | number
+    series?: StringFieldUpdateOperationsInput | string
+    area?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    mape?: FloatFieldUpdateOperationsInput | number
+    mapeHoltWinters?: FloatFieldUpdateOperationsInput | number
+    mapeNaive?: FloatFieldUpdateOperationsInput | number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear?: IntFieldUpdateOperationsInput | number
+    lastPeriod?: IntFieldUpdateOperationsInput | number
+    observations?: IntFieldUpdateOperationsInput | number
+    points?: JsonNullValueInput | InputJsonValue
+    computedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -39828,6 +42890,18 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type MarketConsumptionListRelationFilter = {
+    every?: MarketConsumptionWhereInput
+    some?: MarketConsumptionWhereInput
+    none?: MarketConsumptionWhereInput
+  }
+
+  export type CropForecastListRelationFilter = {
+    every?: CropForecastWhereInput
+    some?: CropForecastWhereInput
+    none?: CropForecastWhereInput
+  }
+
   export type MarketPriceListRelationFilter = {
     every?: MarketPriceWhereInput
     some?: MarketPriceWhereInput
@@ -39838,6 +42912,14 @@ export namespace Prisma {
     every?: MarketProductionWhereInput
     some?: MarketProductionWhereInput
     none?: MarketProductionWhereInput
+  }
+
+  export type MarketConsumptionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CropForecastOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type MarketPriceOrderByRelationAggregateInput = {
@@ -39861,6 +42943,8 @@ export namespace Prisma {
     psaProduction?: SortOrder
     psaPriceTable?: SortOrder
     psaPrice?: SortOrder
+    psaConsumptionTable?: SortOrder
+    psaConsumption?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -39882,6 +42966,8 @@ export namespace Prisma {
     psaProduction?: SortOrder
     psaPriceTable?: SortOrder
     psaPrice?: SortOrder
+    psaConsumptionTable?: SortOrder
+    psaConsumption?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -39896,6 +42982,8 @@ export namespace Prisma {
     psaProduction?: SortOrder
     psaPriceTable?: SortOrder
     psaPrice?: SortOrder
+    psaConsumptionTable?: SortOrder
+    psaConsumption?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -40832,6 +43920,177 @@ export namespace Prisma {
     year?: SortOrder
     quarter?: SortOrder
     tonnes?: SortOrder
+  }
+
+  export type MarketConsumptionCropTypeIdYearCompoundUniqueInput = {
+    cropTypeId: number
+    year: number
+  }
+
+  export type MarketConsumptionCountOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    year?: SortOrder
+    perCapitaKg?: SortOrder
+    netFoodTonnes?: SortOrder
+    fetchedAt?: SortOrder
+  }
+
+  export type MarketConsumptionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    year?: SortOrder
+    perCapitaKg?: SortOrder
+    netFoodTonnes?: SortOrder
+  }
+
+  export type MarketConsumptionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    year?: SortOrder
+    perCapitaKg?: SortOrder
+    netFoodTonnes?: SortOrder
+    fetchedAt?: SortOrder
+  }
+
+  export type MarketConsumptionMinOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    year?: SortOrder
+    perCapitaKg?: SortOrder
+    netFoodTonnes?: SortOrder
+    fetchedAt?: SortOrder
+  }
+
+  export type MarketConsumptionSumOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    year?: SortOrder
+    perCapitaKg?: SortOrder
+    netFoodTonnes?: SortOrder
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type CropForecastCropTypeIdSeriesCompoundUniqueInput = {
+    cropTypeId: number
+    series: string
+  }
+
+  export type CropForecastCountOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    series?: SortOrder
+    area?: SortOrder
+    method?: SortOrder
+    mape?: SortOrder
+    mapeHoltWinters?: SortOrder
+    mapeNaive?: SortOrder
+    params?: SortOrder
+    lastYear?: SortOrder
+    lastPeriod?: SortOrder
+    observations?: SortOrder
+    points?: SortOrder
+    computedAt?: SortOrder
+  }
+
+  export type CropForecastAvgOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    mape?: SortOrder
+    mapeHoltWinters?: SortOrder
+    mapeNaive?: SortOrder
+    lastYear?: SortOrder
+    lastPeriod?: SortOrder
+    observations?: SortOrder
+  }
+
+  export type CropForecastMaxOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    series?: SortOrder
+    area?: SortOrder
+    method?: SortOrder
+    mape?: SortOrder
+    mapeHoltWinters?: SortOrder
+    mapeNaive?: SortOrder
+    lastYear?: SortOrder
+    lastPeriod?: SortOrder
+    observations?: SortOrder
+    computedAt?: SortOrder
+  }
+
+  export type CropForecastMinOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    series?: SortOrder
+    area?: SortOrder
+    method?: SortOrder
+    mape?: SortOrder
+    mapeHoltWinters?: SortOrder
+    mapeNaive?: SortOrder
+    lastYear?: SortOrder
+    lastPeriod?: SortOrder
+    observations?: SortOrder
+    computedAt?: SortOrder
+  }
+
+  export type CropForecastSumOrderByAggregateInput = {
+    id?: SortOrder
+    cropTypeId?: SortOrder
+    mape?: SortOrder
+    mapeHoltWinters?: SortOrder
+    mapeNaive?: SortOrder
+    lastYear?: SortOrder
+    lastPeriod?: SortOrder
+    observations?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type ProductCreateNestedManyWithoutFarmerInput = {
@@ -41873,6 +45132,20 @@ export namespace Prisma {
     connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
   }
 
+  export type MarketConsumptionCreateNestedManyWithoutCropTypeInput = {
+    create?: XOR<MarketConsumptionCreateWithoutCropTypeInput, MarketConsumptionUncheckedCreateWithoutCropTypeInput> | MarketConsumptionCreateWithoutCropTypeInput[] | MarketConsumptionUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: MarketConsumptionCreateOrConnectWithoutCropTypeInput | MarketConsumptionCreateOrConnectWithoutCropTypeInput[]
+    createMany?: MarketConsumptionCreateManyCropTypeInputEnvelope
+    connect?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+  }
+
+  export type CropForecastCreateNestedManyWithoutCropTypeInput = {
+    create?: XOR<CropForecastCreateWithoutCropTypeInput, CropForecastUncheckedCreateWithoutCropTypeInput> | CropForecastCreateWithoutCropTypeInput[] | CropForecastUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: CropForecastCreateOrConnectWithoutCropTypeInput | CropForecastCreateOrConnectWithoutCropTypeInput[]
+    createMany?: CropForecastCreateManyCropTypeInputEnvelope
+    connect?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+  }
+
   export type MarketPriceCreateNestedManyWithoutCropTypeInput = {
     create?: XOR<MarketPriceCreateWithoutCropTypeInput, MarketPriceUncheckedCreateWithoutCropTypeInput> | MarketPriceCreateWithoutCropTypeInput[] | MarketPriceUncheckedCreateWithoutCropTypeInput[]
     connectOrCreate?: MarketPriceCreateOrConnectWithoutCropTypeInput | MarketPriceCreateOrConnectWithoutCropTypeInput[]
@@ -41899,6 +45172,20 @@ export namespace Prisma {
     connectOrCreate?: ProductCreateOrConnectWithoutCropTypeInput | ProductCreateOrConnectWithoutCropTypeInput[]
     createMany?: ProductCreateManyCropTypeInputEnvelope
     connect?: ProductWhereUniqueInput | ProductWhereUniqueInput[]
+  }
+
+  export type MarketConsumptionUncheckedCreateNestedManyWithoutCropTypeInput = {
+    create?: XOR<MarketConsumptionCreateWithoutCropTypeInput, MarketConsumptionUncheckedCreateWithoutCropTypeInput> | MarketConsumptionCreateWithoutCropTypeInput[] | MarketConsumptionUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: MarketConsumptionCreateOrConnectWithoutCropTypeInput | MarketConsumptionCreateOrConnectWithoutCropTypeInput[]
+    createMany?: MarketConsumptionCreateManyCropTypeInputEnvelope
+    connect?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+  }
+
+  export type CropForecastUncheckedCreateNestedManyWithoutCropTypeInput = {
+    create?: XOR<CropForecastCreateWithoutCropTypeInput, CropForecastUncheckedCreateWithoutCropTypeInput> | CropForecastCreateWithoutCropTypeInput[] | CropForecastUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: CropForecastCreateOrConnectWithoutCropTypeInput | CropForecastCreateOrConnectWithoutCropTypeInput[]
+    createMany?: CropForecastCreateManyCropTypeInputEnvelope
+    connect?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
   }
 
   export type MarketPriceUncheckedCreateNestedManyWithoutCropTypeInput = {
@@ -41951,6 +45238,34 @@ export namespace Prisma {
     update?: ProductUpdateWithWhereUniqueWithoutCropTypeInput | ProductUpdateWithWhereUniqueWithoutCropTypeInput[]
     updateMany?: ProductUpdateManyWithWhereWithoutCropTypeInput | ProductUpdateManyWithWhereWithoutCropTypeInput[]
     deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
+  }
+
+  export type MarketConsumptionUpdateManyWithoutCropTypeNestedInput = {
+    create?: XOR<MarketConsumptionCreateWithoutCropTypeInput, MarketConsumptionUncheckedCreateWithoutCropTypeInput> | MarketConsumptionCreateWithoutCropTypeInput[] | MarketConsumptionUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: MarketConsumptionCreateOrConnectWithoutCropTypeInput | MarketConsumptionCreateOrConnectWithoutCropTypeInput[]
+    upsert?: MarketConsumptionUpsertWithWhereUniqueWithoutCropTypeInput | MarketConsumptionUpsertWithWhereUniqueWithoutCropTypeInput[]
+    createMany?: MarketConsumptionCreateManyCropTypeInputEnvelope
+    set?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    disconnect?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    delete?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    connect?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    update?: MarketConsumptionUpdateWithWhereUniqueWithoutCropTypeInput | MarketConsumptionUpdateWithWhereUniqueWithoutCropTypeInput[]
+    updateMany?: MarketConsumptionUpdateManyWithWhereWithoutCropTypeInput | MarketConsumptionUpdateManyWithWhereWithoutCropTypeInput[]
+    deleteMany?: MarketConsumptionScalarWhereInput | MarketConsumptionScalarWhereInput[]
+  }
+
+  export type CropForecastUpdateManyWithoutCropTypeNestedInput = {
+    create?: XOR<CropForecastCreateWithoutCropTypeInput, CropForecastUncheckedCreateWithoutCropTypeInput> | CropForecastCreateWithoutCropTypeInput[] | CropForecastUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: CropForecastCreateOrConnectWithoutCropTypeInput | CropForecastCreateOrConnectWithoutCropTypeInput[]
+    upsert?: CropForecastUpsertWithWhereUniqueWithoutCropTypeInput | CropForecastUpsertWithWhereUniqueWithoutCropTypeInput[]
+    createMany?: CropForecastCreateManyCropTypeInputEnvelope
+    set?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    disconnect?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    delete?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    connect?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    update?: CropForecastUpdateWithWhereUniqueWithoutCropTypeInput | CropForecastUpdateWithWhereUniqueWithoutCropTypeInput[]
+    updateMany?: CropForecastUpdateManyWithWhereWithoutCropTypeInput | CropForecastUpdateManyWithWhereWithoutCropTypeInput[]
+    deleteMany?: CropForecastScalarWhereInput | CropForecastScalarWhereInput[]
   }
 
   export type MarketPriceUpdateManyWithoutCropTypeNestedInput = {
@@ -42007,6 +45322,34 @@ export namespace Prisma {
     update?: ProductUpdateWithWhereUniqueWithoutCropTypeInput | ProductUpdateWithWhereUniqueWithoutCropTypeInput[]
     updateMany?: ProductUpdateManyWithWhereWithoutCropTypeInput | ProductUpdateManyWithWhereWithoutCropTypeInput[]
     deleteMany?: ProductScalarWhereInput | ProductScalarWhereInput[]
+  }
+
+  export type MarketConsumptionUncheckedUpdateManyWithoutCropTypeNestedInput = {
+    create?: XOR<MarketConsumptionCreateWithoutCropTypeInput, MarketConsumptionUncheckedCreateWithoutCropTypeInput> | MarketConsumptionCreateWithoutCropTypeInput[] | MarketConsumptionUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: MarketConsumptionCreateOrConnectWithoutCropTypeInput | MarketConsumptionCreateOrConnectWithoutCropTypeInput[]
+    upsert?: MarketConsumptionUpsertWithWhereUniqueWithoutCropTypeInput | MarketConsumptionUpsertWithWhereUniqueWithoutCropTypeInput[]
+    createMany?: MarketConsumptionCreateManyCropTypeInputEnvelope
+    set?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    disconnect?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    delete?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    connect?: MarketConsumptionWhereUniqueInput | MarketConsumptionWhereUniqueInput[]
+    update?: MarketConsumptionUpdateWithWhereUniqueWithoutCropTypeInput | MarketConsumptionUpdateWithWhereUniqueWithoutCropTypeInput[]
+    updateMany?: MarketConsumptionUpdateManyWithWhereWithoutCropTypeInput | MarketConsumptionUpdateManyWithWhereWithoutCropTypeInput[]
+    deleteMany?: MarketConsumptionScalarWhereInput | MarketConsumptionScalarWhereInput[]
+  }
+
+  export type CropForecastUncheckedUpdateManyWithoutCropTypeNestedInput = {
+    create?: XOR<CropForecastCreateWithoutCropTypeInput, CropForecastUncheckedCreateWithoutCropTypeInput> | CropForecastCreateWithoutCropTypeInput[] | CropForecastUncheckedCreateWithoutCropTypeInput[]
+    connectOrCreate?: CropForecastCreateOrConnectWithoutCropTypeInput | CropForecastCreateOrConnectWithoutCropTypeInput[]
+    upsert?: CropForecastUpsertWithWhereUniqueWithoutCropTypeInput | CropForecastUpsertWithWhereUniqueWithoutCropTypeInput[]
+    createMany?: CropForecastCreateManyCropTypeInputEnvelope
+    set?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    disconnect?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    delete?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    connect?: CropForecastWhereUniqueInput | CropForecastWhereUniqueInput[]
+    update?: CropForecastUpdateWithWhereUniqueWithoutCropTypeInput | CropForecastUpdateWithWhereUniqueWithoutCropTypeInput[]
+    updateMany?: CropForecastUpdateManyWithWhereWithoutCropTypeInput | CropForecastUpdateManyWithWhereWithoutCropTypeInput[]
+    deleteMany?: CropForecastScalarWhereInput | CropForecastScalarWhereInput[]
   }
 
   export type MarketPriceUncheckedUpdateManyWithoutCropTypeNestedInput = {
@@ -42460,6 +45803,34 @@ export namespace Prisma {
     update?: XOR<XOR<CropTypeUpdateToOneWithWhereWithoutMarketProductionInput, CropTypeUpdateWithoutMarketProductionInput>, CropTypeUncheckedUpdateWithoutMarketProductionInput>
   }
 
+  export type CropTypeCreateNestedOneWithoutConsumptionInput = {
+    create?: XOR<CropTypeCreateWithoutConsumptionInput, CropTypeUncheckedCreateWithoutConsumptionInput>
+    connectOrCreate?: CropTypeCreateOrConnectWithoutConsumptionInput
+    connect?: CropTypeWhereUniqueInput
+  }
+
+  export type CropTypeUpdateOneRequiredWithoutConsumptionNestedInput = {
+    create?: XOR<CropTypeCreateWithoutConsumptionInput, CropTypeUncheckedCreateWithoutConsumptionInput>
+    connectOrCreate?: CropTypeCreateOrConnectWithoutConsumptionInput
+    upsert?: CropTypeUpsertWithoutConsumptionInput
+    connect?: CropTypeWhereUniqueInput
+    update?: XOR<XOR<CropTypeUpdateToOneWithWhereWithoutConsumptionInput, CropTypeUpdateWithoutConsumptionInput>, CropTypeUncheckedUpdateWithoutConsumptionInput>
+  }
+
+  export type CropTypeCreateNestedOneWithoutForecastsInput = {
+    create?: XOR<CropTypeCreateWithoutForecastsInput, CropTypeUncheckedCreateWithoutForecastsInput>
+    connectOrCreate?: CropTypeCreateOrConnectWithoutForecastsInput
+    connect?: CropTypeWhereUniqueInput
+  }
+
+  export type CropTypeUpdateOneRequiredWithoutForecastsNestedInput = {
+    create?: XOR<CropTypeCreateWithoutForecastsInput, CropTypeUncheckedCreateWithoutForecastsInput>
+    connectOrCreate?: CropTypeCreateOrConnectWithoutForecastsInput
+    upsert?: CropTypeUpsertWithoutForecastsInput
+    connect?: CropTypeWhereUniqueInput
+    update?: XOR<XOR<CropTypeUpdateToOneWithWhereWithoutForecastsInput, CropTypeUpdateWithoutForecastsInput>, CropTypeUncheckedUpdateWithoutForecastsInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -42754,6 +46125,29 @@ export namespace Prisma {
     | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
 
   export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
     equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
     path?: string[]
     mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
@@ -44737,8 +48131,12 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionCreateNestedManyWithoutCropTypeInput
   }
@@ -44756,8 +48154,12 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingUncheckedCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionUncheckedCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastUncheckedCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceUncheckedCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionUncheckedCreateNestedManyWithoutCropTypeInput
   }
@@ -45036,8 +48438,12 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUpdateManyWithoutCropTypeNestedInput
   }
@@ -45055,8 +48461,12 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUncheckedUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUncheckedUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUncheckedUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUncheckedUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUncheckedUpdateManyWithoutCropTypeNestedInput
   }
@@ -45240,6 +48650,72 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MarketConsumptionCreateWithoutCropTypeInput = {
+    year: number
+    perCapitaKg: number
+    netFoodTonnes?: number | null
+    fetchedAt?: Date | string
+  }
+
+  export type MarketConsumptionUncheckedCreateWithoutCropTypeInput = {
+    id?: number
+    year: number
+    perCapitaKg: number
+    netFoodTonnes?: number | null
+    fetchedAt?: Date | string
+  }
+
+  export type MarketConsumptionCreateOrConnectWithoutCropTypeInput = {
+    where: MarketConsumptionWhereUniqueInput
+    create: XOR<MarketConsumptionCreateWithoutCropTypeInput, MarketConsumptionUncheckedCreateWithoutCropTypeInput>
+  }
+
+  export type MarketConsumptionCreateManyCropTypeInputEnvelope = {
+    data: MarketConsumptionCreateManyCropTypeInput | MarketConsumptionCreateManyCropTypeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CropForecastCreateWithoutCropTypeInput = {
+    series: string
+    area: string
+    method: string
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: JsonNullValueInput | InputJsonValue
+    computedAt?: Date | string
+  }
+
+  export type CropForecastUncheckedCreateWithoutCropTypeInput = {
+    id?: number
+    series: string
+    area: string
+    method: string
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: JsonNullValueInput | InputJsonValue
+    computedAt?: Date | string
+  }
+
+  export type CropForecastCreateOrConnectWithoutCropTypeInput = {
+    where: CropForecastWhereUniqueInput
+    create: XOR<CropForecastCreateWithoutCropTypeInput, CropForecastUncheckedCreateWithoutCropTypeInput>
+  }
+
+  export type CropForecastCreateManyCropTypeInputEnvelope = {
+    data: CropForecastCreateManyCropTypeInput | CropForecastCreateManyCropTypeInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MarketPriceCreateWithoutCropTypeInput = {
     area: string
     year: number
@@ -45324,6 +48800,70 @@ export namespace Prisma {
   export type ProductUpdateManyWithWhereWithoutCropTypeInput = {
     where: ProductScalarWhereInput
     data: XOR<ProductUpdateManyMutationInput, ProductUncheckedUpdateManyWithoutCropTypeInput>
+  }
+
+  export type MarketConsumptionUpsertWithWhereUniqueWithoutCropTypeInput = {
+    where: MarketConsumptionWhereUniqueInput
+    update: XOR<MarketConsumptionUpdateWithoutCropTypeInput, MarketConsumptionUncheckedUpdateWithoutCropTypeInput>
+    create: XOR<MarketConsumptionCreateWithoutCropTypeInput, MarketConsumptionUncheckedCreateWithoutCropTypeInput>
+  }
+
+  export type MarketConsumptionUpdateWithWhereUniqueWithoutCropTypeInput = {
+    where: MarketConsumptionWhereUniqueInput
+    data: XOR<MarketConsumptionUpdateWithoutCropTypeInput, MarketConsumptionUncheckedUpdateWithoutCropTypeInput>
+  }
+
+  export type MarketConsumptionUpdateManyWithWhereWithoutCropTypeInput = {
+    where: MarketConsumptionScalarWhereInput
+    data: XOR<MarketConsumptionUpdateManyMutationInput, MarketConsumptionUncheckedUpdateManyWithoutCropTypeInput>
+  }
+
+  export type MarketConsumptionScalarWhereInput = {
+    AND?: MarketConsumptionScalarWhereInput | MarketConsumptionScalarWhereInput[]
+    OR?: MarketConsumptionScalarWhereInput[]
+    NOT?: MarketConsumptionScalarWhereInput | MarketConsumptionScalarWhereInput[]
+    id?: IntFilter<"MarketConsumption"> | number
+    cropTypeId?: IntFilter<"MarketConsumption"> | number
+    year?: IntFilter<"MarketConsumption"> | number
+    perCapitaKg?: FloatFilter<"MarketConsumption"> | number
+    netFoodTonnes?: FloatNullableFilter<"MarketConsumption"> | number | null
+    fetchedAt?: DateTimeFilter<"MarketConsumption"> | Date | string
+  }
+
+  export type CropForecastUpsertWithWhereUniqueWithoutCropTypeInput = {
+    where: CropForecastWhereUniqueInput
+    update: XOR<CropForecastUpdateWithoutCropTypeInput, CropForecastUncheckedUpdateWithoutCropTypeInput>
+    create: XOR<CropForecastCreateWithoutCropTypeInput, CropForecastUncheckedCreateWithoutCropTypeInput>
+  }
+
+  export type CropForecastUpdateWithWhereUniqueWithoutCropTypeInput = {
+    where: CropForecastWhereUniqueInput
+    data: XOR<CropForecastUpdateWithoutCropTypeInput, CropForecastUncheckedUpdateWithoutCropTypeInput>
+  }
+
+  export type CropForecastUpdateManyWithWhereWithoutCropTypeInput = {
+    where: CropForecastScalarWhereInput
+    data: XOR<CropForecastUpdateManyMutationInput, CropForecastUncheckedUpdateManyWithoutCropTypeInput>
+  }
+
+  export type CropForecastScalarWhereInput = {
+    AND?: CropForecastScalarWhereInput | CropForecastScalarWhereInput[]
+    OR?: CropForecastScalarWhereInput[]
+    NOT?: CropForecastScalarWhereInput | CropForecastScalarWhereInput[]
+    id?: IntFilter<"CropForecast"> | number
+    cropTypeId?: IntFilter<"CropForecast"> | number
+    series?: StringFilter<"CropForecast"> | string
+    area?: StringFilter<"CropForecast"> | string
+    method?: StringFilter<"CropForecast"> | string
+    mape?: FloatFilter<"CropForecast"> | number
+    mapeHoltWinters?: FloatFilter<"CropForecast"> | number
+    mapeNaive?: FloatFilter<"CropForecast"> | number
+    params?: JsonNullableFilter<"CropForecast">
+    lastYear?: IntFilter<"CropForecast"> | number
+    lastPeriod?: IntFilter<"CropForecast"> | number
+    observations?: IntFilter<"CropForecast"> | number
+    points?: JsonFilter<"CropForecast">
+    computedAt?: DateTimeFilter<"CropForecast"> | Date | string
   }
 
   export type MarketPriceUpsertWithWhereUniqueWithoutCropTypeInput = {
@@ -45492,8 +49032,12 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     products?: ProductCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionCreateNestedManyWithoutCropTypeInput
   }
@@ -45511,8 +49055,12 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     products?: ProductUncheckedCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionUncheckedCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastUncheckedCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceUncheckedCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionUncheckedCreateNestedManyWithoutCropTypeInput
   }
@@ -45728,8 +49276,12 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUpdateManyWithoutCropTypeNestedInput
   }
@@ -45747,8 +49299,12 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductUncheckedUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUncheckedUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUncheckedUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUncheckedUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUncheckedUpdateManyWithoutCropTypeNestedInput
   }
@@ -48395,9 +51951,13 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingCreateNestedManyWithoutCropTypeInput
     products?: ProductCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionCreateNestedManyWithoutCropTypeInput
   }
 
@@ -48414,9 +51974,13 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingUncheckedCreateNestedManyWithoutCropTypeInput
     products?: ProductUncheckedCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionUncheckedCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastUncheckedCreateNestedManyWithoutCropTypeInput
     marketProduction?: MarketProductionUncheckedCreateNestedManyWithoutCropTypeInput
   }
 
@@ -48448,9 +52012,13 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUpdateManyWithoutCropTypeNestedInput
     products?: ProductUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUpdateManyWithoutCropTypeNestedInput
   }
 
@@ -48467,9 +52035,13 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUncheckedUpdateManyWithoutCropTypeNestedInput
     products?: ProductUncheckedUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUncheckedUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUncheckedUpdateManyWithoutCropTypeNestedInput
     marketProduction?: MarketProductionUncheckedUpdateManyWithoutCropTypeNestedInput
   }
 
@@ -48485,9 +52057,13 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingCreateNestedManyWithoutCropTypeInput
     products?: ProductCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceCreateNestedManyWithoutCropTypeInput
   }
 
@@ -48504,9 +52080,13 @@ export namespace Prisma {
     psaProduction?: string | null
     psaPriceTable?: string | null
     psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
     createdAt?: Date | string
     plantings?: PlantingUncheckedCreateNestedManyWithoutCropTypeInput
     products?: ProductUncheckedCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionUncheckedCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastUncheckedCreateNestedManyWithoutCropTypeInput
     marketPrices?: MarketPriceUncheckedCreateNestedManyWithoutCropTypeInput
   }
 
@@ -48538,9 +52118,13 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUpdateManyWithoutCropTypeNestedInput
     products?: ProductUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUpdateManyWithoutCropTypeNestedInput
   }
 
@@ -48557,10 +52141,226 @@ export namespace Prisma {
     psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
     psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
     psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantings?: PlantingUncheckedUpdateManyWithoutCropTypeNestedInput
     products?: ProductUncheckedUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUncheckedUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUncheckedUpdateManyWithoutCropTypeNestedInput
     marketPrices?: MarketPriceUncheckedUpdateManyWithoutCropTypeNestedInput
+  }
+
+  export type CropTypeCreateWithoutConsumptionInput = {
+    name: string
+    daysToHarvestMin?: number | null
+    daysToHarvestMax?: number | null
+    source?: string | null
+    category?: string
+    aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
+    psaProductionTable?: string | null
+    psaProduction?: string | null
+    psaPriceTable?: string | null
+    psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
+    createdAt?: Date | string
+    plantings?: PlantingCreateNestedManyWithoutCropTypeInput
+    products?: ProductCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastCreateNestedManyWithoutCropTypeInput
+    marketPrices?: MarketPriceCreateNestedManyWithoutCropTypeInput
+    marketProduction?: MarketProductionCreateNestedManyWithoutCropTypeInput
+  }
+
+  export type CropTypeUncheckedCreateWithoutConsumptionInput = {
+    id?: number
+    name: string
+    daysToHarvestMin?: number | null
+    daysToHarvestMax?: number | null
+    source?: string | null
+    category?: string
+    aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
+    psaProductionTable?: string | null
+    psaProduction?: string | null
+    psaPriceTable?: string | null
+    psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
+    createdAt?: Date | string
+    plantings?: PlantingUncheckedCreateNestedManyWithoutCropTypeInput
+    products?: ProductUncheckedCreateNestedManyWithoutCropTypeInput
+    forecasts?: CropForecastUncheckedCreateNestedManyWithoutCropTypeInput
+    marketPrices?: MarketPriceUncheckedCreateNestedManyWithoutCropTypeInput
+    marketProduction?: MarketProductionUncheckedCreateNestedManyWithoutCropTypeInput
+  }
+
+  export type CropTypeCreateOrConnectWithoutConsumptionInput = {
+    where: CropTypeWhereUniqueInput
+    create: XOR<CropTypeCreateWithoutConsumptionInput, CropTypeUncheckedCreateWithoutConsumptionInput>
+  }
+
+  export type CropTypeUpsertWithoutConsumptionInput = {
+    update: XOR<CropTypeUpdateWithoutConsumptionInput, CropTypeUncheckedUpdateWithoutConsumptionInput>
+    create: XOR<CropTypeCreateWithoutConsumptionInput, CropTypeUncheckedCreateWithoutConsumptionInput>
+    where?: CropTypeWhereInput
+  }
+
+  export type CropTypeUpdateToOneWithWhereWithoutConsumptionInput = {
+    where?: CropTypeWhereInput
+    data: XOR<CropTypeUpdateWithoutConsumptionInput, CropTypeUncheckedUpdateWithoutConsumptionInput>
+  }
+
+  export type CropTypeUpdateWithoutConsumptionInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    daysToHarvestMin?: NullableIntFieldUpdateOperationsInput | number | null
+    daysToHarvestMax?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
+    psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plantings?: PlantingUpdateManyWithoutCropTypeNestedInput
+    products?: ProductUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUpdateManyWithoutCropTypeNestedInput
+    marketPrices?: MarketPriceUpdateManyWithoutCropTypeNestedInput
+    marketProduction?: MarketProductionUpdateManyWithoutCropTypeNestedInput
+  }
+
+  export type CropTypeUncheckedUpdateWithoutConsumptionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    daysToHarvestMin?: NullableIntFieldUpdateOperationsInput | number | null
+    daysToHarvestMax?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
+    psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plantings?: PlantingUncheckedUpdateManyWithoutCropTypeNestedInput
+    products?: ProductUncheckedUpdateManyWithoutCropTypeNestedInput
+    forecasts?: CropForecastUncheckedUpdateManyWithoutCropTypeNestedInput
+    marketPrices?: MarketPriceUncheckedUpdateManyWithoutCropTypeNestedInput
+    marketProduction?: MarketProductionUncheckedUpdateManyWithoutCropTypeNestedInput
+  }
+
+  export type CropTypeCreateWithoutForecastsInput = {
+    name: string
+    daysToHarvestMin?: number | null
+    daysToHarvestMax?: number | null
+    source?: string | null
+    category?: string
+    aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
+    psaProductionTable?: string | null
+    psaProduction?: string | null
+    psaPriceTable?: string | null
+    psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
+    createdAt?: Date | string
+    plantings?: PlantingCreateNestedManyWithoutCropTypeInput
+    products?: ProductCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionCreateNestedManyWithoutCropTypeInput
+    marketPrices?: MarketPriceCreateNestedManyWithoutCropTypeInput
+    marketProduction?: MarketProductionCreateNestedManyWithoutCropTypeInput
+  }
+
+  export type CropTypeUncheckedCreateWithoutForecastsInput = {
+    id?: number
+    name: string
+    daysToHarvestMin?: number | null
+    daysToHarvestMax?: number | null
+    source?: string | null
+    category?: string
+    aliases?: CropTypeCreatealiasesInput | string[]
+    plantingMonths?: CropTypeCreateplantingMonthsInput | number[]
+    psaProductionTable?: string | null
+    psaProduction?: string | null
+    psaPriceTable?: string | null
+    psaPrice?: string | null
+    psaConsumptionTable?: string | null
+    psaConsumption?: string | null
+    createdAt?: Date | string
+    plantings?: PlantingUncheckedCreateNestedManyWithoutCropTypeInput
+    products?: ProductUncheckedCreateNestedManyWithoutCropTypeInput
+    consumption?: MarketConsumptionUncheckedCreateNestedManyWithoutCropTypeInput
+    marketPrices?: MarketPriceUncheckedCreateNestedManyWithoutCropTypeInput
+    marketProduction?: MarketProductionUncheckedCreateNestedManyWithoutCropTypeInput
+  }
+
+  export type CropTypeCreateOrConnectWithoutForecastsInput = {
+    where: CropTypeWhereUniqueInput
+    create: XOR<CropTypeCreateWithoutForecastsInput, CropTypeUncheckedCreateWithoutForecastsInput>
+  }
+
+  export type CropTypeUpsertWithoutForecastsInput = {
+    update: XOR<CropTypeUpdateWithoutForecastsInput, CropTypeUncheckedUpdateWithoutForecastsInput>
+    create: XOR<CropTypeCreateWithoutForecastsInput, CropTypeUncheckedCreateWithoutForecastsInput>
+    where?: CropTypeWhereInput
+  }
+
+  export type CropTypeUpdateToOneWithWhereWithoutForecastsInput = {
+    where?: CropTypeWhereInput
+    data: XOR<CropTypeUpdateWithoutForecastsInput, CropTypeUncheckedUpdateWithoutForecastsInput>
+  }
+
+  export type CropTypeUpdateWithoutForecastsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    daysToHarvestMin?: NullableIntFieldUpdateOperationsInput | number | null
+    daysToHarvestMax?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
+    psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plantings?: PlantingUpdateManyWithoutCropTypeNestedInput
+    products?: ProductUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUpdateManyWithoutCropTypeNestedInput
+    marketPrices?: MarketPriceUpdateManyWithoutCropTypeNestedInput
+    marketProduction?: MarketProductionUpdateManyWithoutCropTypeNestedInput
+  }
+
+  export type CropTypeUncheckedUpdateWithoutForecastsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    daysToHarvestMin?: NullableIntFieldUpdateOperationsInput | number | null
+    daysToHarvestMax?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    aliases?: CropTypeUpdatealiasesInput | string[]
+    plantingMonths?: CropTypeUpdateplantingMonthsInput | number[]
+    psaProductionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaProduction?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPriceTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaPrice?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumptionTable?: NullableStringFieldUpdateOperationsInput | string | null
+    psaConsumption?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plantings?: PlantingUncheckedUpdateManyWithoutCropTypeNestedInput
+    products?: ProductUncheckedUpdateManyWithoutCropTypeNestedInput
+    consumption?: MarketConsumptionUncheckedUpdateManyWithoutCropTypeNestedInput
+    marketPrices?: MarketPriceUncheckedUpdateManyWithoutCropTypeNestedInput
+    marketProduction?: MarketProductionUncheckedUpdateManyWithoutCropTypeNestedInput
   }
 
   export type ProductCreateManyFarmerInput = {
@@ -49581,6 +53381,30 @@ export namespace Prisma {
     harvestedOn?: Date | string | null
   }
 
+  export type MarketConsumptionCreateManyCropTypeInput = {
+    id?: number
+    year: number
+    perCapitaKg: number
+    netFoodTonnes?: number | null
+    fetchedAt?: Date | string
+  }
+
+  export type CropForecastCreateManyCropTypeInput = {
+    id?: number
+    series: string
+    area: string
+    method: string
+    mape: number
+    mapeHoltWinters: number
+    mapeNaive: number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear: number
+    lastPeriod: number
+    observations: number
+    points: JsonNullValueInput | InputJsonValue
+    computedAt?: Date | string
+  }
+
   export type MarketPriceCreateManyCropTypeInput = {
     id?: number
     area: string
@@ -49719,6 +53543,76 @@ export namespace Prisma {
     categoryId?: IntFieldUpdateOperationsInput | number
     notACrop?: BoolFieldUpdateOperationsInput | boolean
     harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MarketConsumptionUpdateWithoutCropTypeInput = {
+    year?: IntFieldUpdateOperationsInput | number
+    perCapitaKg?: FloatFieldUpdateOperationsInput | number
+    netFoodTonnes?: NullableFloatFieldUpdateOperationsInput | number | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketConsumptionUncheckedUpdateWithoutCropTypeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    perCapitaKg?: FloatFieldUpdateOperationsInput | number
+    netFoodTonnes?: NullableFloatFieldUpdateOperationsInput | number | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketConsumptionUncheckedUpdateManyWithoutCropTypeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    year?: IntFieldUpdateOperationsInput | number
+    perCapitaKg?: FloatFieldUpdateOperationsInput | number
+    netFoodTonnes?: NullableFloatFieldUpdateOperationsInput | number | null
+    fetchedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CropForecastUpdateWithoutCropTypeInput = {
+    series?: StringFieldUpdateOperationsInput | string
+    area?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    mape?: FloatFieldUpdateOperationsInput | number
+    mapeHoltWinters?: FloatFieldUpdateOperationsInput | number
+    mapeNaive?: FloatFieldUpdateOperationsInput | number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear?: IntFieldUpdateOperationsInput | number
+    lastPeriod?: IntFieldUpdateOperationsInput | number
+    observations?: IntFieldUpdateOperationsInput | number
+    points?: JsonNullValueInput | InputJsonValue
+    computedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CropForecastUncheckedUpdateWithoutCropTypeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    series?: StringFieldUpdateOperationsInput | string
+    area?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    mape?: FloatFieldUpdateOperationsInput | number
+    mapeHoltWinters?: FloatFieldUpdateOperationsInput | number
+    mapeNaive?: FloatFieldUpdateOperationsInput | number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear?: IntFieldUpdateOperationsInput | number
+    lastPeriod?: IntFieldUpdateOperationsInput | number
+    observations?: IntFieldUpdateOperationsInput | number
+    points?: JsonNullValueInput | InputJsonValue
+    computedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CropForecastUncheckedUpdateManyWithoutCropTypeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    series?: StringFieldUpdateOperationsInput | string
+    area?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    mape?: FloatFieldUpdateOperationsInput | number
+    mapeHoltWinters?: FloatFieldUpdateOperationsInput | number
+    mapeNaive?: FloatFieldUpdateOperationsInput | number
+    params?: NullableJsonNullValueInput | InputJsonValue
+    lastYear?: IntFieldUpdateOperationsInput | number
+    lastPeriod?: IntFieldUpdateOperationsInput | number
+    observations?: IntFieldUpdateOperationsInput | number
+    points?: JsonNullValueInput | InputJsonValue
+    computedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MarketPriceUpdateWithoutCropTypeInput = {

@@ -9,8 +9,8 @@ import { prisma } from "@/lib/prisma";
 import { createCropType, createUser, request } from "@/test-utils/integration/helpers";
 
 /** A crop with the PSA series the fake PSA below serves. */
-const SERIES: Record<string, { psaPriceTable: string; psaPrice: string; psaProductionTable: string; psaProduction: string }> = {
-  Tomato: { psaPriceTable: "2M/NFG/0032M4AFN05.px", psaPrice: "Tomato", psaProductionTable: "2E/CS/0082E4EVCP3.px", psaProduction: "Tomato" },
+const SERIES: Record<string, { psaPriceTable: string; psaPrice: string; psaProductionTable: string; psaProduction: string; psaConsumptionTable?: string; psaConsumption?: string }> = {
+  Tomato: { psaPriceTable: "2M/NFG/0032M4AFN05.px", psaPrice: "Tomato", psaProductionTable: "2E/CS/0082E4EVCP3.px", psaProduction: "Tomato", psaConsumptionTable: "2B/AA/SU/0032B5ESUA2.px", psaConsumption: "Tomato" },
   Eggplant: { psaPriceTable: "2M/NFG/0032M4AFN05.px", psaPrice: "Eggplant, long, purple", psaProductionTable: "2E/CS/0082E4EVCP3.px", psaProduction: "Eggplant" },
 };
 async function psaCrop(name: string) {
@@ -27,6 +27,23 @@ function fakePsa({ failTable }: { failTable?: string } = {}) {
     const u = String(url);
     calls.push({ url: u, body: init?.body ? JSON.parse(String(init.body)) : undefined });
     if (failTable && u.includes(failTable)) return new Response("busy", { status: 503 });
+    // Supply Utilization Accounts: national, yearly, answered as PX-Web json.
+    if (u.includes("2B/AA/SU/")) {
+      const vars = [
+        { code: "Commodity", text: "Commodity", values: ["0", "25"], valueTexts: ["Ampalaya", "Tomato"] },
+        { code: "Year", text: "Year", values: ["5", "31", "32"], valueTexts: ["1995", "2021", "2022"] },
+        { code: "Item", text: "Item", values: ["0", "7", "8"], valueTexts: ["SU Production", "UT Total Net Food Disposable", "UT Per Capita kg/yr"] },
+      ];
+      if (!init?.method || init.method === "GET") return Response.json({ variables: vars });
+      if (!u.includes("0032B5ESUA2")) return Response.json({ data: [] });
+      return Response.json({
+        data: [
+          { key: ["25", "31", "7"], values: ["290000.5"] },
+          { key: ["25", "31", "8"], values: ["2.64"] },
+          { key: ["25", "32", "8"], values: ["2.70"] },
+        ],
+      });
+    }
     const production = u.includes("0082E4EVCP3");
     if (!init?.method || init.method === "GET") {
       return Response.json({
@@ -38,7 +55,7 @@ function fakePsa({ failTable }: { failTable?: string } = {}) {
     if (production)
       return new Response(['"Crop","Geolocation","2026 Quarter1","2026 Quarter2"', '"Eggplant","....Albay",830.49,1285.77', '"Eggplant","..REGION V (BICOL REGION)",1131.88,..'].join("\n"));
     if (u.includes("0032M4AFN05"))
-      return new Response(['"Geolocation","Commodity","2026 May","2026 June"', '"..REGION V (BICOL REGION)","Tomato",40.00,42.50', '"....Albay","Tomato",0.00,45.10', '"....Albay","Eggplant, long, purple",60.00,..'].join("\n"));
+      return new Response(['"Geolocation","Commodity","2026 May","2026 June"', '"PHILIPPINES","Tomato",50.00,..', '"..REGION V (BICOL REGION)","Tomato",40.00,42.50', '"....Albay","Tomato",0.00,45.10', '"....Albay","Eggplant, long, purple",60.00,..'].join("\n"));
     return new Response('"Geolocation","Commodity"\n');
   });
   return { impl: impl as unknown as typeof fetch, calls };
@@ -47,41 +64,49 @@ function fakePsa({ failTable }: { failTable?: string } = {}) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("syncPsaMarket", () => {
-  it("saves Albay and Bicol farmgate prices and production, skipping missing figures", async () => {
+  it("saves Albay, Bicol and national farmgate prices, production and consumption, skipping missing figures", async () => {
     const tomato = await psaCrop("Tomato");
     const eggplant = await psaCrop("Eggplant");
     await createCropType({ name: "Other vegetable" }); // no PSA series: never asked for
     const psa = fakePsa();
 
     const result = await syncPsaMarket(psa.impl);
-    expect(result).toMatchObject({ prices: 4, production: 3, errors: [] });
+    expect(result).toMatchObject({ prices: 5, production: 3, consumption: 2, errors: [] });
 
     const prices = await prisma.marketPrice.findMany({ orderBy: [{ cropTypeId: "asc" }, { area: "asc" }, { month: "asc" }] });
     expect(prices.map((p) => [p.cropTypeId, p.area, p.month, p.pricePerKg])).toEqual([
       [tomato.id, "albay", 6, 45.1], // May's 0.00 skipped
       [tomato.id, "bicol", 5, 40],
       [tomato.id, "bicol", 6, 42.5],
+      [tomato.id, "philippines", 5, 50],
       [eggplant.id, "albay", 5, 60],
     ]);
     expect(await prisma.marketProduction.count({ where: { cropTypeId: eggplant.id, area: "albay" } })).toBe(2);
 
-    // The query asked only for our places, crops and months (not Annual).
+    // Consumption per person (and net food disposable when given), per year.
+    const eaten = await prisma.marketConsumption.findMany({ where: { cropTypeId: tomato.id }, orderBy: { year: "asc" } });
+    expect(eaten.map((c) => [c.year, c.perCapitaKg, c.netFoodTonnes])).toEqual([[2021, 2.64, 290000.5], [2022, 2.7, null]]);
+
+    // The query asked only for our places, crops and months (not Annual), from 2016 on.
     const post = psa.calls.find((c) => c.body && c.url.includes("0032M4AFN05"))!.body as { query: { code: string; selection: { values: string[] } }[] };
     const sel = Object.fromEntries(post.query.map((q) => [q.code, q.selection.values]));
-    expect(sel.Geolocation).toEqual(["41", "42"]);
+    expect(sel.Geolocation).toEqual(["0", "41", "42"]);
     expect(sel.Commodity).toEqual(["4", "13"]);
     expect(sel.Period).toEqual(["4", "5"]);
+    const sua = psa.calls.find((c) => c.body && c.url.includes("0032B5ESUA2"))!.body as { query: { code: string; selection: { values: string[] } }[] };
+    expect(Object.fromEntries(sua.query.map((q) => [q.code, q.selection.values]))).toMatchObject({ Year: ["31", "32"], Item: ["7", "8"] });
 
     // Running again updates in place.
     await syncPsaMarket(psa.impl);
-    expect(await prisma.marketPrice.count()).toBe(4);
+    expect(await prisma.marketPrice.count()).toBe(5);
+    expect(await prisma.marketConsumption.count()).toBe(2);
   });
 
   it("keeps what arrived when one PSA table fails", async () => {
     await psaCrop("Tomato");
     await psaCrop("Eggplant");
     const result = await syncPsaMarket(fakePsa({ failTable: "0082E4EVCP3" }).impl);
-    expect(result.prices).toBe(4);
+    expect(result.prices).toBe(5);
     expect(result.production).toBe(0);
     expect(result.errors[0]).toMatch(/0082E4EVCP3/);
   });
@@ -147,14 +172,33 @@ describe("PSA routes", () => {
         { cropTypeId: tomato.id, area: "albay", year: 2026, month: 5, pricePerKg: 44 },
         { cropTypeId: tomato.id, area: "albay", year: 2026, month: 6, pricePerKg: 45.1 },
         { cropTypeId: tomato.id, area: "bicol", year: 2026, month: 6, pricePerKg: 42.5 },
+        // National figures and older years are kept for the forecast, not shown here.
+        { cropTypeId: tomato.id, area: "philippines", year: 2026, month: 7, pricePerKg: 50 },
+        { cropTypeId: tomato.id, area: "albay", year: 2019, month: 3, pricePerKg: 20 },
+      ],
+    });
+    // A crop whose latest local price is years old still shows it.
+    const eggplant = await psaCrop("Eggplant");
+    await prisma.marketPrice.createMany({
+      data: [
+        { cropTypeId: eggplant.id, area: "bicol", year: 2018, month: 2, pricePerKg: 30 },
+        { cropTypeId: eggplant.id, area: "bicol", year: 2021, month: 11, pricePerKg: 33 },
       ],
     });
     const farmer = await createUser({ role: "farmer" });
 
+    // Only Date is faked (timers stay real for the database driver).
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-09T03:00:00Z"));
     const body = await (await market(request("/api/market", { as: farmer }))).json();
+    vi.useRealTimers();
     const row = body.rows.find((r: { crop: { id: number } }) => r.crop.id === tomato.id);
     expect(row.psa.latest).toEqual({ albay: { month: "2026-06", pricePerKg: 45.1 }, bicol: { month: "2026-06", pricePerKg: 42.5 } });
+    expect(row.psa.prices.albay.map((p: { month: string }) => p.month)).toEqual(["2026-05", "2026-06"]);
     expect(body.psa.latestMonth).toBe("2026-06");
+    const egg = body.rows.find((r: { crop: { id: number } }) => r.crop.id === eggplant.id);
+    expect(egg.psa.latest).toEqual({ albay: null, bicol: { month: "2021-11", pricePerKg: 33 } });
+    expect(egg.psa.prices.bicol).toEqual([]);
 
     const ref = await (await reference(request(`/api/market/reference?cropTypeId=${tomato.id}`, { as: farmer }))).json();
     expect(ref).toMatchObject({ crop: { name: "Tomato" }, albay: { pricePerKg: 45.1 }, bicol: { pricePerKg: 42.5 } });

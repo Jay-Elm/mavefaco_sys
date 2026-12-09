@@ -5,6 +5,7 @@ import { ROLES } from "@/lib/roles";
 import { rateLimit } from "@/lib/rateLimit";
 import { prisma } from "@/lib/prisma";
 import { syncPsaMarket } from "@/lib/psa";
+import { refreshForecasts } from "@/lib/forecastJob";
 
 export const maxDuration = 60;
 
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
       { status: 429, headers: { "Retry-After": String(retryAfterSeconds) } },
     );
 
-  const result = await syncPsaMarket();
+  const result = await refreshForecasts(await syncPsaMarket());
   await prisma.auditLog.create({ data: { action: "SYNC_PSA_MARKET", entityType: "MARKET", entityId: 0, userId: user.id } });
   if (result.prices + result.production === 0 && result.errors.length)
     return NextResponse.json({ error: `Couldn't get figures from PSA OpenSTAT: ${result.errors[0]}. Try again later.`, ...result }, { status: 502 });
