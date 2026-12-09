@@ -1,4 +1,6 @@
 import type { Signal } from '@/lib/market'
+import type { CropForecastView } from '@/lib/marketQuery'
+import type { PlantNowPick } from '@/lib/plantNow'
 
 /** GET /api/market, as the pages receive it. */
 export interface MarketRow {
@@ -19,6 +21,8 @@ export interface MarketRow {
     latest: Record<'albay' | 'bicol', { month: string; pricePerKg: number } | null>
     production: Record<'albay' | 'bicol', { year: number; quarter: number; tonnes: number }[]>
   }
+  /** Stored PSA forecasts and the demand estimate (Plan A, SOP 4); null without any. */
+  forecast: CropForecastView | null
 }
 
 export interface MarketAlertRow {
@@ -36,6 +40,9 @@ export interface MarketData {
   suggestions: number[]
   unlinkedListings: number
   psa: { source: string; latestMonth: string | null; updatedAt: string | null }
+  /** Crops worth planting today, best first. */
+  plantNow: PlantNowPick[]
+  forecastSource: { prices: string; population: string }
 }
 
 /** "June 2026" from "2026-06". */

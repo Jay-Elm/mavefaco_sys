@@ -54,7 +54,7 @@ Ask the panel or adviser whether this approach is acceptable before any code:
 For each crop with a growing time and a forecast:
 - Harvest month = today + midpoint of its days to harvest.
 - Score at the harvest month:
-  - forecast price vs that crop's 12-month average (higher = better),
+  - price in the harvest month vs the year's average (higher = better): the crop's 5-year seasonal pattern (2022-2026, a month needs 3 years of figures), else the forecast vs its next 12 months (halved when the tested error is over 40%). Changed in A3: when "same month last year" wins the test, a single forecast month is just last year's value, and one odd year (corn, March 2026) decided the ranking.
   - supply gap (Albay grows less than estimated demand = better),
   - the cooperative's own orders in the last 8 weeks (existing market signal),
   - minus what the cooperative's farmers already planted for that harvest window (existing planned supply),
@@ -64,16 +64,16 @@ For each crop with a growing time and a forecast:
 
 ## Rounds (each: tests, build, commit, ask before push)
 
-**Round A1: data**
+**Round A1: data** (done, live f8438cd)
 - Migration: `MarketConsumption` (cropTypeId, year, perCapitaKg, netFoodTonnes), `CropType.psaConsumption` (the SUA commodity name), area population constants with their PSA source in `src/lib/population.ts`.
 - `src/lib/psa.ts`: history back to 2016 for prices and production (first full load in chunks by year to stay under PX-Web cell limits and Vercel's 60 s; weekly cron keeps fetching the last 2 years); new SUA fetch (yearly, national).
 - Match SUA names to catalogue crops (e.g. "Carrots" to Carrot, "Mongo" to Mung bean) in `cropCatalogue.json`.
 
-**Round A2: forecasting engine**
+**Round A2: forecasting engine** (done, live f8438cd)
 - `src/lib/forecast.ts`: Holt-Winters, grid search, seasonal naive, backtest, MAPE, range. Pure functions, unit tested on known series (flat, straight trend, pure seasonal, a real PSA crop checked by hand in a spreadsheet).
 - `DemandForecast` table (cropTypeId, area, series = price | production | demand, year, month, value, lower, upper, method, mape, computedAt), recomputed after each PSA sync and by staff "Update PSA figures now".
 
-**Round A3: demand estimate and plant-now ranking**
+**Round A3: demand estimate and plant-now ranking** (done 2026-12-09)
 - `src/lib/demandEstimate.ts` (A) and `src/lib/plantNow.ts` (E), unit tested; `/api/market` gains `forecasts` and `plantNow`; farmer and staff routes, admin parity test updated.
 
 **Round A4: screens**

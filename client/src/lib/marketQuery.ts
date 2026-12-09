@@ -1,7 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { expectedSupply, toDateString, todayPH, addDays } from "@/lib/planting";
 import { DEMAND_WEEKS, PRICE_MONTHS, marketAlerts, marketByCrop, suggestedCrops, type SaleLine } from "@/lib/market";
-import { AREAS, PSA_CREDIT, type Area } from "@/lib/psa";
+import { AREAS, PSA_CREDIT, type Area, type SyncArea } from "@/lib/psa";
+import { demandSeries, supplyGap, type ConsumptionYear } from "@/lib/demandEstimate";
+import { MIN_SEASONAL_YEARS, SEASONAL_YEARS, plantNow, type MonthPoint } from "@/lib/plantNow";
+import { POPULATION_SOURCE } from "@/lib/population";
 
 /**
  * Everything the Market pages show, computed from the database. Totals
@@ -60,7 +63,27 @@ export async function loadMarket(now: Date = new Date()) {
   }));
 
   const rows = marketByCrop(crops, sales, supply, today);
-  const psa = await loadPsa(today);
+  const [psa, forecasts] = await Promise.all([loadPsa(today), loadForecasts(today)]);
+
+  // What to plant now: each crop's plant-today window against members'
+  // plantings already due in it.
+  const plantNowList = plantNow(
+    rows.map((r) => {
+      const f = forecasts.get(r.crop.id) ?? null;
+      const w = r.plantTodayHarvest;
+      return {
+        crop: r.crop,
+        price: f?.price ? { area: f.price.area, mape: f.price.mape, points: f.price.points } : null,
+        seasonal: f?.seasonal ?? null,
+        gap: f?.gap ?? null,
+        signal: r.signal,
+        plantedForWindow: w
+          ? plantings.filter((p) => p.cropType.id === r.crop.id && toDateString(p.harvestStart) <= w.to && toDateString(p.harvestEnd) >= w.from).length
+          : 0,
+      };
+    }),
+    today,
+  );
   // Live listings per crop: crops with any are shown by default.
   const listings = new Map(
     (await prisma.product.groupBy({ by: ["cropTypeId"], where: { archivedAt: null, cropTypeId: { not: null } }, _count: { _all: true } }))
@@ -69,7 +92,14 @@ export async function loadMarket(now: Date = new Date()) {
   return {
     today,
     demandWeeks: DEMAND_WEEKS,
-    rows: rows.map((r) => ({ ...r, listings: listings.get(r.crop.id) ?? 0, psa: psa.byCrop.get(r.crop.id) ?? emptyPsa() })),
+    rows: rows.map((r) => ({
+      ...r,
+      listings: listings.get(r.crop.id) ?? 0,
+      psa: psa.byCrop.get(r.crop.id) ?? emptyPsa(),
+      forecast: forecasts.get(r.crop.id) ?? null,
+    })),
+    plantNow: plantNowList,
+    forecastSource: { prices: PSA_CREDIT, population: POPULATION_SOURCE },
     psa: psa.summary,
     alerts: marketAlerts(rows),
     suggestions: suggestedCrops(rows).map((r) => r.crop.id),
@@ -149,6 +179,97 @@ async function loadPsa(today: string) {
     byCrop,
     summary: { source: PSA_CREDIT, latestMonth, updatedAt: fetched._max.fetchedAt?.toISOString() ?? null },
   };
+}
+
+export interface CropForecastView {
+  /** Monthly farmgate price, 12 months past the current month. */
+  price: {
+    area: SyncArea; method: string; mape: number; mapeHoltWinters: number; mapeNaive: number;
+    lastMonth: string; observations: number; points: MonthPoint[];
+  } | null;
+  /** Quarterly production in tonnes, 4 quarters past the current quarter. */
+  production: {
+    area: SyncArea; method: string; mape: number; mapeHoltWinters: number; mapeNaive: number;
+    last: { year: number; quarter: number }; observations: number;
+    points: { year: number; quarter: number; value: number; lower: number; upper: number }[];
+  } | null;
+  /**
+   * The price's seasonal pattern in the forecast's area over the last
+   * SEASONAL_YEARS years: per month (January first), the average price as a
+   * percentage of its year's average; null for a month in fewer than
+   * MIN_SEASONAL_YEARS of them.
+   */
+  seasonal: (number | null)[] | null;
+  /** Estimated yearly demand (tonnes) in the production forecast's area (Albay without one). */
+  demand: { area: SyncArea; years: ReturnType<typeof demandSeries> } | null;
+  /** Estimated demand against the next four quarters' expected production. */
+  gap: ReturnType<typeof supplyGap>;
+}
+
+/** Years of estimated demand shown before the current one. */
+const DEMAND_YEARS_BACK = 5;
+
+/**
+ * Stored forecasts (CropForecast, recomputed after each PSA update) and the
+ * demand estimate per crop.
+ */
+async function loadForecasts(today: string): Promise<Map<number, CropForecastView>> {
+  const [y, m] = today.split("-").map(Number);
+  const [stored, consumption, seasonalRows] = await Promise.all([
+    prisma.cropForecast.findMany(),
+    prisma.marketConsumption.findMany({ select: { cropTypeId: true, year: true, perCapitaKg: true }, orderBy: { year: "asc" } }),
+    // Each month's price over its year's average, per crop and area, averaged
+    // over the last SEASONAL_YEARS years; a year counts only with 6+ months.
+    prisma.$queryRaw<{ cropTypeId: number; area: string; month: number; index: number; years: number }[]>`
+      SELECT "cropTypeId", "area", "month", AVG("ratio") * 100 AS "index", COUNT(*)::int AS "years"
+      FROM (
+        SELECT "cropTypeId", "area", "month", "pricePerKg" / AVG("pricePerKg") OVER w AS "ratio", COUNT(*) OVER w AS "n"
+        FROM "MarketPrice"
+        WHERE "year" > ${y - SEASONAL_YEARS} AND "year" <= ${y} AND "pricePerKg" > 0
+        WINDOW w AS (PARTITION BY "cropTypeId", "area", "year")
+      ) t
+      WHERE "n" >= 6
+      GROUP BY "cropTypeId", "area", "month"`,
+  ]);
+  const seasonal = new Map<string, (number | null)[]>();
+  for (const r of seasonalRows) {
+    if (r.years < MIN_SEASONAL_YEARS) continue;
+    const key = `${r.cropTypeId}:${r.area}`;
+    const list = seasonal.get(key) ?? seasonal.set(key, Array(12).fill(null)).get(key)!;
+    list[r.month - 1] = Math.round(Number(r.index) * 10) / 10;
+  }
+  // The demand year set against the next four quarters: the one six months ahead.
+  const gapYear = m > 6 ? y + 1 : y;
+
+  const cons = new Map<number, ConsumptionYear[]>();
+  for (const c of consumption) (cons.get(c.cropTypeId) ?? cons.set(c.cropTypeId, []).get(c.cropTypeId)!).push(c);
+
+  const out = new Map<number, CropForecastView>();
+  const get = (id: number) => out.get(id) ?? out.set(id, { price: null, seasonal: null, production: null, demand: null, gap: null }).get(id)!;
+  for (const f of stored) {
+    const base = { area: f.area as SyncArea, method: f.method, mape: f.mape, mapeHoltWinters: f.mapeHoltWinters, mapeNaive: f.mapeNaive, observations: f.observations };
+    const points = f.points as unknown as MonthPoint[];
+    if (f.series === "price") {
+      const v = get(f.cropTypeId);
+      v.price = { ...base, lastMonth: ym(f.lastYear, f.lastPeriod), points };
+      v.seasonal = seasonal.get(`${f.cropTypeId}:${f.area}`) ?? null;
+    }
+    else if (f.series === "production")
+      get(f.cropTypeId).production = {
+        ...base,
+        last: { year: f.lastYear, quarter: f.lastPeriod },
+        points: points.map((p) => ({ year: p.year, quarter: p.period, value: p.value, lower: p.lower, upper: p.upper })),
+      };
+  }
+  for (const [id, list] of cons) {
+    const v = get(id);
+    const area = v.production?.area ?? "albay";
+    const years = demandSeries(list, area, y - DEMAND_YEARS_BACK, y + 1);
+    if (years.length > 0) v.demand = { area, years };
+    const next4 = v.production && v.production.points.length >= 4 ? v.production.points.slice(-4) : null;
+    v.gap = next4 ? supplyGap(list, area, gapYear, next4.reduce((s, p) => s + p.value, 0)) : null;
+  }
+  return out;
 }
 
 /** One crop's price references, for the Add/Edit Product form. */
