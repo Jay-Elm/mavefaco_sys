@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * A crop's monthly farmgate price: five years of PSA figures (solid) and the
- * forecast after them (dashed), with its 80% range shaded and a "Now" line.
- * Moving over the chart (or touching it) shows the month under the pointer;
- * a hidden table carries every number for screen readers.
+ * A crop's monthly series: five years of figures (solid) and the forecast
+ * after them (dashed), with its 80% range shaded and a "Now" line. Used for
+ * the estimated monthly demand in tonnes (with the area's production as a
+ * second, green line) and for the PSA farmgate price per kg. Moving over the
+ * chart (or touching it) shows the month under the pointer; a hidden table
+ * carries every number for screen readers.
  */
 export interface ActualPoint { month: string; value: number }
 export interface ForecastPointView { month: string; value: number; lower: number; upper: number }
@@ -14,6 +16,12 @@ export interface ForecastPointView { month: string; value: number; lower: number
 // From the Market charts' validated palette (dataviz validate_palette, light surface).
 const ACTUAL = '#2a6fdb'
 const FORECAST = '#c25e0a'
+const SUPPLY = '#2f8a43'
+
+export interface SupplySeries { label: string; actual: ActualPoint[]; forecast: ActualPoint[] }
+type Unit = 'peso' | 'tonnes'
+const fmt = (unit: Unit, n: number) => (unit === 'peso' ? `₱${n.toFixed(2)}` : `${Math.round(n).toLocaleString('en-PH')} t`)
+const axis = (unit: Unit, n: number) => (unit === 'peso' ? `₱${n}` : n >= 10000 ? `${n / 1000}k t` : `${n.toLocaleString('en-PH')} t`)
 
 const W = 720
 const H = 250
@@ -23,9 +31,13 @@ const index = (m: string) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5, 7)) 
 const monthKey = (i: number) => `${Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`
 const monthLong = (m: string) =>
   new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-PH', { month: 'long', year: 'numeric', timeZone: 'UTC' })
-const peso = (n: number) => `₱${n.toFixed(2)}`
 
-export default function ForecastChart({ actual, forecast, now, title }: { actual: ActualPoint[]; forecast: ForecastPointView[]; now: string; title: string }) {
+export default function ForecastChart({ actual, forecast, now, title, unit = 'peso', actualLabel = 'PSA farmgate price', supply }: {
+  actual: ActualPoint[]; forecast: ForecastPointView[]; now: string; title: string
+  unit?: Unit; actualLabel?: string; supply?: SupplySeries
+}) {
+  const peso = (n: number) => fmt(unit, n)
+  const per = unit === 'peso' ? '/kg' : ''
   const svgRef = useRef<SVGSVGElement>(null)
   const [hover, setHover] = useState<number | null>(null)
   const scroller = useRef<HTMLDivElement>(null)
@@ -40,14 +52,23 @@ export default function ForecastChart({ actual, forecast, now, title }: { actual
   const first = index(actual[0]?.month ?? forecast[0].month)
   const last = index(forecast.at(-1)?.month ?? actual.at(-1)!.month)
   const span = Math.max(1, last - first)
-  const max = Math.max(...actual.map((p) => p.value), ...forecast.map((p) => p.upper)) * 1.1
+  // Supply only within the demand's months, so both lines share one time axis.
+  const supplyPts = supply ? [...supply.actual.map((p) => ({ ...p, f: false })), ...supply.forecast.map((p) => ({ ...p, f: true }))]
+    .filter((p, k, all) => index(p.month) >= first && index(p.month) <= last && all.findIndex((q) => q.month === p.month) === k) : []
+  const max = Math.max(...actual.map((p) => p.value), ...forecast.map((p) => p.upper), ...supplyPts.map((p) => p.value)) * 1.1
   const x = (i: number) => PAD.left + ((i - first) / span) * (W - PAD.left - PAD.right)
   const y = (v: number) => PAD.top + (1 - v / max) * (H - PAD.top - PAD.bottom)
   const grid = niceTicks(max)
 
-  const byMonth = new Map<number, { actual?: number; forecast?: ForecastPointView }>()
+  const byMonth = new Map<number, { actual?: number; forecast?: ForecastPointView; supply?: number }>()
   for (const p of actual) byMonth.set(index(p.month), { ...byMonth.get(index(p.month)), actual: p.value })
   for (const p of forecast) byMonth.set(index(p.month), { ...byMonth.get(index(p.month)), forecast: p })
+  for (const p of supplyPts) byMonth.set(index(p.month), { ...byMonth.get(index(p.month)), supply: p.value })
+  const supplyActual = supplyPts.filter((p) => !p.f)
+  const supplyForecast = supplyPts.filter((p) => p.f)
+  // The supply forecast starts from the last supply figure too.
+  const sJoin = supplyActual.at(-1)
+  const supplyF = [...(sJoin && supplyForecast[0] && index(supplyForecast[0].month) === index(sJoin.month) + 1 ? [sJoin] : []), ...supplyForecast]
 
   // Lines break where a month is missing.
   const segments: ActualPoint[][] = []
@@ -85,7 +106,7 @@ export default function ForecastChart({ actual, forecast, now, title }: { actual
       <figcaption className="text-sm font-semibold text-soil mb-1">{title}</figcaption>
       <ul className="flex flex-wrap gap-x-4 gap-y-1 mb-1 text-xs text-gray-700" aria-hidden>
         <li className="inline-flex items-center gap-1.5">
-          <svg width="18" height="8"><line x1="1" x2="17" y1="4" y2="4" stroke={ACTUAL} strokeWidth="2" /></svg>PSA farmgate price
+          <svg width="18" height="8"><line x1="1" x2="17" y1="4" y2="4" stroke={ACTUAL} strokeWidth="2" /></svg>{actualLabel}
         </li>
         <li className="inline-flex items-center gap-1.5">
           <svg width="18" height="8"><line x1="1" x2="17" y1="4" y2="4" stroke={FORECAST} strokeWidth="2" strokeDasharray="5 3" /></svg>Forecast
@@ -93,6 +114,11 @@ export default function ForecastChart({ actual, forecast, now, title }: { actual
         <li className="inline-flex items-center gap-1.5">
           <svg width="18" height="10"><rect x="1" y="1" width="16" height="8" rx="2" fill={FORECAST} opacity="0.18" /></svg>Likely range (8 in 10)
         </li>
+        {supply && supplyPts.length > 0 && (
+          <li className="inline-flex items-center gap-1.5">
+            <svg width="18" height="8"><line x1="1" x2="17" y1="4" y2="4" stroke={SUPPLY} strokeWidth="2" /></svg>{supply.label} (dashed: forecast)
+          </li>
+        )}
       </ul>
       <div ref={scroller} className="relative overflow-x-auto">
         <svg
@@ -100,7 +126,7 @@ export default function ForecastChart({ actual, forecast, now, title }: { actual
           viewBox={`0 0 ${W} ${H}`}
           className="w-full min-w-[560px] h-auto touch-pan-x"
           role="img"
-          aria-label={`${title}.${lastActual ? ` Latest PSA figure ${peso(lastActual.value)} in ${monthLong(lastActual.month)}.` : ''}${lastF ? ` Forecast ${peso(lastF.value)} in ${monthLong(lastF.month)}, likely between ${peso(lastF.lower)} and ${peso(lastF.upper)}.` : ''}`}
+          aria-label={`${title}.${lastActual ? ` Latest figure ${peso(lastActual.value)} in ${monthLong(lastActual.month)}.` : ''}${lastF ? ` Forecast ${peso(lastF.value)} in ${monthLong(lastF.month)}, likely between ${peso(lastF.lower)} and ${peso(lastF.upper)}.` : ''}`}
           onPointerMove={onMove}
           onPointerDown={onMove}
           onPointerLeave={() => setHover(null)}
@@ -108,7 +134,7 @@ export default function ForecastChart({ actual, forecast, now, title }: { actual
           {grid.map((g) => (
             <g key={g}>
               <line x1={PAD.left} x2={W - PAD.right} y1={y(g)} y2={y(g)} stroke="#e5e7eb" strokeWidth={1} />
-              <text x={PAD.left - 6} y={y(g) + 4} textAnchor="end" fontSize={11} fill="#6b7280">₱{g}</text>
+              <text x={PAD.left - 6} y={y(g) + 4} textAnchor="end" fontSize={11} fill="#6b7280">{axis(unit, g)}</text>
             </g>
           ))}
           {years.map((i) => (
@@ -127,12 +153,15 @@ export default function ForecastChart({ actual, forecast, now, title }: { actual
           {segments.map((seg) => (
             <path key={seg[0].month} d={line(seg.map((p) => ({ i: index(p.month), v: p.value })))} fill="none" stroke={ACTUAL} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           ))}
+          {supplyActual.length > 1 && <path d={line(supplyActual.map((p) => ({ i: index(p.month), v: p.value })))} fill="none" stroke={SUPPLY} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />}
+          {supplyF.length > 1 && <path d={line(supplyF.map((p) => ({ i: index(p.month), v: p.value })))} fill="none" stroke={SUPPLY} strokeWidth={2} strokeDasharray="5 3" strokeLinejoin="round" />}
           {fPts.length > 1 && <path d={line(fPts)} fill="none" stroke={FORECAST} strokeWidth={2} strokeDasharray="5 3" strokeLinejoin="round" />}
           {hover !== null && h && (
             <g>
               <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={H - PAD.bottom} stroke="#6b7280" strokeWidth={1} />
               {h.actual !== undefined && <circle cx={x(hover)} cy={y(h.actual)} r={4.5} fill={ACTUAL} stroke="#fff" strokeWidth={2} />}
               {h.forecast && <circle cx={x(hover)} cy={y(h.forecast.value)} r={4.5} fill={FORECAST} stroke="#fff" strokeWidth={2} />}
+              {h.supply !== undefined && <circle cx={x(hover)} cy={y(h.supply)} r={4.5} fill={SUPPLY} stroke="#fff" strokeWidth={2} />}
             </g>
           )}
         </svg>
@@ -142,17 +171,18 @@ export default function ForecastChart({ actual, forecast, now, title }: { actual
             style={x(hover) > W / 2 ? { right: `${((W - x(hover)) / W) * 100 + 1}%` } : { left: `${(x(hover) / W) * 100 + 1}%` }}
           >
             <p className="font-semibold text-soil">{monthLong(monthKey(hover))}</p>
-            {h.actual !== undefined && <p>PSA: {peso(h.actual)}/kg</p>}
-            {h.forecast && <p>Forecast: {peso(h.forecast.value)}/kg<span className="block text-gray-500">likely {peso(h.forecast.lower)}–{peso(h.forecast.upper)}</span></p>}
+            {h.actual !== undefined && <p>{actualLabel}: {peso(h.actual)}{per}</p>}
+            {h.forecast && <p>Forecast: {peso(h.forecast.value)}{per}<span className="block text-gray-500">likely {peso(h.forecast.lower)}–{peso(h.forecast.upper)}</span></p>}
+            {supply && h.supply !== undefined && <p>{supply.label}: {peso(h.supply)}</p>}
           </div>
         )}
       </div>
       <table className="sr-only">
         <caption>{title}</caption>
-        <thead><tr><th>Month</th><th>PSA farmgate price per kg</th><th>Forecast per kg</th><th>Likely range</th></tr></thead>
+        <thead><tr><th>Month</th><th>{actualLabel}</th><th>Forecast</th><th>Likely range</th>{supply && <th>{supply.label}</th>}</tr></thead>
         <tbody>
           {[...byMonth.entries()].sort((a, b) => a[0] - b[0]).map(([i, v]) => (
-            <tr key={i}><td>{monthLong(monthKey(i))}</td><td>{v.actual !== undefined ? peso(v.actual) : ''}</td><td>{v.forecast ? peso(v.forecast.value) : ''}</td><td>{v.forecast ? `${peso(v.forecast.lower)} to ${peso(v.forecast.upper)}` : ''}</td></tr>
+            <tr key={i}><td>{monthLong(monthKey(i))}</td><td>{v.actual !== undefined ? peso(v.actual) : ''}</td><td>{v.forecast ? peso(v.forecast.value) : ''}</td><td>{v.forecast ? `${peso(v.forecast.lower)} to ${peso(v.forecast.upper)}` : ''}</td>{supply && <td>{v.supply !== undefined ? peso(v.supply) : ''}</td>}</tr>
           ))}
         </tbody>
       </table>

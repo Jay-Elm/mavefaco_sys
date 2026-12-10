@@ -84,6 +84,8 @@ For each crop with a growing time and a forecast:
 **Round A5: growing times coverage** (done 2026-12-10: Pako, Papaya, Green Papaya from DA/ATI guides; no other DA/ATI figures found online, fruit trees left out; the rest on a list for DA Tabaco, entered by staff)
 - Find DA/ATI growing times for the crops that have a forecast but no growing time (start with the ~60 with consumption data); staff can also enter them.
 
+**Round A5b: monthly demand** (done 2026-12-11, owner asked for a monthly demand forecast rather than price): yearly demand estimate spread over months by the national quarterly harvest pattern, forecast 12 months ahead per crop (CropForecast `demand`), shown as the Market's default Demand forecast graph against the area's production; What to plant now scores the harvest month's gap.
+
 **Round A6: documents**
 - Repo docs (SCOPE_AND_DELIMITATIONS, DEVELOPMENT_STATUS, WHERE_WE_LEFT_OFF, README), Scope Claude Doc.
 - Manuscript v14: SOP 4 results rewritten; Methods: data sources, demand estimate, Holt-Winters, backtest; Definition of Terms (Net Food Disposable, Holt-Winters, MAPE, Demand estimate); Delimitations (national per-person figures, consumption yearly not monthly, PSA about 2 months behind and SUA stops at 2022, forecasts only for PSA-covered crops); Appendix B new tables; new figures; References (PSA SUA tables, PSA census, Hyndman and Athanasopoulos 2021, Holt 1957/2004, Winters 1960); Appendix I code excerpt; SOP 5 accuracy can cite the MAPE.

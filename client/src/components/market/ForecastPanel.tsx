@@ -3,20 +3,22 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import ForecastChart from './ForecastChart'
-import DemandSupplyChart, { type YearPair } from './DemandSupplyChart'
 import type { MarketData, MarketRow } from './marketTypes'
 
 /**
  * The Market page's "Demand forecast" (Plan A for SOP 4): for the chosen
- * crop, five years of PSA farmgate prices and the forecast 12 months past
- * the current month, or its estimated yearly demand against production;
- * with the forecast's tested accuracy and where every figure comes from.
+ * crop, its estimated monthly demand over the last five years and the
+ * forecast 12 months past the current month, against the area's production;
+ * or its PSA farmgate price the same way. With each forecast's tested
+ * accuracy and where every figure comes from.
  */
 
 type SyncArea = 'albay' | 'bicol' | 'philippines'
 interface History {
   price: { area: SyncArea; points: { month: string; value: number }[] }
   production: { area: SyncArea; points: { year: number; quarter: number; tonnes: number }[] }
+  demand: { area: SyncArea; points: { month: string; value: number; estimate: boolean }[] }
+  supply: { area: SyncArea; points: { month: string; value: number }[] }
 }
 
 export const AREA_LABEL: Record<SyncArea, string> = { albay: 'Albay', bicol: 'Bicol region', philippines: 'Philippines' }
@@ -25,15 +27,17 @@ const ym = (year: number, month: number) => `${year}-${String(month).padStart(2,
 const monthLong = (m: string) =>
   new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-PH', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const peso = (n: number) => `₱${n.toFixed(2)}`
+const tonnes = (n: number) => `${Math.round(n).toLocaleString('en-PH')} t`
+const monthShort = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-PH', { month: 'short', timeZone: 'UTC' })
 
-/** Crops the panel can show: any with a price forecast or a demand estimate. */
-export const hasForecast = (r: MarketRow) => !!(r.forecast?.price || r.forecast?.demand)
+/** Crops the panel can show: any with a demand or price forecast. */
+export const hasForecast = (r: MarketRow) => !!(r.forecast?.demandMonthly || r.forecast?.price)
 
 export default function ForecastPanel({ data, token, cropId, onCropChange }: { data: MarketData; token: string | null; cropId: number | null; onCropChange: (id: number) => void }) {
   const options = useMemo(() => data.rows.filter(hasForecast).sort((a, b) => a.crop.name.localeCompare(b.crop.name)), [data.rows])
   // Until a crop is picked: the top crop to plant now, else the first.
   const row = options.find((r) => r.crop.id === (cropId ?? data.plantNow[0]?.cropTypeId)) ?? options[0]
-  const [view, setView] = useState<'price' | 'demand'>('price')
+  const [view, setView] = useState<'price' | 'demand'>('demand')
   const [history, setHistory] = useState<{ id: number; body: History } | null>(null)
   const [failed, setFailed] = useState<number | null>(null)
 
@@ -53,7 +57,7 @@ export default function ForecastPanel({ data, token, cropId, onCropChange }: { d
     return <p className="text-sm text-gray-500">No forecasts yet. They are computed after each PSA update{data.psa.updatedAt ? '' : ' (none has run yet)'}.</p>
 
   const f = row.forecast!
-  const shown = f.price ? (f.demand ? view : 'price') : 'demand'
+  const shown = f.demandMonthly ? (f.price ? view : 'demand') : 'price'
   const h = history?.id === row.crop.id ? history.body : null
   const thisMonth = data.today.slice(0, 7)
 
@@ -66,12 +70,12 @@ export default function ForecastPanel({ data, token, cropId, onCropChange }: { d
             {options.map((r) => <option key={r.crop.id} value={r.crop.id}>{r.crop.name}</option>)}
           </select>
         </label>
-        {f.price && f.demand && (
+        {f.price && f.demandMonthly && (
           <div role="tablist" aria-label="What to show" className="inline-flex rounded-lg border border-gray-300 p-0.5 text-sm">
-            {(['price', 'demand'] as const).map((v) => (
+            {(['demand', 'price'] as const).map((v) => (
               <button key={v} role="tab" aria-selected={shown === v} onClick={() => setView(v)}
                 className={`rounded-md px-3 py-1.5 font-medium ${shown === v ? 'bg-paddy text-white' : 'text-gray-700 hover:bg-gray-50'}`}>
-                {v === 'price' ? 'Price' : 'Demand vs supply'}
+                {v === 'price' ? 'Price' : 'Monthly demand'}
               </button>
             ))}
           </div>
@@ -125,20 +129,8 @@ export default function ForecastPanel({ data, token, cropId, onCropChange }: { d
         </>
       )}
 
-      {h && shown === 'demand' && f.demand && (
-        <>
-          <DemandSupplyChart title={`${row.crop.name}: estimated demand and production per year, ${AREA_LABEL[f.demand.area]}`} years={yearPairs(row, h)} />
-          {f.gap && (
-            <p className="text-sm text-gray-700">
-              Next 12 months: {AREA_LABEL[f.gap.area]} is expected to grow about {f.gap.supplyTonnes.toLocaleString('en-PH')} t against an estimated demand of {f.gap.demandTonnes.toLocaleString('en-PH')} t
-              {f.gap.share > 0.05 ? `, about ${Math.round(f.gap.share * 100)}% short.` : f.gap.share < -0.05 ? '; it grows more than it eats.' : ', about even.'}
-            </p>
-          )}
-          <p className="text-xs text-gray-600">
-            <strong className="font-semibold text-gray-700">How it is estimated:</strong> demand is PSA&apos;s yearly food consumption per person (Supply Utilization Accounts, national) times the {AREA_LABEL[f.demand.area]} population ({data.forecastSource.population}). PSA publishes it yearly up to {lastPublished(row) ?? 'its latest year'}; later years follow the last 5 years&apos; trend and are marked est. Production is PSA&apos;s quarterly volume; years with forecast quarters are marked est.
-            {f.production && ` Production forecast tested on the last 4 quarters: off by ${Math.round(f.production.mape)}% on average.`}
-          </p>
-        </>
+      {h && shown === 'demand' && f.demandMonthly && (
+        <DemandView row={row} h={h} today={data.today} population={data.forecastSource.population} />
       )}
 
       <p className="text-xs text-gray-500">
@@ -155,22 +147,76 @@ function lastPublished(row: MarketRow): number | null {
   return pub.length ? pub.at(-1)!.year : null
 }
 
-/** Years of demand next to production: actual quarters, completed with forecast quarters. */
-export function yearPairs(row: MarketRow, h: History): YearPair[] {
+/** Estimated monthly demand against the area's production: graph, the coming months, how sure, how it is made. */
+function DemandView({ row, h, today, population }: { row: MarketRow; h: History; today: string; population: string }) {
   const f = row.forecast!
-  const quarters = new Map<number, { tonnes: number; forecast: boolean }>()
-  for (const q of h.production.points) quarters.set(q.year * 4 + q.quarter - 1, { tonnes: q.tonnes, forecast: false })
-  if (f.production && f.production.area === h.production.area)
-    for (const q of f.production.points) if (!quarters.has(q.year * 4 + q.quarter - 1)) quarters.set(q.year * 4 + q.quarter - 1, { tonnes: q.value, forecast: true })
-  return (f.demand?.years ?? []).map((d) => {
-    const qs = [0, 1, 2, 3].map((k) => quarters.get(d.year * 4 + k))
-    const full = qs.every(Boolean)
-    return {
-      year: d.year,
-      demand: d.tonnes,
-      demandProjected: d.projected,
-      production: full ? Math.round(qs.reduce((s, q) => s + q!.tonnes, 0)) : null,
-      productionForecast: full && qs.some((q) => q!.forecast),
-    }
-  })
+  const d = f.demandMonthly!
+  const area = AREA_LABEL[d.area]
+  const thisMonth = today.slice(0, 7)
+  const lastSupply = h.supply.points.at(-1)?.month ?? ''
+  const supplyForecast = (f.supplyMonthly ?? []).filter((p) => p.month > lastSupply)
+  const gaps = new Map((f.gaps ?? []).map((g) => [g.month, g]))
+  const coming = d.points.map((p) => ({ ...p, month: ym(p.year, p.period) })).filter((p) => p.month > thisMonth).slice(0, 12)
+  // Short months, with the year on the first and wherever it changes.
+  const short = coming.filter((p) => (gaps.get(p.month)?.share ?? 0) > 0.05)
+    .map((p, k, all) => (k === 0 || all[k - 1].year !== p.year ? `${monthShort(p.month)} ${p.year}` : monthShort(p.month)))
+  const yearNow = (f.demand?.years ?? []).find((y) => y.year === Number(thisMonth.slice(0, 4)))
+  const lastF = d.points.at(-1)!
+
+  return (
+    <>
+      <ForecastChart
+        title={`${row.crop.name}: estimated demand per month, ${area}, last 5 years and forecast to ${monthLong(ym(lastF.year, lastF.period))}`}
+        unit="tonnes"
+        actualLabel="Estimated demand"
+        actual={h.demand.points}
+        forecast={d.points.map((p) => ({ month: ym(p.year, p.period), value: p.value, lower: p.lower, upper: p.upper }))}
+        supply={h.supply.area === d.area ? { label: `${area} production (PSA)`, actual: h.supply.points, forecast: supplyForecast } : undefined}
+        now={thisMonth}
+      />
+      {f.gaps && f.gaps.length > 0 && (
+        <p className="text-sm text-gray-700">
+          {short.length > 0
+            ? <>Next 12 months: {area} is expected to grow less than it eats in <strong className="font-semibold">{short.join(', ')}</strong>. Crops harvested then are the most needed.</>
+            : <>Next 12 months: {area} is expected to grow at least what it eats every month.</>}
+        </p>
+      )}
+      <p className="text-xs text-gray-600">
+        <strong className="font-semibold text-gray-700">How sure:</strong> forecast with {METHOD[d.method] ?? d.method}. Tested by hiding the last 12 months of the estimate and forecasting them, it was off by {Math.round(d.mape)}% on average
+        {d.method === 'holt-winters'
+          ? ` (same month last year: ${Math.round(d.mapeNaive)}%).`
+          : ` (Holt-Winters: ${Math.round(d.mapeHoltWinters)}%), so the simpler method is used.`}
+        {' '}Built from {d.observations} months up to {monthLong(d.lastMonth)}. This checks the forecast against the estimate; no one records the area&apos;s actual demand to check it against.
+      </p>
+      <details className="text-sm">
+        <summary className="cursor-pointer text-sm font-medium text-paddy">Month by month</summary>
+        <div className="mt-2 overflow-x-auto">
+          <table className="min-w-[520px] text-sm">
+            <thead><tr className="text-left text-xs text-gray-500"><th className="py-1 pr-4 font-medium">Month</th><th className="py-1 pr-4 text-right font-medium">Estimated demand</th><th className="py-1 pr-4 text-right font-medium">Likely range</th><th className="py-1 pr-4 text-right font-medium">Expected production</th><th className="py-1 text-right font-medium">Short or extra</th></tr></thead>
+            <tbody className="divide-y divide-gray-100">
+              {d.points.map((p) => {
+                const m = ym(p.year, p.period)
+                const g = gaps.get(m)
+                return (
+                  <tr key={m} className={m < thisMonth ? 'text-gray-500' : 'text-gray-700'}>
+                    <td className="py-1 pr-4">{monthLong(m)}{m < thisMonth && <span className="block text-xs">PSA figures not out yet</span>}</td>
+                    <td className="py-1 pr-4 text-right tabular-nums">{tonnes(p.value)}</td>
+                    <td className="py-1 pr-4 text-right tabular-nums">{tonnes(p.lower)}–{tonnes(p.upper)}</td>
+                    <td className="py-1 pr-4 text-right tabular-nums">{g ? tonnes(g.supplyTonnes) : '—'}</td>
+                    <td className="py-1 text-right tabular-nums">{g ? (g.share > 0.05 ? `${Math.round(g.share * 100)}% short` : g.share < -0.05 ? 'extra' : 'about even') : '—'}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p className="text-xs text-gray-600">
+        <strong className="font-semibold text-gray-700">How it is estimated:</strong> no agency publishes crop demand by month, so it is estimated. A year&apos;s demand is PSA&apos;s food consumption per person (Supply Utilization Accounts, national, published yearly up to {lastPublished(row) ?? 'its latest year'}; later years follow the last 5 years&apos; trend) times the {area} population ({population})
+        {yearNow && `, for ${yearNow.year} about ${yearNow.perCapitaKg} kg × ${yearNow.population.toLocaleString('en-PH')} people = ${yearNow.tonnes.toLocaleString('en-PH')} t`}.
+        {' '}It is spread over the months the way the country harvests the crop (PSA quarterly production, Philippines), since vegetables are eaten soon after harvest. Production is PSA&apos;s quarterly volume for {area}, spread over its months the same way; after the latest PSA quarter it is forecast too
+        {f.production && ` (tested on the last 4 quarters: off by ${Math.round(f.production.mape)}% on average)`}.
+      </p>
+    </>
+  )
 }

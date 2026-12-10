@@ -1,7 +1,7 @@
 import { addDays } from "@/lib/planting";
 import type { Signal } from "@/lib/market";
 import type { SyncArea } from "@/lib/psa";
-import type { SupplyGap } from "@/lib/demandEstimate";
+import type { MonthGap } from "@/lib/monthlyDemand";
 
 /**
  * "What to plant now" (Plan A for SOP 4, part E): ranks the crops a member
@@ -16,8 +16,9 @@ import type { SupplyGap } from "@/lib/demandEstimate";
  *   MIN_SEASONAL_YEARS of them (one unusual year can't decide it); otherwise
  *   from the forecast against its next 12 months, halved when the forecast's
  *   tested error is over UNCERTAIN_MAPE %;
- * - the area's estimated demand against its expected production
- *   (GAP_WEIGHT x share; +0.25 when it grows nothing of what it eats);
+ * - the area's estimated demand in the harvest month against its expected
+ *   production that month (GAP_WEIGHT x share; +0.25 when it grows nothing
+ *   of what it eats then);
  * - the cooperative's own sales against members' planned harvest
  *   (±COOP_WEIGHT);
  * - members' plantings already due in the same window (-PLANTED_WEIGHT
@@ -50,8 +51,8 @@ export interface PlantNowInput {
    * too few years.
    */
   seasonal: (number | null)[] | null;
-  /** Estimated demand against expected production, from demandEstimate.ts. */
-  gap: SupplyGap | null;
+  /** Each forecast month's estimated demand against expected production (monthlyDemand.ts). */
+  gaps: MonthGap[] | null;
   /** The cooperative's own market signal (marketByCrop). */
   signal: Signal;
   /** Members' growing plantings whose harvest falls in this crop's plant-today window. */
@@ -65,7 +66,8 @@ export interface PlantNowPick {
   price: { area: SyncArea; value: number; lower: number; upper: number; index: number; mape: number };
   /** The harvest month's usual price against the year's average (%), when known. */
   seasonalIndex: number | null;
-  gap: SupplyGap | null;
+  /** The harvest month's estimated demand against expected production. */
+  gap: MonthGap | null;
   signal: Signal;
   plantedForWindow: number;
   /** True or false when the crop has planting months recorded; null when not. */
@@ -126,17 +128,19 @@ export function plantNowPick(input: PlantNowInput, today: string): PlantNowPick 
     if (uncertain) reasons.push(`This crop's price forecast was off by ${Math.round(price.mape)}% when tested, so it counts for less.`);
   }
 
-  const { gap } = input;
+  const gap = input.gaps?.find((g) => g.month === month) ?? null;
   if (gap) {
     score += GAP_WEIGHT * gap.share;
     const place = AREA_NAME[gap.area];
-    const capital = place.charAt(0).toUpperCase() + place.slice(1);
+    const when = monthName(month);
     reasons.push(
-      gap.share > 0.05
-        ? `${capital} grows less than it eats (about ${Math.round(gap.share * 100)}% short${gap.projected ? ", estimate" : ""}).`
+      gap.share >= 0.95
+        ? `In ${when}, ${place} is expected to grow almost none of what it eats (estimate).`
+        : gap.share > 0.05
+        ? `In ${when}, ${place} is expected to grow about ${Math.round(gap.share * 100)}% less than it eats (estimate).`
         : gap.share < -0.05
-          ? `${capital} grows more than it eats; the rest is sold outside.`
-          : `${capital} grows about what it eats.`,
+          ? `In ${when}, ${place} is expected to grow more than it eats (estimate).`
+          : `In ${when}, ${place} is expected to grow about what it eats (estimate).`,
     );
   }
 

@@ -30,7 +30,7 @@ describe("computeForecasts", () => {
     await prices(crop.id, "albay", 60);
     await prices(crop.id, "bicol", 60);
 
-    expect(await computeForecasts(NOW)).toEqual({ price: 1, production: 0 });
+    expect(await computeForecasts(NOW)).toEqual({ price: 1, production: 0, demand: 0 });
     const f = await prisma.cropForecast.findUniqueOrThrow({ where: { cropTypeId_series: { cropTypeId: crop.id, series: "price" } } });
     expect(f).toMatchObject({ area: "albay", lastYear: 2026, lastPeriod: 9, observations: 60 });
     expect(["holt-winters", "seasonal-naive"]).toContain(f.method);
@@ -52,7 +52,7 @@ describe("computeForecasts", () => {
     const none = await createCropType();
     await prices(none.id, "albay", 30);
 
-    expect(await computeForecasts(NOW)).toEqual({ price: 2, production: 0 });
+    expect(await computeForecasts(NOW)).toEqual({ price: 2, production: 0, demand: 0 });
     const area = async (cropTypeId: number) =>
       (await prisma.cropForecast.findUnique({ where: { cropTypeId_series: { cropTypeId, series: "price" } } }))?.area ?? null;
     expect(await area(short.id)).toBe("bicol");
@@ -71,11 +71,33 @@ describe("computeForecasts", () => {
   it("forecasts production by quarter, through 4 quarters past the current one", async () => {
     const crop = await createCropType();
     await quarters(crop.id, "albay", 20);
-    expect(await computeForecasts(NOW)).toEqual({ price: 0, production: 1 });
+    expect(await computeForecasts(NOW)).toEqual({ price: 0, production: 1, demand: 0 });
     const f = await prisma.cropForecast.findFirstOrThrow({ where: { cropTypeId: crop.id, series: "production" } });
     const points = f.points as unknown as ForecastPoint[];
     expect(points[0]).toMatchObject({ year: 2026, period: 3 });
     expect(points.at(-1)).toMatchObject({ year: 2027, period: 4 });
+  });
+
+  it("forecasts estimated monthly demand in the production forecast's area, spread by the national harvest", async () => {
+    const crop = await createCropType();
+    await quarters(crop.id, "albay", 20);
+    await quarters(crop.id, "philippines", 40);
+    await prisma.marketConsumption.createMany({ data: [2016, 2017, 2018, 2019, 2020, 2021, 2022].map((year) => ({ cropTypeId: crop.id, year, perCapitaKg: 3 })) });
+    const noNational = await createCropType();
+    await quarters(noNational.id, "albay", 20);
+    await prisma.marketConsumption.create({ data: { cropTypeId: noNational.id, year: 2022, perCapitaKg: 3 } });
+
+    expect(await computeForecasts(NOW)).toEqual({ price: 0, production: 2, demand: 1 });
+    const f = await prisma.cropForecast.findUniqueOrThrow({ where: { cropTypeId_series: { cropTypeId: crop.id, series: "demand" } } });
+    // National production runs to 2026 Q2, so the estimate runs to June 2026.
+    expect(f).toMatchObject({ area: "albay", lastYear: 2026, lastPeriod: 6 });
+    const points = f.points as unknown as ForecastPoint[];
+    expect(points[0]).toMatchObject({ year: 2026, period: 7 });
+    expect(points.at(-1)).toMatchObject({ year: 2027, period: 12 });
+    // Q1 harvests are larger nationally, so February's demand is above August's.
+    const at = (y: number, m: number) => points.find((p) => p.year === y && p.period === m)!.value;
+    expect(at(2027, 2)).toBeGreaterThan(at(2027, 8));
+    for (const p of points) expect(p.lower).toBeGreaterThanOrEqual(0);
   });
 
   it("replaces old forecasts, dropping crops that no longer qualify", async () => {
@@ -83,11 +105,11 @@ describe("computeForecasts", () => {
     await prices(crop.id, "albay", 48);
     await computeForecasts(NOW);
     await prisma.marketPrice.deleteMany({ where: { cropTypeId: crop.id, year: { lt: 2025 } } });
-    expect(await computeForecasts(NOW)).toEqual({ price: 0, production: 0 });
+    expect(await computeForecasts(NOW)).toEqual({ price: 0, production: 0, demand: 0 });
     expect(await prisma.cropForecast.count()).toBe(0);
   });
 
   it("refreshForecasts adds the counts to a PSA update's result", async () => {
-    expect(await refreshForecasts({ prices: 0, errors: [] })).toEqual({ prices: 0, errors: [], forecasts: { price: 0, production: 0 } });
+    expect(await refreshForecasts({ prices: 0, errors: [] })).toEqual({ prices: 0, errors: [], forecasts: { price: 0, production: 0, demand: 0 } });
   });
 });

@@ -19,7 +19,7 @@ function input(over: Partial<PlantNowInput> = {}, crop: Partial<PlantNowInput["c
     crop: { id: 1, name: "Ampalaya", daysToHarvestMin: 60, daysToHarvestMax: 90, plantingMonths: [], ...crop },
     price: { area: "albay", mape: 15, points: points() },
     seasonal: null,
-    gap: null,
+    gaps: null,
     signal: "not-enough-data",
     plantedForWindow: 0,
     ...over,
@@ -68,14 +68,17 @@ describe("plantNowPick", () => {
   });
 
   it("adds the supply gap, the cooperative's signal, plantings already due and the season", () => {
-    const gap = { area: "albay" as const, demandTonnes: 1000, supplyTonnes: 600, share: 0.4, projected: true };
-    const p = plantNowPick(input({ gap, signal: "demand-above-supply", plantedForWindow: 2 }, { plantingMonths: [11, 12, 1] }), TODAY)!;
+    const gaps = [
+      { month: "2027-01", area: "albay" as const, demandTonnes: 1000, supplyTonnes: 100, share: 0.9 },
+      { month: "2027-02", area: "albay" as const, demandTonnes: 1000, supplyTonnes: 600, share: 0.4 },
+    ];
+    const p = plantNowPick(input({ gaps, signal: "demand-above-supply", plantedForWindow: 2 }, { plantingMonths: [11, 12, 1] }), TODAY)!;
     expect(p.score).toBeCloseTo(GAP_WEIGHT * 0.4 + COOP_WEIGHT - 0.1 + IN_SEASON, 3);
     expect(p.inSeason).toBe(true);
     expect(p.reasons).toEqual([
       "Plant now, harvest around February 2027.",
       "The price forecast for Albay is about usual at harvest.",
-      "Albay grows less than it eats (about 40% short, estimate).",
+      "In February 2027, Albay is expected to grow about 40% less than it eats (estimate).",
       "Cooperative customers are buying more than members plan to harvest.",
       "2 member plantings are already due around then.",
       "This is one of its usual planting months.",
@@ -83,12 +86,17 @@ describe("plantNowPick", () => {
   });
 
   it("marks oversupply, many plantings and an unusual planting month against the crop", () => {
-    const gap = { area: "philippines" as const, demandTonnes: 1000, supplyTonnes: 1500, share: -0.5, projected: false };
-    const p = plantNowPick(input({ gap, signal: "oversupply", plantedForWindow: 9 }, { plantingMonths: [5, 6] }), TODAY)!;
+    const gaps = [{ month: "2027-02", area: "philippines" as const, demandTonnes: 1000, supplyTonnes: 1500, share: -0.5 }];
+    const p = plantNowPick(input({ gaps, signal: "oversupply", plantedForWindow: 9 }, { plantingMonths: [5, 6] }), TODAY)!;
     expect(p.score).toBeCloseTo(GAP_WEIGHT * -0.5 - COOP_WEIGHT - PLANTED_CAP + OUT_OF_SEASON, 3);
     expect(p.inSeason).toBe(false);
-    expect(p.reasons).toContain("The Philippines grows more than it eats; the rest is sold outside.");
+    expect(p.reasons).toContain("In February 2027, the Philippines is expected to grow more than it eats (estimate).");
     expect(p.reasons).toContain("Not its usual planting month.");
+  });
+
+  it("says when the area grows almost none of what it eats that month", () => {
+    const gaps = [{ month: "2027-02", area: "albay" as const, demandTonnes: 300, supplyTonnes: 0, share: 1 }];
+    expect(plantNowPick(input({ gaps }), TODAY)!.reasons).toContain("In February 2027, Albay is expected to grow almost none of what it eats (estimate).");
   });
 
   it("leaves out crops it can't date or price", () => {

@@ -21,11 +21,11 @@ function pricePoints(harvest: string, at: number) {
 const quarterPoints = (tonnes: number) =>
   [[2026, 3], [2026, 4], [2027, 1], [2027, 2], [2027, 3], [2027, 4]].map(([year, period]) => ({ year, period, value: tonnes, lower: tonnes * 0.8, upper: tonnes * 1.2 }));
 
-async function storeForecast(cropTypeId: number, series: "price" | "production", area: string, points: object[]) {
+async function storeForecast(cropTypeId: number, series: "price" | "production" | "demand", area: string, points: object[]) {
   await prisma.cropForecast.create({
     data: {
       cropTypeId, series, area, method: "holt-winters", mape: 12, mapeHoltWinters: 12, mapeNaive: 18,
-      lastYear: 2026, lastPeriod: series === "price" ? 9 : 2, observations: 120, points,
+      lastYear: 2026, lastPeriod: series === "production" ? 2 : 9, observations: 120, points,
     },
   });
 }
@@ -41,6 +41,8 @@ describe("loadMarket forecasts and what to plant now", () => {
     await storeForecast(plain.id, "price", "bicol", pricePoints("2027-02", 50));
     await storeForecast(noTime.id, "price", "albay", pricePoints("2027-02", 90));
     await storeForecast(dear.id, "production", "albay", quarterPoints(100));
+    // Estimated monthly demand: 200 t in February 2027, 50 t in the other months.
+    await storeForecast(dear.id, "demand", "albay", pricePoints("2027-02", 200));
     await prisma.marketConsumption.createMany({
       data: [2018, 2019, 2020, 2021, 2022].map((year) => ({ cropTypeId: dear.id, year, perCapitaKg: 1, netFoodTonnes: 100_000 })),
     });
@@ -61,18 +63,19 @@ describe("loadMarket forecasts and what to plant now", () => {
     expect(row.forecast!.demand!.area).toBe("albay");
     expect(years.map((d) => d.year)).toEqual([2021, 2022, 2023, 2024, 2025, 2026, 2027]);
     expect(years.find((d) => d.year === 2027)).toMatchObject({ perCapitaKg: 1, projected: true, tonnes: Math.round(populationIn("albay", 2027) / 1000) });
-    // December: the next four quarters (2027) against 2027's estimated demand.
-    expect(row.forecast!.gap).toMatchObject({ area: "albay", supplyTonnes: 400, demandTonnes: Math.round(populationIn("albay", 2027) / 1000) });
-    const demand2027 = Math.round(populationIn("albay", 2027) / 1000);
-    const share = Math.round(((demand2027 - 400) / demand2027) * 1000) / 1000;
-    expect(row.forecast!.gap!.share).toBe(share);
+    // Monthly: 100 t a quarter is about 33.3 t a month; February's demand is 200 t.
+    expect(row.forecast!.demandMonthly).toMatchObject({ area: "albay", lastMonth: "2026-09" });
+    expect(row.forecast!.supplyMonthly![0]).toEqual({ month: "2026-07", value: 33.3 });
+    const feb = row.forecast!.gaps!.find((g) => g.month === "2027-02")!;
+    const share = Math.round(((200 - 100 / 3) / 200) * 1000) / 1000;
+    expect(feb).toEqual({ month: "2027-02", area: "albay", demandTonnes: 200, supplyTonnes: 33, share });
 
-    expect(market.rows.find((r) => r.crop.id === plain.id)!.forecast).toMatchObject({ production: null, demand: null, gap: null });
+    expect(market.rows.find((r) => r.crop.id === plain.id)!.forecast).toMatchObject({ production: null, demand: null, demandMonthly: null, gaps: null });
 
     expect(market.plantNow.map((p) => p.crop)).toEqual(["Dear crop", "Plain crop"]);
     const [first, second] = market.plantNow;
     expect(first).toMatchObject({ harvest: { from: "2027-02-07", to: "2027-03-09", month: "2027-02" }, price: { value: 62, index: 122 }, plantedForWindow: 0 });
-    expect(first.reasons).toContain(`Albay grows less than it eats (about ${Math.round(share * 100)}% short, estimate).`);
+    expect(first.reasons).toContain(`In February 2027, Albay is expected to grow about ${Math.round(share * 100)}% less than it eats (estimate).`);
     expect(second).toMatchObject({ plantedForWindow: 2, price: { area: "bicol", index: 100 } });
     expect(second.score).toBeCloseTo(-0.1, 3);
     expect(market.forecastSource.population).toContain("Census");

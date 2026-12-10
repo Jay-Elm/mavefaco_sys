@@ -65,7 +65,7 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
         return
       }
       const back = d.restored?.length ? ` Put back ${d.restored.length === 1 ? 'a missing crop' : `${d.restored.length} missing crops`}: ${d.restored.join(', ')}.` : ''
-      const fc = d.forecasts ? ` Forecasts recomputed for ${d.forecasts.price} crops' prices and ${d.forecasts.production} crops' production.` : ''
+      const fc = d.forecasts ? ` Forecasts recomputed: ${d.forecasts.demand ?? 0} crops' monthly demand, ${d.forecasts.price} crops' prices, ${d.forecasts.production} crops' production.` : ''
       setSyncNote((d.errors?.length ? `Updated ${d.prices + d.production} figures; some PSA tables didn't answer (${d.errors[0]}).` : `Updated ${d.prices} prices, ${d.production} production and ${d.consumption ?? 0} consumption figures.`) + fc + back)
       setReload((n) => n + 1)
     } catch {
@@ -183,8 +183,9 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
       <section aria-labelledby="forecast-h" className="scroll-mt-4">
         <h2 id="forecast-h" className="text-lg font-semibold text-soil mb-1">Demand forecast</h2>
         <p className="text-xs text-gray-500 mb-2 max-w-3xl">
-          No public source publishes monthly crop demand, so it is read from PSA&apos;s farmgate prices (a crop in demand fetches more) and
-          estimated yearly from PSA&apos;s food consumption per person and the population. Forecasts are recomputed after every PSA update.
+          Estimated demand per month, for the last 5 years and the next 12 months, against what the area grows. No agency publishes
+          crop demand by month, so it is estimated from PSA&apos;s food consumption per person, the population and when the country
+          harvests the crop. The PSA farmgate price is under Price. Forecasts are recomputed after every PSA update.
         </p>
         <ForecastPanel data={data} token={token} cropId={forecastCrop} onCropChange={setForecastCrop} />
       </section>
@@ -342,7 +343,7 @@ function Detail({ row: r, months, w, onShowForecast }: { row: MarketRow; months:
             )}
             {onShowForecast && (
               <button onClick={onShowForecast} className="inline-flex items-center gap-1 text-xs font-medium text-paddy hover:underline">
-                <LineChart size={13} aria-hidden /> See its 5-year prices and forecast
+                <LineChart size={13} aria-hidden /> See its demand forecast
               </button>
             )}
             {r.crop.source && (

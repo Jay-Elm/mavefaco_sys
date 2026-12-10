@@ -2,7 +2,8 @@ import { prisma } from "@/lib/prisma";
 import { expectedSupply, toDateString, todayPH, addDays } from "@/lib/planting";
 import { DEMAND_WEEKS, PRICE_MONTHS, marketAlerts, marketByCrop, suggestedCrops, type SaleLine } from "@/lib/market";
 import { AREAS, PSA_CREDIT, type Area, type SyncArea } from "@/lib/psa";
-import { demandSeries, supplyGap, type ConsumptionYear } from "@/lib/demandEstimate";
+import { demandSeries, type ConsumptionYear } from "@/lib/demandEstimate";
+import { monthGap, monthKey, monthlyDemand, quartersToMonths, type MonthGap } from "@/lib/monthlyDemand";
 import { MIN_SEASONAL_YEARS, SEASONAL_YEARS, plantNow, type MonthPoint } from "@/lib/plantNow";
 import { POPULATION_SOURCE } from "@/lib/population";
 
@@ -75,7 +76,7 @@ export async function loadMarket(now: Date = new Date()) {
         crop: r.crop,
         price: f?.price ? { area: f.price.area, mape: f.price.mape, points: f.price.points } : null,
         seasonal: f?.seasonal ?? null,
-        gap: f?.gap ?? null,
+        gaps: f?.gaps ?? null,
         signal: r.signal,
         plantedForWindow: w
           ? plantings.filter((p) => p.cropType.id === r.crop.id && toDateString(p.harvestStart) <= w.to && toDateString(p.harvestEnd) >= w.from).length
@@ -202,8 +203,18 @@ export interface CropForecastView {
   seasonal: (number | null)[] | null;
   /** Estimated yearly demand (tonnes) in the production forecast's area (Albay without one). */
   demand: { area: SyncArea; years: ReturnType<typeof demandSeries> } | null;
-  /** Estimated demand against the next four quarters' expected production. */
-  gap: ReturnType<typeof supplyGap>;
+  /**
+   * Estimated monthly demand in tonnes (monthlyDemand.ts), forecast 12
+   * months past the current month, in the same area.
+   */
+  demandMonthly: {
+    area: SyncArea; method: string; mape: number; mapeHoltWinters: number; mapeNaive: number;
+    lastMonth: string; observations: number; points: MonthPoint[];
+  } | null;
+  /** Expected monthly production in that area: the production forecast's quarters spread over their months. */
+  supplyMonthly: { month: string; value: number }[] | null;
+  /** Each forecast month's demand against expected production, when both are known. */
+  gaps: MonthGap[] | null;
 }
 
 /** Years of estimated demand shown before the current one. */
@@ -214,7 +225,7 @@ const DEMAND_YEARS_BACK = 5;
  * demand estimate per crop.
  */
 async function loadForecasts(today: string): Promise<Map<number, CropForecastView>> {
-  const [y, m] = today.split("-").map(Number);
+  const [y] = today.split("-").map(Number);
   const [stored, consumption, seasonalRows] = await Promise.all([
     prisma.cropForecast.findMany(),
     prisma.marketConsumption.findMany({ select: { cropTypeId: true, year: true, perCapitaKg: true }, orderBy: { year: "asc" } }),
@@ -238,14 +249,11 @@ async function loadForecasts(today: string): Promise<Map<number, CropForecastVie
     const list = seasonal.get(key) ?? seasonal.set(key, Array(12).fill(null)).get(key)!;
     list[r.month - 1] = Math.round(Number(r.index) * 10) / 10;
   }
-  // The demand year set against the next four quarters: the one six months ahead.
-  const gapYear = m > 6 ? y + 1 : y;
-
   const cons = new Map<number, ConsumptionYear[]>();
   for (const c of consumption) (cons.get(c.cropTypeId) ?? cons.set(c.cropTypeId, []).get(c.cropTypeId)!).push(c);
 
   const out = new Map<number, CropForecastView>();
-  const get = (id: number) => out.get(id) ?? out.set(id, { price: null, seasonal: null, production: null, demand: null, gap: null }).get(id)!;
+  const get = (id: number) => out.get(id) ?? out.set(id, { price: null, seasonal: null, production: null, demand: null, demandMonthly: null, supplyMonthly: null, gaps: null }).get(id)!;
   for (const f of stored) {
     const base = { area: f.area as SyncArea, method: f.method, mape: f.mape, mapeHoltWinters: f.mapeHoltWinters, mapeNaive: f.mapeNaive, observations: f.observations };
     const points = f.points as unknown as MonthPoint[];
@@ -254,6 +262,8 @@ async function loadForecasts(today: string): Promise<Map<number, CropForecastVie
       v.price = { ...base, lastMonth: ym(f.lastYear, f.lastPeriod), points };
       v.seasonal = seasonal.get(`${f.cropTypeId}:${f.area}`) ?? null;
     }
+    else if (f.series === "demand")
+      get(f.cropTypeId).demandMonthly = { ...base, lastMonth: ym(f.lastYear, f.lastPeriod), points };
     else if (f.series === "production")
       get(f.cropTypeId).production = {
         ...base,
@@ -266,8 +276,22 @@ async function loadForecasts(today: string): Promise<Map<number, CropForecastVie
     const area = v.production?.area ?? "albay";
     const years = demandSeries(list, area, y - DEMAND_YEARS_BACK, y + 1);
     if (years.length > 0) v.demand = { area, years };
-    const next4 = v.production && v.production.points.length >= 4 ? v.production.points.slice(-4) : null;
-    v.gap = next4 ? supplyGap(list, area, gapYear, next4.reduce((s, p) => s + p.value, 0)) : null;
+  }
+  for (const v of out.values()) {
+    if (v.production) {
+      const months = quartersToMonths(new Map(v.production.points.map((p) => [p.year * 4 + p.quarter - 1, p.value])));
+      v.supplyMonthly = [...months].sort((a, b) => a[0] - b[0]).map(([i, t]) => ({ month: monthKey(i), value: Math.round(t * 10) / 10 }));
+    }
+    const dm = v.demandMonthly;
+    if (dm && v.supplyMonthly && v.production?.area === dm.area) {
+      const supply = new Map(v.supplyMonthly.map((p) => [p.month, p.value]));
+      v.gaps = dm.points
+        .map((p) => {
+          const month = ym(p.year, p.period);
+          return supply.has(month) ? monthGap(month, dm.area, p.value, supply.get(month)!) : null;
+        })
+        .filter((g): g is MonthGap => g !== null);
+    }
   }
   return out;
 }
@@ -297,10 +321,12 @@ export async function loadForecastHistory(cropTypeId: number) {
   const stored = await prisma.cropForecast.findMany({ where: { cropTypeId }, select: { series: true, area: true, lastYear: true, lastPeriod: true } });
   const priceF = stored.find((f) => f.series === "price");
   const prodF = stored.find((f) => f.series === "production");
+  const demandF = stored.find((f) => f.series === "demand");
   const priceArea = (priceF?.area ?? "albay") as SyncArea;
   const prodArea = (prodF?.area ?? "albay") as SyncArea;
+  const demandArea = (demandF?.area ?? prodArea) as SyncArea;
 
-  const [prices, production] = await Promise.all([
+  const [prices, production, consumption, quarters] = await Promise.all([
     prisma.marketPrice.findMany({
       where: { cropTypeId, area: priceArea },
       orderBy: [{ year: "desc" }, { month: "desc" }],
@@ -313,7 +339,20 @@ export async function loadForecastHistory(cropTypeId: number) {
       take: HISTORY_QUARTERS,
       select: { year: true, quarter: true, tonnes: true },
     }),
+    prisma.marketConsumption.findMany({ where: { cropTypeId }, select: { year: true, perCapitaKg: true }, orderBy: { year: "asc" } }),
+    // Every quarter, nationally (the demand's monthly pattern) and in the demand's area (its supply).
+    prisma.marketProduction.findMany({
+      where: { cropTypeId, area: { in: [...new Set(["philippines", demandArea])] } },
+      select: { area: true, year: true, quarter: true, tonnes: true },
+    }),
   ]);
+  const quarterMap = (area: string) => new Map(quarters.filter((q) => q.area === area).map((q) => [q.year * 4 + q.quarter - 1, q.tonnes]));
+  const demandMonths = monthlyDemand(consumption, demandArea, quarterMap("philippines"), 2016);
+  const supplyMonths = [...quartersToMonths(quarterMap(demandArea))].sort((a, b) => a[0] - b[0]);
+  const lastMonths = <T,>(list: T[], index: (t: T) => number) => {
+    const newestM = list.length ? index(list.at(-1)!) : 0;
+    return list.filter((t) => index(t) > newestM - HISTORY_MONTHS);
+  };
   // Only months within HISTORY_MONTHS of the newest one (gaps don't stretch it back).
   const newest = prices[0] ? prices[0].year * 12 + prices[0].month - 1 : 0;
   const newestQ = production[0] ? production[0].year * 4 + production[0].quarter - 1 : 0;
@@ -332,6 +371,16 @@ export async function loadForecastHistory(cropTypeId: number) {
         .filter((q) => q.year * 4 + q.quarter - 1 > newestQ - HISTORY_QUARTERS)
         .reverse()
         .map((q) => ({ year: q.year, quarter: q.quarter, tonnes: Math.round(q.tonnes * 10) / 10 })),
+    },
+    /** Estimated monthly demand (monthlyDemand.ts); `estimate`: the year's consumption is projected or its pattern borrowed. */
+    demand: {
+      area: demandArea,
+      points: lastMonths(demandMonths, (m) => m.index).map((m) => ({ month: monthKey(m.index), value: m.tonnes, estimate: m.projected })),
+    },
+    /** The demand area's production, spread over months. */
+    supply: {
+      area: demandArea,
+      points: lastMonths(supplyMonths, ([i]) => i).map(([i, t]) => ({ month: monthKey(i), value: Math.round(t * 10) / 10 })),
     },
   };
 }

@@ -70,7 +70,7 @@ test.describe.serial("Staff: crops, products and the Market", () => {
     await expect(row.getByRole("cell", { name: /₱61\.50\/kg\s*Bicol, August 2026/ })).toBeVisible();
   });
 
-  test("Market: what to plant now, and the crop's 5-year prices and forecast", async ({ page }) => {
+  test("Market: what to plant now, and the crop's monthly demand and price forecasts", async ({ page }) => {
     // A stored forecast (computed after each PSA update) from two months ago to 14 months ahead, and 5 years of Albay prices.
     const now = new Date();
     const base = now.getFullYear() * 12 + now.getMonth();
@@ -97,6 +97,27 @@ test.describe.serial("Staff: crops, products and the Market", () => {
        ON CONFLICT ("cropTypeId", series) DO UPDATE SET points = EXCLUDED.points`,
       [id, Math.floor((base - 3) / 12), ((base - 3) % 12) + 1, JSON.stringify(points)],
     );
+    // Monthly demand: consumption 2016-2022, national and Albay production by quarter, and a stored demand forecast.
+    await db.query(
+      `INSERT INTO "MarketConsumption" ("cropTypeId", year, "perCapitaKg", "fetchedAt")
+       SELECT $1, y, 2, now() FROM generate_series(2016, 2022) y ON CONFLICT DO NOTHING`,
+      [id],
+    );
+    const lastQ = Math.floor((base - 3) / 3);
+    await db.query(
+      `INSERT INTO "MarketProduction" ("cropTypeId", area, year, quarter, tonnes, "fetchedAt")
+       SELECT $1, a, q / 4, q % 4 + 1, CASE WHEN a = 'philippines' THEN 50000 + 20000 * (q % 4) ELSE 300 END, now()
+       FROM generate_series($2::int, $3::int) q, unnest(ARRAY['philippines', 'albay']) a
+       ON CONFLICT DO NOTHING`,
+      [id, lastQ - 24, lastQ],
+    );
+    const demandPoints = points.map((p) => ({ ...p, value: 250, lower: 200, upper: 300 }));
+    await db.query(
+      `INSERT INTO "CropForecast" ("cropTypeId", series, area, method, mape, "mapeHoltWinters", "mapeNaive", "lastYear", "lastPeriod", observations, points)
+       VALUES ($1, 'demand', 'albay', 'holt-winters', 3.2, 3.2, 6, $2, $3, 120, $4)
+       ON CONFLICT ("cropTypeId", series) DO UPDATE SET points = EXCLUDED.points`,
+      [id, Math.floor((base - 3) / 12), ((base - 3) % 12) + 1, JSON.stringify(demandPoints)],
+    );
     await db.end();
 
     await signInBySession(page, SEED.farmer.email);
@@ -105,6 +126,14 @@ test.describe.serial("Staff: crops, products and the Market", () => {
     await expect(card).toContainText("₱60.00/kg");
     await expect(card).toContainText(/prices in Albay averaged/);
     await card.getByRole("button", { name: "See its forecast" }).click();
+    // Monthly demand first.
+    await expect(page.locator("figcaption", { hasText: /Eggplant: estimated demand per month, Albay, last 5 years and forecast/ })).toBeVisible();
+    await expect(page.getByText(/off by 3% on average \(same month last year: 6%\)/)).toBeVisible();
+    await expect(page.getByText(/no one records the area's actual demand/)).toBeVisible();
+    await page.getByText("Month by month").click();
+    await expect(page.getByRole("cell", { name: "200 t–300 t" }).first()).toBeVisible();
+    // Then the price.
+    await page.getByRole("tab", { name: "Price" }).click();
     await expect(page.locator("figcaption", { hasText: /Eggplant: farmgate price per kg, Albay, last 5 years and forecast/ })).toBeVisible();
     await expect(page.getByText(/off by 13% on average \(same month last year: 20%\)/)).toBeVisible();
     await page.getByText("Month by month").click();

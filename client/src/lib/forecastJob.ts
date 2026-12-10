@@ -3,12 +3,16 @@ import { prisma } from "@/lib/prisma";
 import { todayPH } from "@/lib/planting";
 import { SYNC_AREAS, type SyncArea } from "@/lib/psa";
 import { forecastSeries, MIN_SEASONS, recentRun, type Forecast } from "@/lib/forecast";
+import type { ConsumptionYear } from "@/lib/demandEstimate";
+import { monthlyDemand } from "@/lib/monthlyDemand";
 
 /**
  * Recomputes every crop's stored forecasts (CropForecast) from the PSA
  * figures in the database: the monthly farmgate price, 12 months past the
- * current month, and the quarterly production, 4 quarters past the current
- * quarter. Run after each PSA update (weekly cron, staff "Update PSA figures
+ * current month, the quarterly production, 4 quarters past the current
+ * quarter, and the estimated monthly demand (monthlyDemand.ts), 12 months
+ * past the current month, in the production forecast's area (Albay without
+ * one). Run after each PSA update (weekly cron, staff "Update PSA figures
  * now"); pages only read the results.
  *
  * Each series uses the first area, in the order Albay, Bicol, Philippines,
@@ -17,14 +21,14 @@ import { forecastSeries, MIN_SEASONS, recentRun, type Forecast } from "@/lib/for
  * gap longer than two periods).
  */
 
-export type Series = "price" | "production";
+export type Series = "price" | "production" | "demand";
 
 /** How far behind the crop's newest PSA figure an area may be and still be used. */
-const LAG_ALLOWED: Record<Series, number> = { price: 3, production: 1 };
+const LAG_ALLOWED: Record<Series, number> = { price: 3, production: 1, demand: 3 };
 /** Season length: 12 months, 4 quarters. */
-const SEASON: Record<Series, number> = { price: 12, production: 4 };
+const SEASON: Record<Series, number> = { price: 12, production: 4, demand: 12 };
 /** Never forecast further than this many periods past the last figure. */
-const MAX_STEPS: Record<Series, number> = { price: 24, production: 8 };
+const MAX_STEPS: Record<Series, number> = { price: 24, production: 8, demand: 24 };
 
 export interface ForecastPoint { year: number; period: number; value: number; lower: number; upper: number }
 
@@ -60,6 +64,9 @@ export function forecastCrop(byArea: ByArea, series: Series, until: number): Ser
 /** Period index to { year, period } (period: month 1-12 or quarter 1-4). */
 const unindex = (i: number, m: number) => ({ year: Math.floor(i / m), period: (i % m) + 1 });
 const round2 = (n: number) => Math.round(n * 100) / 100;
+const round1 = (n: number) => Math.round(n * 10) / 10;
+/** First year of the monthly demand history (PSA consumption starts in 2016). */
+const DEMAND_FROM = 2016;
 
 export function toPoints(f: SeriesForecast, series: Series): ForecastPoint[] {
   const m = SEASON[series];
@@ -76,11 +83,13 @@ export async function computeForecasts(now: Date = new Date()) {
   const until: Record<Series, number> = {
     price: y * 12 + (mo - 1) + 12,
     production: y * 4 + Math.floor((mo - 1) / 3) + 4,
+    demand: y * 12 + (mo - 1) + 12,
   };
 
-  const [prices, production] = await Promise.all([
+  const [prices, production, consumption] = await Promise.all([
     prisma.marketPrice.findMany({ select: { cropTypeId: true, area: true, year: true, month: true, pricePerKg: true } }),
     prisma.marketProduction.findMany({ select: { cropTypeId: true, area: true, year: true, quarter: true, tonnes: true } }),
+    prisma.marketConsumption.findMany({ select: { cropTypeId: true, year: true, perCapitaKg: true }, orderBy: { year: "asc" } }),
   ]);
 
   const byCrop = new Map<string, ByArea>();
@@ -116,11 +125,41 @@ export async function computeForecasts(now: Date = new Date()) {
     });
   }
 
+  // Estimated monthly demand, in the production forecast's area.
+  const national = new Map<number, Map<number, number>>();
+  for (const q of production)
+    if (q.area === "philippines") (national.get(q.cropTypeId) ?? national.set(q.cropTypeId, new Map()).get(q.cropTypeId)!).set(q.year * 4 + q.quarter - 1, q.tonnes);
+  const cons = new Map<number, ConsumptionYear[]>();
+  for (const c of consumption) (cons.get(c.cropTypeId) ?? cons.set(c.cropTypeId, []).get(c.cropTypeId)!).push(c);
+  for (const [id, list] of cons) {
+    const area = (data.find((d) => d.series === "production" && d.cropTypeId === id)?.area ?? "albay") as SyncArea;
+    const months = monthlyDemand(list, area, national.get(id) ?? new Map(), DEMAND_FROM);
+    if (months.length === 0) continue;
+    const f = forecastCrop(new Map([[area, new Map(months.map((p) => [p.index, p.tonnes]))]]), "demand", until.demand);
+    if (!f) continue;
+    const last = unindex(f.last, 12);
+    data.push({
+      cropTypeId: id,
+      series: "demand",
+      area,
+      method: f.forecast.method,
+      mape: round2(f.forecast.mape),
+      mapeHoltWinters: round2(f.forecast.mapeHoltWinters),
+      mapeNaive: round2(f.forecast.mapeNaive),
+      params: f.forecast.params ? { ...f.forecast.params } : Prisma.JsonNull,
+      lastYear: last.year,
+      lastPeriod: last.period,
+      observations: f.observations,
+      points: toPoints(f, "demand").map((p) => ({ ...p, value: round1(p.value), lower: round1(Math.max(0, p.lower)), upper: round1(p.upper) })) as unknown as Prisma.InputJsonValue,
+    });
+  }
+
   // Replaced all at once, so a crop that lost its figures loses its forecast too.
   await prisma.$transaction([prisma.cropForecast.deleteMany(), prisma.cropForecast.createMany({ data })]);
   return {
     price: data.filter((d) => d.series === "price").length,
     production: data.filter((d) => d.series === "production").length,
+    demand: data.filter((d) => d.series === "demand").length,
   };
 }
 

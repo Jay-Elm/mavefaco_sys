@@ -43,7 +43,7 @@ export default function PlantNowList({ data, forStaff, onShowForecast }: { data:
     <div>
       <p className="text-xs text-gray-500 mb-2 max-w-3xl">
         Ranked by what the market should look like at harvest if planted today: the crop&apos;s usual price that month over the last 5 years
-        (PSA), whether the area grows less than it eats, this marketplace&apos;s own sales, and members&apos; plantings already due then.
+        (PSA), whether the area grows less than it eats that month (estimated monthly demand), this marketplace&apos;s own sales, and members&apos; plantings already due then.
         Only crops with a growing time can be ranked ({picks.length} of the {withTime} that have one{forStaff ? '; add more on Crop Types' : ''}).
       </p>
       {picks.length === 0 ? (
