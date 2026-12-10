@@ -81,7 +81,7 @@ For each crop with a growing time and a forecast:
 - "What to plant now" card on the Market page and the farmer Overview; the planting form shows the forecast for the crop's harvest month.
 - Screenshots at phone, tablet and desktop widths.
 
-**Round A5: growing times coverage**
+**Round A5: growing times coverage** (done 2026-12-10: Pako, Papaya, Green Papaya from DA/ATI guides; no other DA/ATI figures found online, fruit trees left out; the rest on a list for DA Tabaco, entered by staff)
 - Find DA/ATI growing times for the crops that have a forecast but no growing time (start with the ~60 with consumption data); staff can also enter them.
 
 **Round A6: documents**

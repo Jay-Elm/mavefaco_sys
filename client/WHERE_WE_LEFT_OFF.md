@@ -1,6 +1,6 @@
 # Where We Left Off
 
-_Updated: 2026-12-09 (Plan A for SOP 4: rounds A1 to A4; the panel's approval is taken as given, deadline Friday 2026-12-11)_
+_Updated: 2026-12-10 (Plan A for SOP 4: rounds A1 to A5; the panel's approval is taken as given, deadline Friday 2026-12-11)_
 
 ## Current state
 
@@ -66,6 +66,7 @@ Feature-complete for the capstone scope and through three structured hardening p
    - **Real run (2026-12-09, local):** 78 crops get a price forecast (15 Albay, 11 Bicol, 52 Philippines) and 142 a production forecast; Holt-Winters won for 53, same month last year for 25; median error 23% (quartiles 17% and 29%). Ampalaya 19%, eggplant 13%, munggo 9%, carrot 58%.
    - **A3, demand estimate and what to plant now:** `src/lib/demandEstimate.ts` and `src/lib/plantNow.ts`; `GET /api/market` returns `forecast` per crop and `plantNow`. The price part of the score uses the crop's **5-year seasonal pattern** (each month against its year's average, 2022-2026, at least 3 years), not the single forecast month: with "same month last year" chosen, one odd year (corn, March 2026) would otherwise decide it. Real run (Dec 2026): 16 of the 19 crops with growing times ranked; top ginger, munggo, ampalaya, corn; bottom carrot, cassava, cabbage, camote, potato (Feb-Mar highland glut). `loadMarket()` +68 ms.
    - **A4, screens:** Market page (staff and farmers): **What to plant now** replaces the sales-only "Crops worth planting" (the staff advisory draft uses it too), then **Demand forecast** (crop picker; Price: 5 years of PSA prices and the forecast with its likely range, a Now line and hover; Demand vs supply: yearly estimated demand against production, estimates hatched; how sure, month by month, sources); the crop table's detail links to it. Farmer overview: the Market card lists the top 3 to plant. New Planting: "If planted today" under the market reading. `GET /api/market/history` feeds the graph. Screenshots checked at 390, 1024, 1280 and 1440 px. **The Terms page still says market signals come only from the marketplace's own sales: update it with the Terms Claude Doc in A6.**
+   - **A5, growing times (2026-12-10):** DA and ATI guides online cover few of the crops still without one. Added Pako, Papaya and Green Papaya (migration `growing_times_a5`). Fruit trees are left out on purpose (years to bear, past the 12-month forecast). Owner's choice: no newspaper or blog figures. The ~30 short-season crops left go on a list for DA Tabaco or the coop's agronomist; staff enter the answers on the Admin crop page.
 
 ---
 
