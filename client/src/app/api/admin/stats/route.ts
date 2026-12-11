@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     if (!authorize(user, [ROLES.ADMIN, ROLES.MANAGER]))
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-    const [userCount, approvedProductCount, pendingProductCount, suspendedProductCount, orderCount, revenueAgg, recentOrders] =
+    const [userCount, approvedProductCount, pendingProductCount, suspendedProductCount, transactionCount, revenueAgg, recentOrders] =
       await Promise.all([
         prisma.user.count({ where: { deletedAt: null } }),
         prisma.product.count({ where: { approved: true, archivedAt: null } }),
@@ -19,7 +19,8 @@ export async function GET(req: NextRequest) {
         // but it waits on its farmer, not on staff, so it's counted apart.
         prisma.product.count({ where: { approved: false, archivedAt: null, suspendedAt: null } }),
         prisma.product.count({ where: { archivedAt: null, suspendedAt: { not: null } } }),
-        prisma.order.count(),
+        // Transactions = completed sales (delivered orders), like revenue.
+        prisma.order.count({ where: { status: "delivered" } }),
         prisma.order.aggregate({ _sum: { totalAmount: true }, where: { status: 'delivered' } }),
         prisma.order.findMany({
           take: 5,
@@ -35,7 +36,7 @@ export async function GET(req: NextRequest) {
       approvedProductCount,
       pendingProductCount,
       suspendedProductCount,
-      orderCount,
+      transactionCount,
       totalRevenue: Number(revenueAgg._sum.totalAmount ?? 0),
       recentOrders: recentOrders.map((o) => ({ ...o, totalAmount: Number(o.totalAmount) })),
     });

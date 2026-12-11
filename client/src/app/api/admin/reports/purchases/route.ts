@@ -6,7 +6,7 @@ import { parsePeriod } from "@/lib/period";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * GET /api/admin/reports/purchases?period=2026 (or 2026-11) — every item
+ * GET /api/admin/reports/purchases?period=2026 (or 2026-11, or 2026-11-05) — every item
  * customers bought in that year or month, one row per item, oldest first:
  * the cooperative's yearly purchase record, downloaded as a spreadsheet
  * from Reports. Nothing is moved or deleted; orders are kept for good.
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const period = parsePeriod(new URL(req.url).searchParams.get("period"));
-    if (!period) return NextResponse.json({ error: "Choose a year or a month" }, { status: 400 });
+    if (!period) return NextResponse.json({ error: "Choose a year, a month or a day" }, { status: 400 });
 
     const items = await prisma.orderItem.findMany({
       where: { order: { createdAt: { gte: period.from, lt: period.to } } },

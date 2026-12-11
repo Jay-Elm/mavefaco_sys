@@ -3,7 +3,7 @@ import { getActiveAuthUser } from "@/lib/getActiveAuthUser";
 import { authorize } from "@/lib/authorize";
 import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
-import { parsePeriod, phMonthKey } from "@/lib/period";
+import { parsePeriod, phDayKey, phMonthKey } from "@/lib/period";
 
 export async function GET(req: NextRequest) {
   try {
@@ -12,8 +12,8 @@ export async function GET(req: NextRequest) {
     if (!authorize(actor, [ROLES.ADMIN, ROLES.MANAGER]))
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-    // ?period=2026 or ?period=2026-11 limits the order figures to that year
-    // or month (Philippine time); without it, all time. Users and products
+    // ?period=2026, ?period=2026-11 or ?period=2026-11-05 limits the order
+    // figures to that year, month or day (Philippine time); without it, all time. Users and products
     // are always counted as they are now.
     const period = parsePeriod(new URL(req.url).searchParams.get("period"));
     const inPeriod = period ? { createdAt: { gte: period.from, lt: period.to } } : {};
@@ -64,8 +64,11 @@ export async function GET(req: NextRequest) {
       .filter((o) => o.status === "delivered")
       .reduce((s, o) => s + o.totalAmount, 0);
 
+    // A transaction is a completed sale: a delivered order. Orders placed
+    // counts every order, cancelled ones included.
     const summary = {
       totalRevenue: deliveredRevenue,
+      totalTransactions: orders.filter((o) => o.status === "delivered").length,
       totalOrders: orders.length,
       totalUsers: users.length,
       totalProducts: products.length,
@@ -81,20 +84,32 @@ export async function GET(req: NextRequest) {
       .map(([status, count]) => ({ status, count }))
       .sort((a, b) => b.count - a.count);
 
-    // Sales by month
-    const monthMap = new Map<string, { orders: number; revenue: number }>();
-    for (const o of orders) {
-      // Bucket by the month in the Philippines (UTC+8, no DST), not UTC:
-      // an order placed before 8am on the 1st belongs to the new month.
-      const key = phMonthKey(o.createdAt);
-      const entry = monthMap.get(key) ?? { orders: 0, revenue: 0 };
+    // Sales by month, and by day when one month or one day is shown.
+    // Bucketed by the date in the Philippines (UTC+8, no DST), not UTC: an
+    // order placed before 8am on the 1st belongs to the new month.
+    type Bucket = { orders: number; transactions: number; revenue: number };
+    const bucket = (map: Map<string, Bucket>, key: string, o: (typeof orders)[number]) => {
+      const entry = map.get(key) ?? { orders: 0, transactions: 0, revenue: 0 };
       entry.orders += 1;
-      if (o.status === "delivered") entry.revenue += o.totalAmount;
-      monthMap.set(key, entry);
+      if (o.status === "delivered") {
+        entry.transactions += 1;
+        entry.revenue += o.totalAmount;
+      }
+      map.set(key, entry);
+    };
+    const monthMap = new Map<string, Bucket>();
+    const dayMap = new Map<string, Bucket>();
+    const daily = period !== null && period.key.length >= 7;
+    for (const o of orders) {
+      bucket(monthMap, phMonthKey(o.createdAt), o);
+      if (daily) bucket(dayMap, phDayKey(o.createdAt), o);
     }
     const salesByMonth = Array.from(monthMap.entries())
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([month, data]) => ({ month, ...data }));
+    const salesByDay = Array.from(dayMap.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([day, data]) => ({ day, ...data }));
 
     // Users by role
     const roleMap = new Map<string, number>();
@@ -179,6 +194,7 @@ export async function GET(req: NextRequest) {
       summary,
       ordersByStatus,
       salesByMonth,
+      salesByDay,
       usersByRole,
       topProducts,
       salesByCategory,

@@ -4,24 +4,29 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { Loader2, TrendingUp, Leaf, Users, BarChart2, Download, Printer, CalendarDays, FileSpreadsheet } from 'lucide-react'
 import { csvCell, csvRow, downloadCSV } from '@/lib/csv'
-import { periodLabel, periodOptions } from '@/lib/period'
+import { isDayPeriod, periodLabel, periodOptions, phDayKey } from '@/lib/period'
 import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface ReportData {
-  /** The year or month shown ("2026", "2026-11"), or null for all time. */
+  /** The year, month or day shown ("2026", "2026-11", "2026-11-05"), or null for all time. */
   period: string | null
   /** Every month with orders, newest first, for the period dropdown. */
   orderMonths: string[]
   summary: {
     totalRevenue: number
+    /** Delivered orders: completed sales. */
+    totalTransactions: number
+    /** Every order placed, cancelled ones included. */
     totalOrders: number
     totalUsers: number
     totalProducts: number
     approvedProducts: number
   }
-  salesByMonth: { month: string; orders: number; revenue: number }[]
+  salesByMonth: { month: string; orders: number; transactions: number; revenue: number }[]
+  /** Filled when one month or one day is shown. */
+  salesByDay: { day: string; orders: number; transactions: number; revenue: number }[]
   ordersByStatus: { status: string; count: number }[]
   usersByRole: { role: string; count: number }[]
   topProducts: { name: string; category: string; farmer: string; unitsSold: number; revenue: number }[]
@@ -61,6 +66,32 @@ function formatMonth(ym: string) {
   })
 }
 
+function formatDay(ymd: string) {
+  const [y, m, d] = ymd.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-PH', {
+    weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
+  })
+}
+
+/** Summary figures shared by the cards and the full-report CSV. */
+function salesFigures(data: ReportData) {
+  const { totalRevenue, totalTransactions, totalOrders } = data.summary
+  return {
+    avgTransaction: totalTransactions > 0 ? totalRevenue / totalTransactions : 0,
+    completionRate: totalOrders > 0 ? (totalTransactions / totalOrders) * 100 : 0,
+  }
+}
+
+/** The breakdown under the cards: by day for a month or a day, else by month. */
+function breakdown(data: ReportData) {
+  const daily = data.period !== null && data.period.length >= 7
+  return daily
+    ? { title: 'Daily Breakdown', column: 'Day', file: `sales-daily-${data.period}.csv`,
+        rows: data.salesByDay.map((r) => ({ key: r.day, label: formatDay(r.day), ...r })) }
+    : { title: 'Monthly Breakdown', column: 'Month', file: 'sales-monthly.csv',
+        rows: data.salesByMonth.map((r) => ({ key: r.month, label: formatMonth(r.month), ...r })) }
+}
+
 function triggerDownload(filename: string, csv: string) {
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
   const url = URL.createObjectURL(blob)
@@ -78,11 +109,8 @@ function downloadFullReport(data: ReportData) {
   const row = (...cells: (string | number)[]) => csvRow(cells)
   const lines: string[] = []
 
-  const avgOrder = data.summary.totalOrders > 0
-    ? data.summary.totalRevenue / data.summary.totalOrders : 0
-  const deliveredCount = data.ordersByStatus.find((s) => s.status === 'delivered')?.count ?? 0
-  const deliveryRate = data.summary.totalOrders > 0
-    ? (deliveredCount / data.summary.totalOrders) * 100 : 0
+  const { avgTransaction, completionRate } = salesFigures(data)
+  const bd = breakdown(data)
 
   lines.push(row('Mayon Vegetable Farmers Agriculture Cooperative (MaVeFaCo) — Full Report', `Generated: ${new Date().toLocaleDateString('en-PH')}`))
   lines.push(row('Orders from', data.period ? periodLabel(data.period) : 'All time'))
@@ -91,15 +119,16 @@ function downloadFullReport(data: ReportData) {
   lines.push(e('SALES SUMMARY'))
   lines.push(row('Metric', 'Value'))
   lines.push(row('Total Revenue (PHP)', data.summary.totalRevenue.toFixed(2)))
-  lines.push(row('Total Orders', data.summary.totalOrders))
-  lines.push(row('Average Order Value (PHP)', avgOrder.toFixed(2)))
-  lines.push(row('Delivery Rate (%)', deliveryRate.toFixed(1)))
+  lines.push(row('Transactions (delivered orders)', data.summary.totalTransactions))
+  lines.push(row('Orders Placed (all statuses)', data.summary.totalOrders))
+  lines.push(row('Average Transaction Value (PHP)', avgTransaction.toFixed(2)))
+  lines.push(row('Completion Rate (%)', completionRate.toFixed(1)))
   lines.push('')
 
-  lines.push(e('MONTHLY BREAKDOWN'))
-  lines.push(row('Month', 'Orders', 'Revenue (PHP)'))
-  for (const r of data.salesByMonth)
-    lines.push(row(formatMonth(r.month), r.orders, r.revenue.toFixed(2)))
+  lines.push(e(bd.title.toUpperCase()))
+  lines.push(row(bd.column, 'Orders Placed', 'Transactions', 'Revenue (PHP)'))
+  for (const r of bd.rows)
+    lines.push(row(r.label, r.orders, r.transactions, r.revenue.toFixed(2)))
   lines.push('')
 
   lines.push(e('ORDERS BY STATUS'))
@@ -213,6 +242,8 @@ export default function ReportsPage() {
   const [refreshing, setRefreshing] = useState(false)
   const [archiving, setArchiving] = useState(false)
   const [archiveError, setArchiveError] = useState('')
+  // Today in the Philippines: the latest day the date box allows.
+  const [today] = useState(() => phDayKey(new Date()))
 
   useEffect(() => {
     if (!token) return
@@ -266,16 +297,19 @@ export default function ReportsPage() {
   if (error) return <div className="p-8 text-red-600 text-sm">{error}</div>
   if (!data) return null
 
-  const { summary, salesByMonth, ordersByStatus, usersByRole, topProducts, salesByCategory, farmerPerformance } = data
+  const { summary, ordersByStatus, usersByRole, topProducts, salesByCategory, farmerPerformance } = data
 
-  const maxMonthRevenue = Math.max(0, ...salesByMonth.map((r) => r.revenue))
+  const bd = breakdown(data)
+  const maxRowRevenue = Math.max(0, ...bd.rows.map((r) => r.revenue))
   const maxStatusCount  = Math.max(0, ...ordersByStatus.map((r) => r.count))
   const maxRoleCount    = Math.max(0, ...usersByRole.map((r) => r.count))
   const maxCatRevenue   = Math.max(0, ...salesByCategory.map((r) => r.revenue))
 
-  const avgOrderValue = summary.totalOrders > 0 ? summary.totalRevenue / summary.totalOrders : 0
-  const deliveredCount = ordersByStatus.find((s) => s.status === 'delivered')?.count ?? 0
-  const deliveryRate = summary.totalOrders > 0 ? (deliveredCount / summary.totalOrders) * 100 : 0
+  const { avgTransaction, completionRate } = salesFigures(data)
+  // The dropdown lists years and months; a day picked with the date box is
+  // added to it so the choice shows.
+  const options = periodOptions(data.orderMonths)
+  if (data.period && isDayPeriod(data.period)) options.unshift({ key: data.period, label: periodLabel(data.period) })
 
   return (
     <div className="p-4 sm:p-8">
@@ -293,16 +327,27 @@ export default function ReportsPage() {
               className="px-3 py-2 border border-gray-300 rounded-lg text-sm text-soil focus:outline-none focus:ring-2 focus:ring-paddy"
             >
               <option value="">All time</option>
-              {periodOptions(data.orderMonths).map((o) => (
+              {options.map((o) => (
                 <option key={o.key} value={o.key}>{o.label}</option>
               ))}
             </select>
+          </label>
+          <label className="inline-flex items-center gap-2 text-sm text-gray-600">
+            <span>or a day</span>
+            <input
+              type="date"
+              value={isDayPeriod(period) ? period : ''}
+              max={today}
+              onChange={(e) => setPeriod(e.target.value)}
+              aria-label="Day"
+              className="px-3 py-2 border border-gray-300 rounded-lg text-sm text-soil focus:outline-none focus:ring-2 focus:ring-paddy"
+            />
           </label>
           {refreshing && <Loader2 size={16} className="animate-spin text-gray-400" aria-label="Loading" />}
           <button
             onClick={downloadPurchases}
             disabled={!period || archiving}
-            title={period ? undefined : 'Choose a year or a month first'}
+            title={period ? undefined : 'Choose a year, a month or a day first'}
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {archiving ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}
@@ -327,7 +372,7 @@ export default function ReportsPage() {
 
       <p className="-mt-3 mb-5 text-sm text-gray-500">
         {data.period ? <>Orders and sales from <strong className="text-soil">{periodLabel(data.period)}</strong>.</> : 'Orders and sales from all time.'}{' '}
-        Users and product counts are as they are today. Every purchase stays on record; choose a year or month to download its purchases.
+        A transaction is a delivered order. Users and product counts are as they are today. Every purchase stays on record; choose a year, month or day to download its purchases.
       </p>
       {archiveError && <p role="alert" className="-mt-3 mb-5 text-sm text-red-600">{archiveError}</p>}
 
@@ -353,12 +398,13 @@ export default function ReportsPage() {
       {tab === 'sales' && (
         <div className="space-y-6">
           {/* Summary cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
             {[
               { label: 'Total Revenue', value: peso(summary.totalRevenue), sub: 'from delivered orders' },
-              { label: 'Total Orders',  value: summary.totalOrders.toLocaleString(), sub: 'all statuses' },
-              { label: 'Avg Order Value', value: peso(avgOrderValue), sub: 'per order placed' },
-              { label: 'Delivery Rate', value: `${deliveryRate.toFixed(1)}%`, sub: `${deliveredCount} delivered` },
+              { label: 'Transactions',  value: summary.totalTransactions.toLocaleString(), sub: 'delivered orders only' },
+              { label: 'Orders Placed', value: summary.totalOrders.toLocaleString(), sub: 'cancelled included' },
+              { label: 'Avg Transaction', value: peso(avgTransaction), sub: 'revenue per transaction' },
+              { label: 'Completion Rate', value: `${completionRate.toFixed(1)}%`, sub: `${summary.totalTransactions} of ${summary.totalOrders} orders delivered` },
             ].map(({ label, value, sub }) => (
               <div key={label} className="bg-white rounded-lg border border-gray-200 shadow-sm p-5">
                 <p className="text-2xl font-bold text-soil">{value}</p>
@@ -368,14 +414,14 @@ export default function ReportsPage() {
             ))}
           </div>
 
-          {/* Monthly breakdown */}
-          <Section title="Monthly Breakdown">
+          {/* Daily or monthly breakdown */}
+          <Section title={bd.title}>
             <div className="flex justify-end mb-4">
               <button
                 onClick={() => downloadCSV(
-                  'sales-monthly.csv',
-                  ['Month', 'Orders', 'Revenue (₱)'],
-                  salesByMonth.map((r) => [formatMonth(r.month), r.orders, r.revenue.toFixed(2)])
+                  bd.file,
+                  [bd.column, 'Orders Placed', 'Transactions', 'Revenue (₱)'],
+                  bd.rows.map((r) => [r.label, r.orders, r.transactions, r.revenue.toFixed(2)])
                 )}
                 className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-700 border border-gray-300 rounded-lg px-3 py-1.5 transition-colors"
               >
@@ -383,26 +429,28 @@ export default function ReportsPage() {
               </button>
             </div>
 
-            {salesByMonth.length === 0 ? (
-              <p className="text-center text-gray-500 py-6">No order data yet</p>
+            {bd.rows.length === 0 ? (
+              <p className="text-center text-gray-500 py-6">No orders in this period</p>
             ) : (
               <div className="overflow-x-auto">
-              <div className="min-w-[420px]">
-                <div className="grid grid-cols-[8rem_4rem_8rem_1fr] gap-4 pb-2 border-b border-gray-100 text-xs font-semibold text-gray-600">
-                  <span>Month</span>
+              <div className="min-w-[540px]">
+                <div className="grid grid-cols-[8rem_5rem_6rem_8rem_1fr] gap-4 pb-2 border-b border-gray-100 text-xs font-semibold text-gray-600">
+                  <span>{bd.column}</span>
                   <span className="text-center">Orders</span>
+                  <span className="text-center">Transactions</span>
                   <span className="text-right">Revenue</span>
                   <span className="pl-1">Scale</span>
                 </div>
-                {salesByMonth.map((row) => {
-                  const pct = maxMonthRevenue > 0 ? (row.revenue / maxMonthRevenue) * 100 : 0
+                {bd.rows.map((row) => {
+                  const pct = maxRowRevenue > 0 ? (row.revenue / maxRowRevenue) * 100 : 0
                   return (
                     <div
-                      key={row.month}
-                      className="grid grid-cols-[8rem_4rem_8rem_1fr] gap-4 items-center py-2.5 border-b border-gray-50"
+                      key={row.key}
+                      className="grid grid-cols-[8rem_5rem_6rem_8rem_1fr] gap-4 items-center py-2.5 border-b border-gray-50"
                     >
-                      <span className="text-sm text-gray-700">{formatMonth(row.month)}</span>
+                      <span className="text-sm text-gray-700">{row.label}</span>
                       <span className="text-sm text-center text-gray-600">{row.orders}</span>
+                      <span className="text-sm text-center text-gray-600">{row.transactions}</span>
                       <span className="text-sm text-right font-semibold text-paddy">{peso(row.revenue)}</span>
                       <div className="bg-gray-100 rounded-full h-4">
                         {pct > 0 && (

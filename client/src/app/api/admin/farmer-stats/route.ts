@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
               select: {
                 quantity: true,
                 price: true,
-                order: { select: { status: true } },
+                order: { select: { id: true, status: true } },
               },
             },
           },
@@ -40,10 +40,10 @@ export async function GET(req: NextRequest) {
       const productCount = farmer.products.length;
       const approvedCount = farmer.products.filter((p) => p.approved).length;
       const pendingCount = productCount - approvedCount;
-      const totalOrderItems = farmer.products.reduce(
-        (sum, p) => sum + p.orderItems.length,
-        0,
-      );
+      // Transactions = delivered orders with at least one of their items.
+      const transactions = new Set(
+        farmer.products.flatMap((p) => p.orderItems.filter((oi) => oi.order.status === "delivered").map((oi) => oi.order.id)),
+      ).size;
       const totalRevenue = farmer.products.reduce(
         (sum, p) =>
           sum +
@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
         productCount,
         approvedCount,
         pendingCount,
-        totalOrderItems,
+        transactions,
         totalRevenue,
       };
     });

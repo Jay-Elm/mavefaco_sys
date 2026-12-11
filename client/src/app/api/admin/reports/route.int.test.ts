@@ -16,13 +16,15 @@ afterEach(() => {
 });
 
 type Report = {
-  summary: { totalProducts: number; approvedProducts: number };
-  salesByMonth: { month: string; orders: number; revenue: number }[];
+  summary: { totalProducts: number; approvedProducts: number; totalTransactions: number; totalOrders: number; totalRevenue: number };
+  salesByMonth: { month: string; orders: number; transactions: number; revenue: number }[];
+  salesByDay: { day: string; orders: number; transactions: number; revenue: number }[];
   topProducts: { name: string; unitsSold: number; revenue: number }[];
   salesByCategory: { unitsSold: number }[];
   farmerPerformance: { id: number; unitsSold: number; productCount: number }[];
 };
-const report = async (as: SessionUser) => (await (await GET(request("/api/admin/reports", { as }))).json()) as Report;
+const report = async (as: SessionUser, period?: string) =>
+  (await (await GET(request(`/api/admin/reports${period ? `?period=${period}` : ""}`, { as }))).json()) as Report;
 
 async function order(customerId: number, productId: number, quantity: number, status: string, createdAt?: Date) {
   return prisma.order.create({
@@ -55,6 +57,36 @@ describe("GET /api/admin/reports accuracy (L7)", () => {
     await order((await createUser()).id, product.id, 1, "delivered", new Date("2026-09-30T23:00:00Z"));
 
     expect((await report(admin)).salesByMonth.map((m) => m.month)).toEqual(["2026-10"]);
+  });
+
+  it("counts delivered orders as transactions, and breaks a month or a day down by Philippine day", async () => {
+    const admin = await createUser({ role: "admin" });
+    const product = await createProduct((await createUser({ role: "farmer" })).id);
+    const customer = (await createUser()).id;
+    // Nov 5, 07:00 Manila = Nov 4, 23:00 UTC.
+    await order(customer, product.id, 2, "delivered", new Date("2026-11-04T23:00:00Z"));
+    await order(customer, product.id, 4, "cancelled", new Date("2026-11-05T03:00:00Z"));
+    await order(customer, product.id, 1, "delivered", new Date("2026-11-20T03:00:00Z"));
+    await order(customer, product.id, 9, "delivered", new Date("2026-12-01T03:00:00Z"));
+
+    const all = await report(admin);
+    expect(all.summary).toMatchObject({ totalTransactions: 3, totalOrders: 4, totalRevenue: 120 });
+    expect(all.salesByDay).toEqual([]);
+    expect(all.salesByMonth.find((m) => m.month === "2026-11")).toEqual({ month: "2026-11", orders: 3, transactions: 2, revenue: 30 });
+
+    const month = await report(admin, "2026-11");
+    expect(month.summary).toMatchObject({ totalTransactions: 2, totalOrders: 3, totalRevenue: 30 });
+    expect(month.salesByDay).toEqual([
+      { day: "2026-11-05", orders: 2, transactions: 1, revenue: 20 },
+      { day: "2026-11-20", orders: 1, transactions: 1, revenue: 10 },
+    ]);
+
+    const day = await report(admin, "2026-11-05");
+    expect(day.summary).toMatchObject({ totalTransactions: 1, totalOrders: 2, totalRevenue: 20 });
+    expect(day.salesByDay).toEqual([{ day: "2026-11-05", orders: 2, transactions: 1, revenue: 20 }]);
+
+    const csv = await purchases(request("/api/admin/reports/purchases?period=2026-11-05", { as: admin }));
+    expect(((await csv.json()) as { rows: unknown[] }).rows).toHaveLength(2);
   });
 
   it("leaves archived products out of product counts", async () => {

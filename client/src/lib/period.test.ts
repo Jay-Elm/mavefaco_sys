@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePeriod, periodLabel, periodOptions, phMonthKey } from "./period";
+import { isDayPeriod, parsePeriod, periodLabel, periodOptions, phDayKey, phMonthKey } from "./period";
 
 describe("parsePeriod", () => {
   it("a month runs from midnight on the 1st in the Philippines", () => {
@@ -15,8 +15,18 @@ describe("parsePeriod", () => {
     expect(p.from.toISOString()).toBe("2025-12-31T16:00:00.000Z");
     expect(p.to.toISOString()).toBe("2026-12-31T16:00:00.000Z");
   });
+  it("a day runs from midnight to midnight in the Philippines", () => {
+    const p = parsePeriod("2026-11-05")!;
+    expect(p.key).toBe("2026-11-05");
+    expect(p.from.toISOString()).toBe("2026-11-04T16:00:00.000Z");
+    expect(p.to.toISOString()).toBe("2026-11-05T16:00:00.000Z");
+    expect(parsePeriod("2026-12-31")!.to.toISOString()).toBe("2026-12-31T16:00:00.000Z");
+    expect(isDayPeriod("2026-11-05")).toBe(true);
+    expect(isDayPeriod("2026-11")).toBe(false);
+  });
   it("anything else means all time", () => {
-    for (const k of [null, undefined, "", "all", "2026-13", "2026-1", "26", "1999"]) expect(parsePeriod(k)).toBeNull();
+    for (const k of [null, undefined, "", "all", "2026-13", "2026-1", "26", "1999", "2026-02-30", "2026-11-5", "2026-11-32"])
+      expect(parsePeriod(k)).toBeNull();
   });
 });
 
@@ -24,6 +34,16 @@ describe("phMonthKey", () => {
   it("counts in Philippine time", () => {
     expect(phMonthKey(new Date("2026-10-31T16:30:00Z"))).toBe("2026-11");
     expect(phMonthKey(new Date("2026-10-31T15:59:00Z"))).toBe("2026-10");
+  });
+});
+
+describe("phDayKey", () => {
+  it("counts in Philippine time", () => {
+    expect(phDayKey(new Date("2026-11-04T16:30:00Z"))).toBe("2026-11-05");
+    expect(phDayKey(new Date("2026-11-04T15:59:00Z"))).toBe("2026-11-04");
+  });
+  it("labels a day in full", () => {
+    expect(periodLabel("2026-11-05")).toMatch(/November 5, 2026/);
   });
 });
 

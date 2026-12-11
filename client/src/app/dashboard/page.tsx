@@ -10,7 +10,7 @@ interface Stats {
   approvedProductCount: number
   pendingProductCount: number
   suspendedProductCount: number
-  orderCount: number
+  transactionCount: number
   totalRevenue: number
   recentOrders: {
     id: number
@@ -30,7 +30,7 @@ interface FarmerStat {
   productCount: number
   approvedCount: number
   pendingCount: number
-  totalOrderItems: number
+  transactions: number
   totalRevenue: number
 }
 
@@ -122,8 +122,9 @@ export default function DashboardOverviewPage() {
         <div className="bg-white rounded-lg border border-gray-200 p-5 flex items-center gap-4 shadow-sm">
           <div className="text-paddy-deep"><ShoppingCart size={22} /></div>
           <div>
-            <p className="text-2xl font-bold text-soil">{stats.orderCount}</p>
-            <p className="text-sm text-gray-500">Total Orders</p>
+            <p className="text-2xl font-bold text-soil">{stats.transactionCount}</p>
+            <p className="text-sm text-gray-500">Transactions</p>
+            <p className="text-xs mt-0.5 text-gray-500">Delivered orders</p>
           </div>
         </div>
 
@@ -155,7 +156,7 @@ export default function DashboardOverviewPage() {
                     <th className="px-5 py-3 text-center font-medium text-gray-500">Products</th>
                     <th className="px-5 py-3 text-center font-medium text-gray-500">Approved</th>
                     <th className="px-5 py-3 text-center font-medium text-gray-500">Pending</th>
-                    <th className="px-5 py-3 text-center font-medium text-gray-500">Orders</th>
+                    <th className="px-5 py-3 text-center font-medium text-gray-500">Transactions</th>
                     <th className="px-5 py-3 text-right font-medium text-gray-500">Revenue</th>
                   </tr>
                 </thead>
@@ -182,7 +183,7 @@ export default function DashboardOverviewPage() {
                       <td className="px-5 py-3 text-center text-gray-700">{f.productCount}</td>
                       <td className="px-5 py-3 text-center text-paddy font-medium">{f.approvedCount}</td>
                       <td className="px-5 py-3 text-center text-yellow-700 font-medium">{f.pendingCount}</td>
-                      <td className="px-5 py-3 text-center text-gray-700">{f.totalOrderItems}</td>
+                      <td className="px-5 py-3 text-center text-gray-700">{f.transactions}</td>
                       <td className="px-5 py-3 text-right font-semibold text-paddy">
                         ₱{f.totalRevenue.toFixed(2)}
                       </td>

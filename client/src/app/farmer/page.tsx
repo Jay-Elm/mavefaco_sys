@@ -20,7 +20,7 @@ const ANNOUNCEMENTS_SHOWN = 2
 
 interface Stats {
   productCount: number
-  orderCount: number
+  transactionCount: number
   totalRevenue: number
   outOfStock: number
   lowStock: number
@@ -57,16 +57,17 @@ export default function FarmerOverviewPage() {
         const productList = Array.isArray(products) ? products : []
         const productCount = productList.length
         const orderList = Array.isArray(orders) ? orders : []
-        const orderCount = orderList.length
+        // Transactions = completed sales (delivered orders), like revenue.
+        const delivered = orderList.filter((o: { status: string }) => o.status === 'delivered')
+        const transactionCount = delivered.length
         // Revenue = sum of own items in delivered orders only
-        const totalRevenue = orderList
-          .filter((o: { status: string }) => o.status === 'delivered')
+        const totalRevenue = delivered
           .reduce((sum: number, o: { items: { price: number; quantity: number }[] }) =>
             sum + (o.items ?? []).reduce((s, item) => s + item.price * item.quantity, 0), 0)
         const outOfStock = productList.filter((p: { stock: number }) => p.stock === 0).length
         const lowStock = productList.filter((p: { stock: number }) => p.stock > 0 && p.stock <= LOW_STOCK_THRESHOLD).length
         const expectedIncome = expectedIncomeTotal(Array.isArray(plantings) ? plantings : [])
-        setStats({ productCount, orderCount, totalRevenue, outOfStock, lowStock, expectedIncome })
+        setStats({ productCount, transactionCount, totalRevenue, outOfStock, lowStock, expectedIncome })
       })
       .finally(() => setLoading(false))
   }, [token, user, live])
@@ -100,10 +101,11 @@ export default function FarmerOverviewPage() {
 
         <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-sm text-gray-500">Orders</span>
+            <span className="text-sm text-gray-500">Transactions</span>
             <ShoppingCart size={18} className="text-paddy shrink-0" />
           </div>
-          <p className="text-3xl font-bold text-soil">{stats?.orderCount ?? 0}</p>
+          <p className="text-3xl font-bold text-soil">{stats?.transactionCount ?? 0}</p>
+          <p className="text-xs text-gray-500 mt-1">Delivered orders</p>
         </div>
 
         <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-5">
