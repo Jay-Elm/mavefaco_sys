@@ -81,3 +81,14 @@ export function periodOptions(monthKeys: string[]): { key: string; label: string
   }
   return out;
 }
+
+/**
+ * The period dropdown's choices: "Today" first, then the day picked with the
+ * date box (when it isn't today), then each year and its months.
+ */
+export function reportPeriodChoices(monthKeys: string[], today: string, current: string | null): { key: string; label: string }[] {
+  const short = new Date(`${today}T00:00:00Z`).toLocaleDateString("en-PH", { month: "short", day: "numeric", timeZone: "UTC" });
+  const out = [{ key: today, label: `Today (${short})` }];
+  if (current && isDayPeriod(current) && current !== today) out.push({ key: current, label: periodLabel(current) });
+  return [...out, ...periodOptions(monthKeys)];
+}

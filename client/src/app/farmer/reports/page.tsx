@@ -6,7 +6,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import { AlertTriangle, CalendarDays, CalendarRange, Coins, Download, Leaf, Loader2, Printer, ReceiptText, TrendingUp } from 'lucide-react'
 import { downloadCSV } from '@/lib/csv'
-import { isDayPeriod, periodLabel, periodOptions, phDayKey } from '@/lib/period'
+import { isDayPeriod, periodLabel, phDayKey, reportPeriodChoices } from '@/lib/period'
 import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
 import { orderStatusLabel } from '@/lib/orderStatus'
 import Pager, { usePaged } from '@/components/Pager'
@@ -190,8 +190,7 @@ export default function FarmerReportsPage() {
   const maxStatus = Math.max(0, ...data.ordersByStatus.map((s) => s.count))
   const maxProduct = Math.max(0, ...data.productSales.map((p) => p.revenue))
 
-  const options = periodOptions(data.orderMonths)
-  if (data.period && isDayPeriod(data.period)) options.unshift({ key: data.period, label: periodLabel(data.period) })
+  const options = reportPeriodChoices(data.orderMonths, today, data.period)
 
   return (
     <div className="p-4 sm:p-8">

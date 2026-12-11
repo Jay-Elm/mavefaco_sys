@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDayPeriod, parsePeriod, periodLabel, periodOptions, phDayKey, phMonthKey } from "./period";
+import { isDayPeriod, parsePeriod, periodLabel, periodOptions, phDayKey, phMonthKey, reportPeriodChoices } from "./period";
 
 describe("parsePeriod", () => {
   it("a month runs from midnight on the 1st in the Philippines", () => {
@@ -57,5 +57,16 @@ describe("period options", () => {
       { key: "2025-12", label: periodLabel("2025-12") },
     ]);
     expect(periodLabel("2026-11")).toMatch(/November 2026/);
+  });
+});
+
+describe("report period choices", () => {
+  it("start with Today, then a picked day, then years and months", () => {
+    const keys = (current: string | null) => reportPeriodChoices(["2026-11"], "2026-12-12", current).map((o) => o.key);
+    expect(reportPeriodChoices([], "2026-12-12", null)[0].label).toMatch(/^Today \(Dec 12\)$/);
+    expect(keys(null)).toEqual(["2026-12-12", "2026", "2026-11"]);
+    expect(keys("2026-12-12")).toEqual(["2026-12-12", "2026", "2026-11"]);
+    expect(keys("2026-11-05")).toEqual(["2026-12-12", "2026-11-05", "2026", "2026-11"]);
+    expect(keys("2026-11")).toEqual(["2026-12-12", "2026", "2026-11"]);
   });
 });

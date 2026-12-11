@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
 import { Loader2, TrendingUp, Leaf, Users, BarChart2, Download, Printer, CalendarDays, FileSpreadsheet } from 'lucide-react'
 import { csvCell, csvRow, downloadCSV } from '@/lib/csv'
-import { isDayPeriod, periodLabel, periodOptions, phDayKey } from '@/lib/period'
+import { isDayPeriod, periodLabel, phDayKey, reportPeriodChoices } from '@/lib/period'
 import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -313,10 +313,8 @@ export default function ReportsPage() {
   const maxCatRevenue   = Math.max(0, ...salesByCategory.map((r) => r.revenue))
 
   const { avgTransaction, completionRate } = salesFigures(data)
-  // The dropdown lists years and months; a day picked with the date box is
-  // added to it so the choice shows.
-  const options = periodOptions(data.orderMonths)
-  if (data.period && isDayPeriod(data.period)) options.unshift({ key: data.period, label: periodLabel(data.period) })
+  // Today, a day picked with the date box, then each year and its months.
+  const options = reportPeriodChoices(data.orderMonths, today, data.period)
 
   return (
     <div className="p-4 sm:p-8">
