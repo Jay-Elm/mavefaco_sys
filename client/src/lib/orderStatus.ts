@@ -50,3 +50,12 @@ export function orderActionLabel(next: string, deliveryMethod: string, staff = f
 
 /** Moves that hand the order over (or announce it is ready) wait for a GCash payment. */
 export const handsOver = (next: string) => next === 'shipped' || next === 'delivered'
+
+/** Badge colours for each stored status. */
+export const ORDER_STATUS_COLORS: Record<string, string> = {
+  pending: 'bg-yellow-100 text-yellow-800',
+  confirmed: 'bg-blue-100 text-blue-800',
+  shipped: 'bg-purple-100 text-purple-800',
+  delivered: 'bg-shoot text-paddy-deep',
+  cancelled: 'bg-red-100 text-red-600',
+}

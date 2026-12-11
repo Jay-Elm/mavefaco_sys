@@ -108,6 +108,10 @@ export const fmtKg = (n: number | null) =>
 export const fmtPesos = (n: number | null) =>
   n === null ? '—' : `₱${Math.round(n).toLocaleString('en-PH')}`
 
+/** Pesos and centavos ("₱1,250.50"), for sales and expenses. */
+export const fmtMoney = (n: number) =>
+  `${n < 0 ? '−' : ''}₱${Math.abs(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
 /** A price per kilo ("₱45.50/kg"). */
 export const fmtPerKg = (n: number) =>
   `₱${n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/kg`

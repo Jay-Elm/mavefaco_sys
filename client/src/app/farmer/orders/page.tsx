@@ -14,7 +14,7 @@ import { CopyButton, QrViewer } from '@/components/PayHelpers'
 import { ReceiptLink, ReceiptPicker } from '@/components/GcashPayPanel'
 import ExpectedDateBox from '@/components/ExpectedDateBox'
 import { fmtExpected } from '@/lib/orderUpdates'
-import { handsOver, nextOrderStatuses, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
+import { handsOver, nextOrderStatuses, ORDER_STATUS_COLORS, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
 import Pager, { usePaged } from '@/components/Pager'
 
 interface OrderRow {
@@ -43,13 +43,7 @@ interface OrderRow {
   refundTo: { name: string | null; number: string | null; qrUrl: string | null } | null
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  confirmed: 'bg-blue-100 text-blue-800',
-  shipped: 'bg-purple-100 text-purple-800',
-  delivered: 'bg-shoot text-paddy-deep',
-  cancelled: 'bg-red-100 text-red-600',
-}
+const STATUS_COLORS = ORDER_STATUS_COLORS
 
 const ACTION_STYLES: Record<string, string> = {
   confirmed: 'bg-blue-100 text-blue-700 hover:bg-blue-200',

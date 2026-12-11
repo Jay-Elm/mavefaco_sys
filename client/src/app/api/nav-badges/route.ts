@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { getActiveAuthUser } from "@/lib/getActiveAuthUser";
 import { ROLES } from "@/lib/roles";
 import { fromDateString, todayPH } from "@/lib/planting";
+import { unreadVisibleMessages } from "@/lib/unreadMessages";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
@@ -81,17 +82,4 @@ export async function GET(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "Failed to fetch badges" }, { status: 500 });
   }
-}
-
-/** Unread messages to the user, leaving out conversations they removed. */
-async function unreadVisibleMessages(userId: number) {
-  const [unread, hides] = await Promise.all([
-    prisma.message.findMany({ where: { receiverId: userId, read: false }, select: { senderId: true, createdAt: true } }),
-    prisma.conversationHide.findMany({ where: { userId } }),
-  ]);
-  const hiddenUntil = new Map(hides.map((h) => [h.otherId, h.hiddenAt]));
-  return unread.filter((m) => {
-    const hidden = hiddenUntil.get(m.senderId);
-    return !hidden || m.createdAt > hidden;
-  }).length;
 }

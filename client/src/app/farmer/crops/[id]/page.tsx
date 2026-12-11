@@ -8,7 +8,7 @@ import { useDialog } from '@/contexts/DialogContext'
 import { ArrowLeft, CheckCircle2, Coins, Loader2, Plus, Save, Sprout, Trash2, Wheat, XCircle } from 'lucide-react'
 import { daysBetween, todayPH } from '@/lib/planting'
 import {
-  EXPENSE_LABELS, INPUT, LOG_TYPES, fmtDate, fmtKg, fmtPerKg, fmtPesos, fmtWindow, plantingBadge,
+  EXPENSE_LABELS, INPUT, LOG_TYPES, fmtDate, fmtKg, fmtPerKg, fmtMoney, fmtPesos, fmtWindow, plantingBadge,
   type CropLog, type Planting, type PlantingExpense,
 } from '@/components/cropDisplay'
 import { PSA_AREA_LABEL } from '@/lib/income'
@@ -531,7 +531,6 @@ function LogSection({ planting: p, send, onChange }: { planting: Detail; send: S
 }
 
 /** Pesos with centavos, e.g. "₱1,480.50": expenses are exact amounts, not estimates. */
-const fmtMoney = (n: number) => `₱${n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 function ExpenseSection({ planting: p, send, onChange }: { planting: Detail; send: Send; onChange: (expenses: PlantingExpense[]) => void }) {
   const dialog = useDialog()

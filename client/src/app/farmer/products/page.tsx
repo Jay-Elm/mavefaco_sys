@@ -30,7 +30,7 @@ interface ProductRow {
 
 const fmtDate = (d: string | Date) => new Date(d).toLocaleDateString('en-PH')
 
-const LOW_STOCK_THRESHOLD = 5
+import { LOW_STOCK_THRESHOLD } from '@/lib/stock'
 
 type StatusFilter = 'all' | 'approved' | 'pending' | 'suspended'
 type StockFilter = 'all' | 'in' | 'low' | 'out'
