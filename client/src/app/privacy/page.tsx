@@ -32,11 +32,12 @@ const sections: LegalSection[] = [
             ['Authenticator secret (encrypted) and backup codes (hashed)', 'Staff', 'Two-step sign-in'],
             ["ID type, photos of the ID's front and back and a selfie holding it, the ID number's last four characters and a keyed fingerprint of it, the review result and reasons", 'Farmers', 'Confirm a farmer is a real member; stop one ID verifying two accounts'],
             ['GCash name, number and optional QR code', 'Farmers and customers', 'Farmers: to be paid. Customers: to fill in payments and to receive refunds'],
-            ['GCash reference, the name and number paid from, refund reference', "Customers' orders", 'Let the farmer find the payment or refund'],
+            ['GCash reference, the name and number paid from, an optional screenshot of the GCash receipt, refund reference', "Customers' orders", 'Let the farmer find the payment or refund'],
             ['Delivery map pin, address details and town', 'Customers', 'Deliver orders; check the delivery area'],
             ['Orders: items, amounts, statuses, dates', 'Customers and farmers', 'Fulfil and record each sale; sales reports'],
             ['Messages, photos sent in them, reviews', 'Customers and farmers', 'Talk about orders; product reviews'],
             ['Plantings, harvests and crop-log notes', 'Farmers', 'Expected supply, the Market page and the community advisory'],
+            ['Expenses recorded on plantings (optional)', 'Farmers', "Show the farmer's own profit; staff see only totals"],
             ['Activity log (who did what, when)', 'Staff, farmers, customers', 'Accountability for actions such as approvals, suspensions and order changes'],
             ['IP address', 'Everyone', 'Limit repeated sign-in, sign-up and other attempts, to stop abuse'],
           ]}
@@ -59,9 +60,9 @@ const sections: LegalSection[] = [
           rows={[
             ['Anyone, signed in or not', "A farmer's name, public seller page and products; reviewers' names with their reviews; harvest totals and crop advisories with no farm named"],
             ['A customer paying by GCash', "That farmer's GCash name, number and QR code"],
-            ['The farmer of an order', "The customer's name and email, the delivery pin and address, and the GCash account paid from; while a refund is owed, the customer's GCash details and QR code"],
+            ['The farmer of an order', "The customer's name and email, the delivery pin and address, the GCash account paid from and any receipt screenshot sent; while a refund is owed, the customer's GCash details and QR code"],
             ['The two people in a conversation', 'Its messages and photos (photos through links that stop working after an hour)'],
-            ['Managers and administrators', 'Account names, emails and roles; ID photos through links that stop working after five minutes; orders with the delivery town only, not the address or GCash details; listings, reviews, crop records and the activity log. Staff cannot read messages'],
+            ['Managers and administrators', 'Account names, emails and roles; ID photos through links that stop working after five minutes; orders with the delivery town only, not the address or GCash details; listings, reviews, crop records, the total expenses recorded per farmer and the activity log. Staff cannot read messages'],
           ]}
         />
         <p><strong>Outside services</strong> that handle data for us, only to run the marketplace:</p>
@@ -91,13 +92,13 @@ const sections: LegalSection[] = [
           rows={[
             ['ID photos and selfies', 'Deleted automatically 30 days after staff review them; photos of a replaced submission are deleted at once'],
             ['ID number (last four characters and fingerprint)', 'You delete your account'],
-            ['Account, GCash details, delivery spot, plantings and crop logs', 'You delete your account (or remove them yourself in Profile)'],
+            ['Account, GCash details, delivery spot, plantings, their crop logs and expenses', 'You delete your account (or remove them yourself in Profile and Crop Monitor)'],
             ['Messages and their photos', 'Either person in the conversation deletes their account. Removing a conversation only hides it from your list'],
-            ['Orders and the activity log', 'Kept as the marketplace\'s records; after account deletion they show "Deleted user" and lose the delivery address and GCash details'],
+            ['Orders and the activity log', 'Kept as the marketplace\'s records; after account deletion they show "Deleted user" and lose the delivery address, GCash details and receipt screenshots'],
             ['IP addresses used for attempt limits', "Cleared about a day after the limit's time window ends"],
           ]}
         />
-        <p><strong>Deleting your account</strong> (Profile → Delete my account) removes your name, email, password, two-step sign-in, ID submissions and photos, reviews, messages and their photos, notices, GCash details and QR code, delivery spots, and a farmer&apos;s plantings and crop logs; a farmer&apos;s products are archived. It is blocked while you have an active order or, for a farmer, while a customer is owed a refund. Accounts are not deleted automatically for being inactive.</p>
+        <p><strong>Deleting your account</strong> (Profile → Delete my account) removes your name, email, password, two-step sign-in, ID submissions and photos, reviews, messages and their photos, notices, GCash details and QR code, GCash receipt screenshots, delivery spots, and a farmer&apos;s plantings, crop logs and expenses; a farmer&apos;s products are archived. It is blocked while you have an active order or, for a farmer, while a customer is owed a refund. Accounts are not deleted automatically for being inactive.</p>
       </>
     ),
   },
@@ -110,7 +111,7 @@ const sections: LegalSection[] = [
           <li>All traffic to the marketplace is encrypted (HTTPS).</li>
           <li>Passwords are stored only as one-way hashes; nobody, staff included, can read them.</li>
           <li>Staff sign in with a password and an authenticator code; the authenticator secret is stored encrypted.</li>
-          <li>ID photos, chat photos and customers&apos; QR codes are kept in private storage and shown only through links that expire (five minutes for ID photos, one hour for the others).</li>
+          <li>ID photos, chat photos, customers&apos; QR codes and GCash receipt screenshots are kept in private storage and shown only through links that expire (five minutes for ID photos, one hour for the others).</li>
           <li>ID numbers are never stored whole: only a keyed fingerprint and the last four characters.</li>
           <li>Each role sees only what it needs (section 3); staff cannot see delivery addresses, GCash account details or messages.</li>
           <li>Repeated sign-in and sign-up attempts are limited, and important staff actions are written to an activity log.</li>

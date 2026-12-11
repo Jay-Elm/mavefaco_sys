@@ -4,6 +4,7 @@ import { authorize } from "@/lib/authorize";
 import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
 import { parsePeriod, phDayKey, phMonthKey } from "@/lib/period";
+import { fromDateString } from "@/lib/planting";
 
 export async function GET(req: NextRequest) {
   try {
@@ -18,7 +19,12 @@ export async function GET(req: NextRequest) {
     const period = parsePeriod(new URL(req.url).searchParams.get("period"));
     const inPeriod = period ? { createdAt: { gte: period.from, lt: period.to } } : {};
 
-    const [rawOrders, rawOrderItems, users, products, allOrderDates] = await Promise.all([
+    // Farmers' recorded expenses (calendar dates, so matched by day).
+    const spentIn = period
+      ? { spentOn: { gte: fromDateString(phDayKey(period.from)), lt: fromDateString(phDayKey(period.to)) } }
+      : {};
+
+    const [rawOrders, rawOrderItems, users, products, allOrderDates, expenseRows] = await Promise.all([
       prisma.order.findMany({
         where: inPeriod,
         select: { id: true, totalAmount: true, status: true, createdAt: true },
@@ -52,7 +58,13 @@ export async function GET(req: NextRequest) {
       }),
       // For the period dropdown: every month that has orders.
       prisma.order.findMany({ select: { createdAt: true } }),
+      // Totals per farmer only; the details stay the farmer's.
+      prisma.plantingExpense.findMany({ where: spentIn, select: { amount: true, planting: { select: { farmerId: true } } } }),
     ]);
+    const expensesByFarmer = new Map<number, number>();
+    for (const e of expenseRows)
+      expensesByFarmer.set(e.planting.farmerId, (expensesByFarmer.get(e.planting.farmerId) ?? 0) + Number(e.amount));
+    const totalExpenses = [...expensesByFarmer.values()].reduce((s, n) => s + n, 0);
 
     // Convert money fields from Prisma's Decimal to plain numbers once, at
     // the source, so every aggregation below can use ordinary arithmetic.
@@ -70,6 +82,9 @@ export async function GET(req: NextRequest) {
       totalRevenue: deliveredRevenue,
       totalTransactions: orders.filter((o) => o.status === "delivered").length,
       totalOrders: orders.length,
+      // Profit = revenue minus the expenses farmers recorded on plantings.
+      totalExpenses,
+      profit: deliveredRevenue - totalExpenses,
       totalUsers: users.length,
       totalProducts: products.length,
       approvedProducts: products.filter((p) => p.approved).length,
@@ -183,7 +198,10 @@ export async function GET(req: NextRequest) {
       }
     }
     const farmerPerformance = Array.from(farmerMap.values())
-      .map((f) => ({ ...f, productCount: farmerProductCounts.get(f.id) ?? 0 }))
+      .map((f) => {
+        const expenses = expensesByFarmer.get(f.id) ?? 0;
+        return { ...f, productCount: farmerProductCounts.get(f.id) ?? 0, expenses, profit: f.revenue - expenses };
+      })
       .sort((a, b) => b.revenue - a.revenue);
 
     const orderMonths = [...new Set(allOrderDates.map((o) => phMonthKey(o.createdAt)))].sort().reverse();

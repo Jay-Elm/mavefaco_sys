@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
-import { CalendarDays, Download, Leaf, Loader2, Printer, ReceiptText, TrendingUp } from 'lucide-react'
+import { AlertTriangle, CalendarDays, CalendarRange, Coins, Download, Leaf, Loader2, Printer, ReceiptText, TrendingUp } from 'lucide-react'
 import { downloadCSV } from '@/lib/csv'
 import { isDayPeriod, periodLabel, periodOptions, phDayKey } from '@/lib/period'
 import { PAYMENT_METHOD_LABELS } from '@/lib/payment'
@@ -13,19 +13,23 @@ import Pager, { usePaged } from '@/components/Pager'
 import PlantNowList from '@/components/market/PlantNowList'
 import ForecastPanel from '@/components/market/ForecastPanel'
 import type { MarketData } from '@/components/market/marketTypes'
+import { EXPENSE_LABELS, fmtKg } from '@/components/cropDisplay'
 
 /**
  * The farmer's own Reports (panel request): their sales by month or day,
- * what each product sold with every line on record, and crop demand (the
- * monthly demand forecast and what to plant now). Only their own figures:
- * other farmers' sales are never shown here.
+ * what each product sold with every line on record, profit (sales minus
+ * the expenses they record on plantings), crop demand (the monthly demand
+ * forecast and what to plant now), and what the cooperative buys and is
+ * about to harvest, without names. Other farmers' sales are never shown.
  */
 
 type Bucket = { orders: number; transactions: number; revenue: number }
 interface FarmerReport {
   period: string | null
   orderMonths: string[]
-  summary: { revenue: number; transactions: number; ordersPlaced: number }
+  summary: { revenue: number; transactions: number; ordersPlaced: number; expenses: number; profit: number }
+  profitByCrop: { crop: string; sales: number; expenses: number; profit: number }[]
+  expensesByCategory: { category: string; amount: number }[]
   ordersByStatus: { status: string; count: number }[]
   salesByMonth: ({ month: string } & Bucket)[]
   salesByDay: ({ day: string } & Bucket)[]
@@ -45,14 +49,31 @@ interface FarmerReport {
   }[]
 }
 
-type Tab = 'sales' | 'products' | 'demand'
+interface MarketReport {
+  demand: { crop: string; category: string; unit: string; quantity: number; orders: number }[]
+  supply: {
+    today: string
+    weeks: string[]
+    crops: { cropType: { id: number; name: string }; weekly: { kg: number; farms: number; clash: boolean }[]; totalKg: number }[]
+    withoutYield: number
+  }
+}
+
+type Tab = 'sales' | 'products' | 'profit' | 'demand' | 'market'
 const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: 'sales', label: 'My Sales', icon: TrendingUp },
   { id: 'products', label: 'Product Sales', icon: ReceiptText },
+  { id: 'profit', label: 'Profit', icon: Coins },
   { id: 'demand', label: 'Crop Demand', icon: Leaf },
+  { id: 'market', label: 'Market & Supply', icon: CalendarRange },
 ]
 
-const peso = (n: number) => `₱${n.toFixed(2)}`
+const peso = (n: number) => (n < 0 ? `−₱${Math.abs(n).toFixed(2)}` : `₱${n.toFixed(2)}`)
+// One-hue ramp (light = little, dark = a lot), as on the staff Supply page.
+const RAMP = ['#e3f1e8', '#bfe0ca', '#8fc6a0', '#5ea477', '#2e6649']
+const INK_ON = ['text-soil', 'text-soil', 'text-soil', 'text-white', 'text-white']
+const weekLabel = (start: string) =>
+  new Date(`${start}T00:00:00Z`).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 const qty = (n: number) => parseFloat(n.toFixed(2)).toLocaleString('en-PH')
 const monthLabel = (ym: string) =>
   new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-PH', { month: 'short', year: 'numeric', timeZone: 'UTC' })
@@ -114,6 +135,8 @@ export default function FarmerReportsPage() {
   const [market, setMarket] = useState<MarketData | null>(null)
   const [marketError, setMarketError] = useState('')
   const [forecastCrop, setForecastCrop] = useState<number | null>(null)
+  const [marketReport, setMarketReport] = useState<MarketReport | null>(null)
+  const [marketReportError, setMarketReportError] = useState('')
 
   useEffect(() => {
     if (!token) return
@@ -134,6 +157,15 @@ export default function FarmerReportsPage() {
       .then((d) => (d.error ? setMarketError(d.error) : setMarket(d)))
       .catch(() => setMarketError('Could not load crop demand'))
   }, [token, tab, market])
+
+  // What the cooperative buys in the period, and the harvest calendar.
+  useEffect(() => {
+    if (!token || tab !== 'market') return
+    fetch(`/api/farmer/reports/market${period ? `?period=${period}` : ''}`, { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => r.json())
+      .then((d) => (d.error ? setMarketReportError(d.error) : (setMarketReportError(''), setMarketReport(d))))
+      .catch(() => setMarketReportError('Could not load the market report'))
+  }, [token, tab, period, live])
 
   const lines = useMemo(() => (data?.lines ?? []).filter((l) => allLines || l.status === 'delivered'), [data, allLines])
   const { pageItems, pager } = usePaged(lines, JSON.stringify([period, allLines]))
@@ -400,6 +432,182 @@ export default function FarmerReportsPage() {
               </>
             )}
           </Section>
+        </div>
+      )}
+
+      {tab === 'profit' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Card label="Revenue" value={peso(summary.revenue)} sub="from delivered orders" />
+            <Card label="Expenses" value={peso(summary.expenses)} sub="recorded on your plantings" />
+            <Card label="Profit" value={peso(summary.profit)} sub="revenue minus expenses" />
+          </div>
+          <p className="text-sm text-gray-600 -mt-2">
+            Record what you spend (seeds, fertilizer, labor...) on each planting in{' '}
+            <Link href="/farmer/crops" className="font-medium text-paddy hover:underline">Crop Monitor</Link>. Expenses count by the date spent;
+            sales by the date ordered.
+          </p>
+
+          <Section
+            title="Profit per Crop"
+            action={
+              <CsvButton onClick={() => downloadCSV(
+                `my-profit-${fileScope}.csv`,
+                ['Crop', 'Sales (PHP)', 'Expenses (PHP)', 'Profit (PHP)'],
+                data.profitByCrop.map((c) => [c.crop, c.sales.toFixed(2), c.expenses.toFixed(2), c.profit.toFixed(2)]),
+              )} />
+            }
+          >
+            {data.profitByCrop.length === 0 ? (
+              <p className="text-center text-gray-500 py-6">No sales or expenses in this period</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[480px] text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-100 text-xs text-gray-600">
+                      <th className="pb-2 text-left font-semibold">Crop</th>
+                      <th className="pb-2 text-right font-semibold">Sales</th>
+                      <th className="pb-2 text-right font-semibold">Expenses</th>
+                      <th className="pb-2 text-right font-semibold">Profit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.profitByCrop.map((c) => (
+                      <tr key={c.crop} className="border-b border-gray-50">
+                        <td className="py-2.5 font-medium text-soil">{c.crop}</td>
+                        <td className="py-2.5 text-right text-gray-700 tabular">{peso(c.sales)}</td>
+                        <td className="py-2.5 text-right text-gray-700 tabular">{peso(c.expenses)}</td>
+                        <td className={`py-2.5 text-right font-semibold tabular ${c.profit < 0 ? 'text-red-700' : 'text-paddy'}`}>{peso(c.profit)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="mt-3 text-xs text-gray-500">A listing counts toward a crop when it is tied to that crop. Ask staff to tie a listing that isn&apos;t.</p>
+          </Section>
+
+          <Section title="Expenses by Kind">
+            {data.expensesByCategory.length === 0 ? (
+              <p className="text-center text-gray-500 py-6">No expenses recorded in this period</p>
+            ) : (
+              <ul className="divide-y divide-gray-50">
+                {data.expensesByCategory.map((e) => (
+                  <li key={e.category} className="flex justify-between py-2 text-sm">
+                    <span className="text-gray-700">{EXPENSE_LABELS[e.category] ?? e.category}</span>
+                    <span className="font-semibold text-soil tabular">{peso(e.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Section>
+        </div>
+      )}
+
+      {tab === 'market' && (
+        <div className="space-y-6">
+          {marketReportError ? (
+            <p className="text-sm text-red-600">{marketReportError}</p>
+          ) : !marketReport ? (
+            <div className="flex items-center justify-center h-40 text-gray-500"><Loader2 size={24} className="animate-spin" /></div>
+          ) : (
+            <>
+              <Section title={`What customers buy on MaVeFaCo (${scope})`}>
+                <p className="-mt-1 mb-3 text-xs text-gray-500">From delivered orders across the cooperative, by crop. No farmer names or earnings are shown.</p>
+                {marketReport.demand.length === 0 ? (
+                  <p className="text-center text-gray-500 py-6">No delivered orders in this period</p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[420px] text-sm">
+                      <thead>
+                        <tr className="border-b border-gray-100 text-xs text-gray-600">
+                          <th className="pb-2 text-left font-semibold">#</th>
+                          <th className="pb-2 text-left font-semibold">Crop</th>
+                          <th className="pb-2 text-left font-semibold">Category</th>
+                          <th className="pb-2 text-right font-semibold">Quantity bought</th>
+                          <th className="pb-2 text-right font-semibold">Orders</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {marketReport.demand.map((d, i) => (
+                          <tr key={`${d.crop}-${d.unit}`} className="border-b border-gray-50">
+                            <td className="py-2 text-gray-500">{i + 1}</td>
+                            <td className="py-2 font-medium text-soil">{d.crop}</td>
+                            <td className="py-2 text-gray-600">{d.category}</td>
+                            <td className="py-2 text-right text-gray-700 tabular">{qty(d.quantity)} {d.unit}</td>
+                            <td className="py-2 text-right text-gray-700 tabular">{d.orders}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </Section>
+
+              <Section title="Expected harvests across the cooperative">
+                <p className="-mt-1 mb-3 text-xs text-gray-500">
+                  Kilos expected each week from every farm&apos;s growing plantings, by crop, without naming the farms. Dark cells and
+                  <AlertTriangle size={11} className="inline mx-1 text-amber-600 fill-amber-100" aria-hidden="true" />
+                  mean many farms harvest the same crop that week: plant something else, or time yours for another week.
+                </p>
+                {marketReport.supply.crops.length === 0 ? (
+                  <p className="text-center text-gray-500 py-6">No harvests expected in the next {marketReport.supply.weeks.length} weeks.</p>
+                ) : (() => {
+                  const maxKg = Math.max(0, ...marketReport.supply.crops.flatMap((c) => c.weekly.map((w) => w.kg)))
+                  const step = (kg: number) => (kg <= 0 || maxKg === 0 ? -1 : Math.min(RAMP.length - 1, Math.ceil((kg / maxKg) * RAMP.length) - 1))
+                  return (
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[760px] text-sm border-separate border-spacing-0">
+                        <caption className="sr-only">Expected harvest in kilograms by crop and week</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col" className="pb-2 text-left text-xs font-semibold text-gray-600">Crop</th>
+                            {marketReport.supply.weeks.map((w, i) => (
+                              <th key={w} scope="col" className="pb-2 px-0.5 text-center text-xs font-semibold text-gray-600 whitespace-nowrap">
+                                {i === 0 ? 'This week' : weekLabel(w)}
+                              </th>
+                            ))}
+                            <th scope="col" className="pb-2 text-right text-xs font-semibold text-gray-600">Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {marketReport.supply.crops.map((c) => (
+                            <tr key={c.cropType.id}>
+                              <th scope="row" className="pr-2 py-0.5 text-left font-medium text-soil whitespace-nowrap">{c.cropType.name}</th>
+                              {c.weekly.map((w, i) => {
+                                const st = step(w.kg)
+                                return (
+                                  <td key={i} className="p-0.5">
+                                    <div
+                                      className={`relative h-10 rounded flex flex-col items-center justify-center text-xs tabular-nums ${st >= 0 ? INK_ON[st] : w.farms > 0 ? 'text-gray-500 border border-dashed border-gray-300' : 'text-gray-300 bg-gray-50'}`}
+                                      style={st >= 0 ? { backgroundColor: RAMP[st] } : undefined}
+                                      title={w.farms ? `${w.farms} ${w.farms === 1 ? 'farm' : 'farms'}` : undefined}
+                                    >
+                                      {w.farms === 0 ? '—' : (
+                                        <>
+                                          <span className="font-semibold">{w.kg > 0 ? Math.round(w.kg).toLocaleString('en-PH') : '?'}</span>
+                                          <span className="opacity-80 text-[10px]">{w.farms} {w.farms === 1 ? 'farm' : 'farms'}</span>
+                                        </>
+                                      )}
+                                      {w.clash && <AlertTriangle size={11} className="absolute top-0.5 right-0.5 text-amber-600 fill-amber-100" aria-label="Many farms harvesting" />}
+                                    </div>
+                                  </td>
+                                )
+                              })}
+                              <td className="pl-2 py-0.5 text-right font-semibold text-soil tabular-nums whitespace-nowrap">
+                                {c.totalKg > 0 ? fmtKg(c.totalKg) : <span className="font-normal text-gray-500">No estimate</span>}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      <p className="mt-2 text-xs text-gray-500">Figures in kilos. ? = the farms gave no yield estimate.</p>
+                    </div>
+                  )
+                })()}
+              </Section>
+            </>
+          )}
         </div>
       )}
 

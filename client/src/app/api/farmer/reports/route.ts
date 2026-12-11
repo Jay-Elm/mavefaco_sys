@@ -4,11 +4,13 @@ import { authorize } from "@/lib/authorize";
 import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
 import { parsePeriod, phDayKey, phMonthKey } from "@/lib/period";
+import { fromDateString } from "@/lib/planting";
 
 /**
  * GET /api/farmer/reports?period=2026 | 2026-11 | 2026-11-05 — the signed-in
  * farmer's own sales report: revenue, transactions (delivered orders) and
- * orders placed, by month or by day, per product, and every line sold.
+ * orders placed, by month or by day, per product, and every line sold;
+ * and profit: sales per crop minus the expenses recorded on its plantings.
  * Only the farmer's own items are counted; other farmers' sales never
  * appear. Without a period, all time.
  */
@@ -22,13 +24,20 @@ export async function GET(req: NextRequest) {
     const inPeriod = period ? { createdAt: { gte: period.from, lt: period.to } } : {};
     const mine = { product: { farmerId: user.id } };
 
-    const [rawItems, products, allOrderDates] = await Promise.all([
+    // Expenses are calendar dates, so the period is matched by day.
+    const spentIn = period
+      ? { spentOn: { gte: fromDateString(phDayKey(period.from)), lt: fromDateString(phDayKey(period.to)) } }
+      : {};
+
+    const [rawItems, products, allOrderDates, rawExpenses] = await Promise.all([
       prisma.orderItem.findMany({
         where: { ...mine, order: inPeriod },
         select: {
           quantity: true,
           price: true,
-          product: { select: { id: true, name: true, unit: true, category: { select: { name: true } } } },
+          product: {
+            select: { id: true, name: true, unit: true, category: { select: { name: true } }, cropType: { select: { id: true, name: true } } },
+          },
           order: {
             select: {
               id: true,
@@ -48,6 +57,10 @@ export async function GET(req: NextRequest) {
         select: { id: true, name: true, unit: true, category: { select: { name: true } } },
       }),
       prisma.order.findMany({ where: { items: { some: mine } }, select: { createdAt: true } }),
+      prisma.plantingExpense.findMany({
+        where: { planting: { farmerId: user.id }, ...spentIn },
+        select: { category: true, amount: true, planting: { select: { cropType: { select: { id: true, name: true } } } } },
+      }),
     ]);
     const items = rawItems.map((i) => ({ ...i, price: Number(i.price) }));
 
@@ -63,11 +76,39 @@ export async function GET(req: NextRequest) {
     const orders = [...orderMap.values()];
     const delivered = orders.filter((o) => o.status === "delivered");
 
+    const revenue = delivered.reduce((s, o) => s + o.amount, 0);
+    const expenses = rawExpenses.map((e) => ({ ...e, amount: Number(e.amount) }));
+    const totalExpenses = expenses.reduce((s, e) => s + e.amount, 0);
     const summary = {
-      revenue: delivered.reduce((s, o) => s + o.amount, 0),
+      revenue,
       transactions: delivered.length,
       ordersPlaced: orders.length,
+      expenses: totalExpenses,
+      profit: revenue - totalExpenses,
     };
+
+    // Profit per crop: delivered sales of listings tied to the crop, minus
+    // the expenses on plantings of it. Listings not tied to a crop are
+    // grouped on their own; they have sales but no expenses.
+    type CropRow = { crop: string; sales: number; expenses: number; profit: number };
+    const cropMap = new Map<string, CropRow>();
+    const cropRow = (key: string, crop: string) => {
+      const row = cropMap.get(key) ?? { crop, sales: 0, expenses: 0, profit: 0 };
+      cropMap.set(key, row);
+      return row;
+    };
+    for (const i of items)
+      if (i.order.status === "delivered") {
+        const ct = i.product.cropType;
+        cropRow(ct ? `c${ct.id}` : "none", ct ? ct.name : "Listings not tied to a crop").sales += i.price * i.quantity;
+      }
+    for (const e of expenses) cropRow(`c${e.planting.cropType.id}`, e.planting.cropType.name).expenses += e.amount;
+    const profitByCrop = [...cropMap.values()]
+      .map((c) => ({ ...c, profit: c.sales - c.expenses }))
+      .sort((a, b) => b.profit - a.profit || a.crop.localeCompare(b.crop));
+    const catMap = new Map<string, number>();
+    for (const e of expenses) catMap.set(e.category, (catMap.get(e.category) ?? 0) + e.amount);
+    const expensesByCategory = [...catMap.entries()].map(([category, amount]) => ({ category, amount })).sort((a, b) => b.amount - a.amount);
 
     // Orders by status: the farmer's own order record.
     const statusMap = new Map<string, number>();
@@ -140,6 +181,8 @@ export async function GET(req: NextRequest) {
       salesByDay,
       productSales,
       lines,
+      profitByCrop,
+      expensesByCategory,
     });
   } catch {
     return NextResponse.json({ error: "Failed to build your report" }, { status: 500 });

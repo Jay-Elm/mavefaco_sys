@@ -19,19 +19,24 @@ async function ownPlanting(req: NextRequest, context: Context) {
   return { ok: true as const, actor, planting };
 }
 
-/** GET /api/farmer/plantings/[id] — one planting with its log, newest first. */
+/** GET /api/farmer/plantings/[id] — one planting with its log and expenses, newest first. */
 export async function GET(req: NextRequest, context: Context) {
   try {
     const own = await ownPlanting(req, context);
     if (!own.ok) return own.error;
     const planting = await prisma.planting.findUniqueOrThrow({
       where: { id: own.planting.id },
-      include: { ...plantingInclude, logs: { orderBy: [{ observedOn: "desc" }, { id: "desc" }] } },
+      include: {
+        ...plantingInclude,
+        logs: { orderBy: [{ observedOn: "desc" }, { id: "desc" }] },
+        expenses: { orderBy: [{ spentOn: "desc" }, { id: "desc" }] },
+      },
     });
     const [priced] = await withIncome([planting]);
     return NextResponse.json({
       ...serializePlanting(priced),
       logs: planting.logs.map((l) => ({ ...l, observedOn: toDateString(l.observedOn) })),
+      expenses: planting.expenses.map((e) => ({ ...e, amount: Number(e.amount), spentOn: toDateString(e.spentOn) })),
     });
   } catch {
     return NextResponse.json({ error: "Failed to fetch planting" }, { status: 500 });

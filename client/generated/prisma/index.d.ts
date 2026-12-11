@@ -64,6 +64,13 @@ export type Planting = $Result.DefaultSelection<Prisma.$PlantingPayload>
  */
 export type CropLog = $Result.DefaultSelection<Prisma.$CropLogPayload>
 /**
+ * Model PlantingExpense
+ * What a farmer spent on a planting (seeds, fertilizer, labor...), so
+ * Reports can show profit: sales of the crop minus these. Optional and
+ * private to the farmer; staff see only totals.
+ */
+export type PlantingExpense = $Result.DefaultSelection<Prisma.$PlantingExpensePayload>
+/**
  * Model Order
  * 
  */
@@ -377,6 +384,16 @@ export class PrismaClient<
     * ```
     */
   get cropLog(): Prisma.CropLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.plantingExpense`: Exposes CRUD operations for the **PlantingExpense** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlantingExpenses
+    * const plantingExpenses = await prisma.plantingExpense.findMany()
+    * ```
+    */
+  get plantingExpense(): Prisma.PlantingExpenseDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.order`: Exposes CRUD operations for the **Order** model.
@@ -1014,6 +1031,7 @@ export namespace Prisma {
     CropType: 'CropType',
     Planting: 'Planting',
     CropLog: 'CropLog',
+    PlantingExpense: 'PlantingExpense',
     Order: 'Order',
     OrderItem: 'OrderItem',
     Announcement: 'Announcement',
@@ -1047,7 +1065,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "emailVerificationToken" | "passwordResetToken" | "emailChangeToken" | "totpBackupCode" | "category" | "product" | "cropType" | "planting" | "cropLog" | "order" | "orderItem" | "announcement" | "banner" | "faq" | "siteContent" | "review" | "message" | "conversationHide" | "notice" | "auditLog" | "idSubmission" | "aiReport" | "rateLimit" | "marketPrice" | "marketProduction" | "marketConsumption" | "cropForecast"
+      modelProps: "user" | "emailVerificationToken" | "passwordResetToken" | "emailChangeToken" | "totpBackupCode" | "category" | "product" | "cropType" | "planting" | "cropLog" | "plantingExpense" | "order" | "orderItem" | "announcement" | "banner" | "faq" | "siteContent" | "review" | "message" | "conversationHide" | "notice" | "auditLog" | "idSubmission" | "aiReport" | "rateLimit" | "marketPrice" | "marketProduction" | "marketConsumption" | "cropForecast"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1788,6 +1806,80 @@ export namespace Prisma {
           count: {
             args: Prisma.CropLogCountArgs<ExtArgs>
             result: $Utils.Optional<CropLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlantingExpense: {
+        payload: Prisma.$PlantingExpensePayload<ExtArgs>
+        fields: Prisma.PlantingExpenseFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlantingExpenseFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlantingExpenseFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>
+          }
+          findFirst: {
+            args: Prisma.PlantingExpenseFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlantingExpenseFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>
+          }
+          findMany: {
+            args: Prisma.PlantingExpenseFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>[]
+          }
+          create: {
+            args: Prisma.PlantingExpenseCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>
+          }
+          createMany: {
+            args: Prisma.PlantingExpenseCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlantingExpenseCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>[]
+          }
+          delete: {
+            args: Prisma.PlantingExpenseDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>
+          }
+          update: {
+            args: Prisma.PlantingExpenseUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>
+          }
+          deleteMany: {
+            args: Prisma.PlantingExpenseDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlantingExpenseUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PlantingExpenseUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>[]
+          }
+          upsert: {
+            args: Prisma.PlantingExpenseUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlantingExpensePayload>
+          }
+          aggregate: {
+            args: Prisma.PlantingExpenseAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlantingExpense>
+          }
+          groupBy: {
+            args: Prisma.PlantingExpenseGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlantingExpenseGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlantingExpenseCountArgs<ExtArgs>
+            result: $Utils.Optional<PlantingExpenseCountAggregateOutputType> | number
           }
         }
       }
@@ -3256,6 +3348,7 @@ export namespace Prisma {
     cropType?: CropTypeOmit
     planting?: PlantingOmit
     cropLog?: CropLogOmit
+    plantingExpense?: PlantingExpenseOmit
     order?: OrderOmit
     orderItem?: OrderItemOmit
     announcement?: AnnouncementOmit
@@ -3677,10 +3770,12 @@ export namespace Prisma {
 
   export type PlantingCountOutputType = {
     logs: number
+    expenses: number
   }
 
   export type PlantingCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     logs?: boolean | PlantingCountOutputTypeCountLogsArgs
+    expenses?: boolean | PlantingCountOutputTypeCountExpensesArgs
   }
 
   // Custom InputTypes
@@ -3699,6 +3794,13 @@ export namespace Prisma {
    */
   export type PlantingCountOutputTypeCountLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CropLogWhereInput
+  }
+
+  /**
+   * PlantingCountOutputType without action
+   */
+  export type PlantingCountOutputTypeCountExpensesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlantingExpenseWhereInput
   }
 
 
@@ -14260,6 +14362,7 @@ export namespace Prisma {
     cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
     product?: boolean | Planting$productArgs<ExtArgs>
     logs?: boolean | Planting$logsArgs<ExtArgs>
+    expenses?: boolean | Planting$expensesArgs<ExtArgs>
     _count?: boolean | PlantingCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["planting"]>
 
@@ -14326,6 +14429,7 @@ export namespace Prisma {
     cropType?: boolean | CropTypeDefaultArgs<ExtArgs>
     product?: boolean | Planting$productArgs<ExtArgs>
     logs?: boolean | Planting$logsArgs<ExtArgs>
+    expenses?: boolean | Planting$expensesArgs<ExtArgs>
     _count?: boolean | PlantingCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PlantingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14346,6 +14450,7 @@ export namespace Prisma {
       cropType: Prisma.$CropTypePayload<ExtArgs>
       product: Prisma.$ProductPayload<ExtArgs> | null
       logs: Prisma.$CropLogPayload<ExtArgs>[]
+      expenses: Prisma.$PlantingExpensePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -14760,6 +14865,7 @@ export namespace Prisma {
     cropType<T extends CropTypeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CropTypeDefaultArgs<ExtArgs>>): Prisma__CropTypeClient<$Result.GetResult<Prisma.$CropTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     product<T extends Planting$productArgs<ExtArgs> = {}>(args?: Subset<T, Planting$productArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     logs<T extends Planting$logsArgs<ExtArgs> = {}>(args?: Subset<T, Planting$logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CropLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    expenses<T extends Planting$expensesArgs<ExtArgs> = {}>(args?: Subset<T, Planting$expensesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15244,6 +15350,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CropLogScalarFieldEnum | CropLogScalarFieldEnum[]
+  }
+
+  /**
+   * Planting.expenses
+   */
+  export type Planting$expensesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    where?: PlantingExpenseWhereInput
+    orderBy?: PlantingExpenseOrderByWithRelationInput | PlantingExpenseOrderByWithRelationInput[]
+    cursor?: PlantingExpenseWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlantingExpenseScalarFieldEnum | PlantingExpenseScalarFieldEnum[]
   }
 
   /**
@@ -16376,6 +16506,1137 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CropLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlantingExpense
+   */
+
+  export type AggregatePlantingExpense = {
+    _count: PlantingExpenseCountAggregateOutputType | null
+    _avg: PlantingExpenseAvgAggregateOutputType | null
+    _sum: PlantingExpenseSumAggregateOutputType | null
+    _min: PlantingExpenseMinAggregateOutputType | null
+    _max: PlantingExpenseMaxAggregateOutputType | null
+  }
+
+  export type PlantingExpenseAvgAggregateOutputType = {
+    id: number | null
+    amount: Decimal | null
+    plantingId: number | null
+  }
+
+  export type PlantingExpenseSumAggregateOutputType = {
+    id: number | null
+    amount: Decimal | null
+    plantingId: number | null
+  }
+
+  export type PlantingExpenseMinAggregateOutputType = {
+    id: number | null
+    category: string | null
+    amount: Decimal | null
+    spentOn: Date | null
+    note: string | null
+    createdAt: Date | null
+    plantingId: number | null
+  }
+
+  export type PlantingExpenseMaxAggregateOutputType = {
+    id: number | null
+    category: string | null
+    amount: Decimal | null
+    spentOn: Date | null
+    note: string | null
+    createdAt: Date | null
+    plantingId: number | null
+  }
+
+  export type PlantingExpenseCountAggregateOutputType = {
+    id: number
+    category: number
+    amount: number
+    spentOn: number
+    note: number
+    createdAt: number
+    plantingId: number
+    _all: number
+  }
+
+
+  export type PlantingExpenseAvgAggregateInputType = {
+    id?: true
+    amount?: true
+    plantingId?: true
+  }
+
+  export type PlantingExpenseSumAggregateInputType = {
+    id?: true
+    amount?: true
+    plantingId?: true
+  }
+
+  export type PlantingExpenseMinAggregateInputType = {
+    id?: true
+    category?: true
+    amount?: true
+    spentOn?: true
+    note?: true
+    createdAt?: true
+    plantingId?: true
+  }
+
+  export type PlantingExpenseMaxAggregateInputType = {
+    id?: true
+    category?: true
+    amount?: true
+    spentOn?: true
+    note?: true
+    createdAt?: true
+    plantingId?: true
+  }
+
+  export type PlantingExpenseCountAggregateInputType = {
+    id?: true
+    category?: true
+    amount?: true
+    spentOn?: true
+    note?: true
+    createdAt?: true
+    plantingId?: true
+    _all?: true
+  }
+
+  export type PlantingExpenseAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlantingExpense to aggregate.
+     */
+    where?: PlantingExpenseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlantingExpenses to fetch.
+     */
+    orderBy?: PlantingExpenseOrderByWithRelationInput | PlantingExpenseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlantingExpenseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlantingExpenses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlantingExpenses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlantingExpenses
+    **/
+    _count?: true | PlantingExpenseCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PlantingExpenseAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PlantingExpenseSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlantingExpenseMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlantingExpenseMaxAggregateInputType
+  }
+
+  export type GetPlantingExpenseAggregateType<T extends PlantingExpenseAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlantingExpense]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlantingExpense[P]>
+      : GetScalarType<T[P], AggregatePlantingExpense[P]>
+  }
+
+
+
+
+  export type PlantingExpenseGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlantingExpenseWhereInput
+    orderBy?: PlantingExpenseOrderByWithAggregationInput | PlantingExpenseOrderByWithAggregationInput[]
+    by: PlantingExpenseScalarFieldEnum[] | PlantingExpenseScalarFieldEnum
+    having?: PlantingExpenseScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlantingExpenseCountAggregateInputType | true
+    _avg?: PlantingExpenseAvgAggregateInputType
+    _sum?: PlantingExpenseSumAggregateInputType
+    _min?: PlantingExpenseMinAggregateInputType
+    _max?: PlantingExpenseMaxAggregateInputType
+  }
+
+  export type PlantingExpenseGroupByOutputType = {
+    id: number
+    category: string
+    amount: Decimal
+    spentOn: Date
+    note: string | null
+    createdAt: Date
+    plantingId: number
+    _count: PlantingExpenseCountAggregateOutputType | null
+    _avg: PlantingExpenseAvgAggregateOutputType | null
+    _sum: PlantingExpenseSumAggregateOutputType | null
+    _min: PlantingExpenseMinAggregateOutputType | null
+    _max: PlantingExpenseMaxAggregateOutputType | null
+  }
+
+  type GetPlantingExpenseGroupByPayload<T extends PlantingExpenseGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlantingExpenseGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlantingExpenseGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlantingExpenseGroupByOutputType[P]>
+            : GetScalarType<T[P], PlantingExpenseGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlantingExpenseSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    category?: boolean
+    amount?: boolean
+    spentOn?: boolean
+    note?: boolean
+    createdAt?: boolean
+    plantingId?: boolean
+    planting?: boolean | PlantingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["plantingExpense"]>
+
+  export type PlantingExpenseSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    category?: boolean
+    amount?: boolean
+    spentOn?: boolean
+    note?: boolean
+    createdAt?: boolean
+    plantingId?: boolean
+    planting?: boolean | PlantingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["plantingExpense"]>
+
+  export type PlantingExpenseSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    category?: boolean
+    amount?: boolean
+    spentOn?: boolean
+    note?: boolean
+    createdAt?: boolean
+    plantingId?: boolean
+    planting?: boolean | PlantingDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["plantingExpense"]>
+
+  export type PlantingExpenseSelectScalar = {
+    id?: boolean
+    category?: boolean
+    amount?: boolean
+    spentOn?: boolean
+    note?: boolean
+    createdAt?: boolean
+    plantingId?: boolean
+  }
+
+  export type PlantingExpenseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "category" | "amount" | "spentOn" | "note" | "createdAt" | "plantingId", ExtArgs["result"]["plantingExpense"]>
+  export type PlantingExpenseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    planting?: boolean | PlantingDefaultArgs<ExtArgs>
+  }
+  export type PlantingExpenseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    planting?: boolean | PlantingDefaultArgs<ExtArgs>
+  }
+  export type PlantingExpenseIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    planting?: boolean | PlantingDefaultArgs<ExtArgs>
+  }
+
+  export type $PlantingExpensePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlantingExpense"
+    objects: {
+      planting: Prisma.$PlantingPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      category: string
+      amount: Prisma.Decimal
+      spentOn: Date
+      note: string | null
+      createdAt: Date
+      plantingId: number
+    }, ExtArgs["result"]["plantingExpense"]>
+    composites: {}
+  }
+
+  type PlantingExpenseGetPayload<S extends boolean | null | undefined | PlantingExpenseDefaultArgs> = $Result.GetResult<Prisma.$PlantingExpensePayload, S>
+
+  type PlantingExpenseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PlantingExpenseFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PlantingExpenseCountAggregateInputType | true
+    }
+
+  export interface PlantingExpenseDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlantingExpense'], meta: { name: 'PlantingExpense' } }
+    /**
+     * Find zero or one PlantingExpense that matches the filter.
+     * @param {PlantingExpenseFindUniqueArgs} args - Arguments to find a PlantingExpense
+     * @example
+     * // Get one PlantingExpense
+     * const plantingExpense = await prisma.plantingExpense.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlantingExpenseFindUniqueArgs>(args: SelectSubset<T, PlantingExpenseFindUniqueArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PlantingExpense that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PlantingExpenseFindUniqueOrThrowArgs} args - Arguments to find a PlantingExpense
+     * @example
+     * // Get one PlantingExpense
+     * const plantingExpense = await prisma.plantingExpense.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlantingExpenseFindUniqueOrThrowArgs>(args: SelectSubset<T, PlantingExpenseFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlantingExpense that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlantingExpenseFindFirstArgs} args - Arguments to find a PlantingExpense
+     * @example
+     * // Get one PlantingExpense
+     * const plantingExpense = await prisma.plantingExpense.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlantingExpenseFindFirstArgs>(args?: SelectSubset<T, PlantingExpenseFindFirstArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlantingExpense that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlantingExpenseFindFirstOrThrowArgs} args - Arguments to find a PlantingExpense
+     * @example
+     * // Get one PlantingExpense
+     * const plantingExpense = await prisma.plantingExpense.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlantingExpenseFindFirstOrThrowArgs>(args?: SelectSubset<T, PlantingExpenseFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PlantingExpenses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlantingExpenseFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlantingExpenses
+     * const plantingExpenses = await prisma.plantingExpense.findMany()
+     * 
+     * // Get first 10 PlantingExpenses
+     * const plantingExpenses = await prisma.plantingExpense.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const plantingExpenseWithIdOnly = await prisma.plantingExpense.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlantingExpenseFindManyArgs>(args?: SelectSubset<T, PlantingExpenseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PlantingExpense.
+     * @param {PlantingExpenseCreateArgs} args - Arguments to create a PlantingExpense.
+     * @example
+     * // Create one PlantingExpense
+     * const PlantingExpense = await prisma.plantingExpense.create({
+     *   data: {
+     *     // ... data to create a PlantingExpense
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlantingExpenseCreateArgs>(args: SelectSubset<T, PlantingExpenseCreateArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PlantingExpenses.
+     * @param {PlantingExpenseCreateManyArgs} args - Arguments to create many PlantingExpenses.
+     * @example
+     * // Create many PlantingExpenses
+     * const plantingExpense = await prisma.plantingExpense.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlantingExpenseCreateManyArgs>(args?: SelectSubset<T, PlantingExpenseCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlantingExpenses and returns the data saved in the database.
+     * @param {PlantingExpenseCreateManyAndReturnArgs} args - Arguments to create many PlantingExpenses.
+     * @example
+     * // Create many PlantingExpenses
+     * const plantingExpense = await prisma.plantingExpense.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlantingExpenses and only return the `id`
+     * const plantingExpenseWithIdOnly = await prisma.plantingExpense.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlantingExpenseCreateManyAndReturnArgs>(args?: SelectSubset<T, PlantingExpenseCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PlantingExpense.
+     * @param {PlantingExpenseDeleteArgs} args - Arguments to delete one PlantingExpense.
+     * @example
+     * // Delete one PlantingExpense
+     * const PlantingExpense = await prisma.plantingExpense.delete({
+     *   where: {
+     *     // ... filter to delete one PlantingExpense
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlantingExpenseDeleteArgs>(args: SelectSubset<T, PlantingExpenseDeleteArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PlantingExpense.
+     * @param {PlantingExpenseUpdateArgs} args - Arguments to update one PlantingExpense.
+     * @example
+     * // Update one PlantingExpense
+     * const plantingExpense = await prisma.plantingExpense.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlantingExpenseUpdateArgs>(args: SelectSubset<T, PlantingExpenseUpdateArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PlantingExpenses.
+     * @param {PlantingExpenseDeleteManyArgs} args - Arguments to filter PlantingExpenses to delete.
+     * @example
+     * // Delete a few PlantingExpenses
+     * const { count } = await prisma.plantingExpense.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlantingExpenseDeleteManyArgs>(args?: SelectSubset<T, PlantingExpenseDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlantingExpenses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlantingExpenseUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlantingExpenses
+     * const plantingExpense = await prisma.plantingExpense.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlantingExpenseUpdateManyArgs>(args: SelectSubset<T, PlantingExpenseUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlantingExpenses and returns the data updated in the database.
+     * @param {PlantingExpenseUpdateManyAndReturnArgs} args - Arguments to update many PlantingExpenses.
+     * @example
+     * // Update many PlantingExpenses
+     * const plantingExpense = await prisma.plantingExpense.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PlantingExpenses and only return the `id`
+     * const plantingExpenseWithIdOnly = await prisma.plantingExpense.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PlantingExpenseUpdateManyAndReturnArgs>(args: SelectSubset<T, PlantingExpenseUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PlantingExpense.
+     * @param {PlantingExpenseUpsertArgs} args - Arguments to update or create a PlantingExpense.
+     * @example
+     * // Update or create a PlantingExpense
+     * const plantingExpense = await prisma.plantingExpense.upsert({
+     *   create: {
+     *     // ... data to create a PlantingExpense
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlantingExpense we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlantingExpenseUpsertArgs>(args: SelectSubset<T, PlantingExpenseUpsertArgs<ExtArgs>>): Prisma__PlantingExpenseClient<$Result.GetResult<Prisma.$PlantingExpensePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PlantingExpenses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlantingExpenseCountArgs} args - Arguments to filter PlantingExpenses to count.
+     * @example
+     * // Count the number of PlantingExpenses
+     * const count = await prisma.plantingExpense.count({
+     *   where: {
+     *     // ... the filter for the PlantingExpenses we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlantingExpenseCountArgs>(
+      args?: Subset<T, PlantingExpenseCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlantingExpenseCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlantingExpense.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlantingExpenseAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlantingExpenseAggregateArgs>(args: Subset<T, PlantingExpenseAggregateArgs>): Prisma.PrismaPromise<GetPlantingExpenseAggregateType<T>>
+
+    /**
+     * Group by PlantingExpense.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlantingExpenseGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlantingExpenseGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlantingExpenseGroupByArgs['orderBy'] }
+        : { orderBy?: PlantingExpenseGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlantingExpenseGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlantingExpenseGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlantingExpense model
+   */
+  readonly fields: PlantingExpenseFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlantingExpense.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlantingExpenseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    planting<T extends PlantingDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlantingDefaultArgs<ExtArgs>>): Prisma__PlantingClient<$Result.GetResult<Prisma.$PlantingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlantingExpense model
+   */
+  interface PlantingExpenseFieldRefs {
+    readonly id: FieldRef<"PlantingExpense", 'Int'>
+    readonly category: FieldRef<"PlantingExpense", 'String'>
+    readonly amount: FieldRef<"PlantingExpense", 'Decimal'>
+    readonly spentOn: FieldRef<"PlantingExpense", 'DateTime'>
+    readonly note: FieldRef<"PlantingExpense", 'String'>
+    readonly createdAt: FieldRef<"PlantingExpense", 'DateTime'>
+    readonly plantingId: FieldRef<"PlantingExpense", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlantingExpense findUnique
+   */
+  export type PlantingExpenseFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * Filter, which PlantingExpense to fetch.
+     */
+    where: PlantingExpenseWhereUniqueInput
+  }
+
+  /**
+   * PlantingExpense findUniqueOrThrow
+   */
+  export type PlantingExpenseFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * Filter, which PlantingExpense to fetch.
+     */
+    where: PlantingExpenseWhereUniqueInput
+  }
+
+  /**
+   * PlantingExpense findFirst
+   */
+  export type PlantingExpenseFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * Filter, which PlantingExpense to fetch.
+     */
+    where?: PlantingExpenseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlantingExpenses to fetch.
+     */
+    orderBy?: PlantingExpenseOrderByWithRelationInput | PlantingExpenseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlantingExpenses.
+     */
+    cursor?: PlantingExpenseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlantingExpenses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlantingExpenses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlantingExpenses.
+     */
+    distinct?: PlantingExpenseScalarFieldEnum | PlantingExpenseScalarFieldEnum[]
+  }
+
+  /**
+   * PlantingExpense findFirstOrThrow
+   */
+  export type PlantingExpenseFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * Filter, which PlantingExpense to fetch.
+     */
+    where?: PlantingExpenseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlantingExpenses to fetch.
+     */
+    orderBy?: PlantingExpenseOrderByWithRelationInput | PlantingExpenseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlantingExpenses.
+     */
+    cursor?: PlantingExpenseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlantingExpenses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlantingExpenses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlantingExpenses.
+     */
+    distinct?: PlantingExpenseScalarFieldEnum | PlantingExpenseScalarFieldEnum[]
+  }
+
+  /**
+   * PlantingExpense findMany
+   */
+  export type PlantingExpenseFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * Filter, which PlantingExpenses to fetch.
+     */
+    where?: PlantingExpenseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlantingExpenses to fetch.
+     */
+    orderBy?: PlantingExpenseOrderByWithRelationInput | PlantingExpenseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlantingExpenses.
+     */
+    cursor?: PlantingExpenseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlantingExpenses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlantingExpenses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlantingExpenses.
+     */
+    distinct?: PlantingExpenseScalarFieldEnum | PlantingExpenseScalarFieldEnum[]
+  }
+
+  /**
+   * PlantingExpense create
+   */
+  export type PlantingExpenseCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlantingExpense.
+     */
+    data: XOR<PlantingExpenseCreateInput, PlantingExpenseUncheckedCreateInput>
+  }
+
+  /**
+   * PlantingExpense createMany
+   */
+  export type PlantingExpenseCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlantingExpenses.
+     */
+    data: PlantingExpenseCreateManyInput | PlantingExpenseCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlantingExpense createManyAndReturn
+   */
+  export type PlantingExpenseCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * The data used to create many PlantingExpenses.
+     */
+    data: PlantingExpenseCreateManyInput | PlantingExpenseCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlantingExpense update
+   */
+  export type PlantingExpenseUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlantingExpense.
+     */
+    data: XOR<PlantingExpenseUpdateInput, PlantingExpenseUncheckedUpdateInput>
+    /**
+     * Choose, which PlantingExpense to update.
+     */
+    where: PlantingExpenseWhereUniqueInput
+  }
+
+  /**
+   * PlantingExpense updateMany
+   */
+  export type PlantingExpenseUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlantingExpenses.
+     */
+    data: XOR<PlantingExpenseUpdateManyMutationInput, PlantingExpenseUncheckedUpdateManyInput>
+    /**
+     * Filter which PlantingExpenses to update
+     */
+    where?: PlantingExpenseWhereInput
+    /**
+     * Limit how many PlantingExpenses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlantingExpense updateManyAndReturn
+   */
+  export type PlantingExpenseUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * The data used to update PlantingExpenses.
+     */
+    data: XOR<PlantingExpenseUpdateManyMutationInput, PlantingExpenseUncheckedUpdateManyInput>
+    /**
+     * Filter which PlantingExpenses to update
+     */
+    where?: PlantingExpenseWhereInput
+    /**
+     * Limit how many PlantingExpenses to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlantingExpense upsert
+   */
+  export type PlantingExpenseUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlantingExpense to update in case it exists.
+     */
+    where: PlantingExpenseWhereUniqueInput
+    /**
+     * In case the PlantingExpense found by the `where` argument doesn't exist, create a new PlantingExpense with this data.
+     */
+    create: XOR<PlantingExpenseCreateInput, PlantingExpenseUncheckedCreateInput>
+    /**
+     * In case the PlantingExpense was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlantingExpenseUpdateInput, PlantingExpenseUncheckedUpdateInput>
+  }
+
+  /**
+   * PlantingExpense delete
+   */
+  export type PlantingExpenseDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
+    /**
+     * Filter which PlantingExpense to delete.
+     */
+    where: PlantingExpenseWhereUniqueInput
+  }
+
+  /**
+   * PlantingExpense deleteMany
+   */
+  export type PlantingExpenseDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlantingExpenses to delete
+     */
+    where?: PlantingExpenseWhereInput
+    /**
+     * Limit how many PlantingExpenses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlantingExpense without action
+   */
+  export type PlantingExpenseDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlantingExpense
+     */
+    select?: PlantingExpenseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlantingExpense
+     */
+    omit?: PlantingExpenseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlantingExpenseInclude<ExtArgs> | null
   }
 
 
@@ -37002,6 +38263,19 @@ export namespace Prisma {
   export type CropLogScalarFieldEnum = (typeof CropLogScalarFieldEnum)[keyof typeof CropLogScalarFieldEnum]
 
 
+  export const PlantingExpenseScalarFieldEnum: {
+    id: 'id',
+    category: 'category',
+    amount: 'amount',
+    spentOn: 'spentOn',
+    note: 'note',
+    createdAt: 'createdAt',
+    plantingId: 'plantingId'
+  };
+
+  export type PlantingExpenseScalarFieldEnum = (typeof PlantingExpenseScalarFieldEnum)[keyof typeof PlantingExpenseScalarFieldEnum]
+
+
   export const OrderScalarFieldEnum: {
     id: 'id',
     totalAmount: 'totalAmount',
@@ -38210,6 +39484,7 @@ export namespace Prisma {
     cropType?: XOR<CropTypeScalarRelationFilter, CropTypeWhereInput>
     product?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
     logs?: CropLogListRelationFilter
+    expenses?: PlantingExpenseListRelationFilter
   }
 
   export type PlantingOrderByWithRelationInput = {
@@ -38231,6 +39506,7 @@ export namespace Prisma {
     cropType?: CropTypeOrderByWithRelationInput
     product?: ProductOrderByWithRelationInput
     logs?: CropLogOrderByRelationAggregateInput
+    expenses?: PlantingExpenseOrderByRelationAggregateInput
   }
 
   export type PlantingWhereUniqueInput = Prisma.AtLeast<{
@@ -38255,6 +39531,7 @@ export namespace Prisma {
     cropType?: XOR<CropTypeScalarRelationFilter, CropTypeWhereInput>
     product?: XOR<ProductNullableScalarRelationFilter, ProductWhereInput> | null
     logs?: CropLogListRelationFilter
+    expenses?: PlantingExpenseListRelationFilter
   }, "id">
 
   export type PlantingOrderByWithAggregationInput = {
@@ -38359,6 +39636,73 @@ export namespace Prisma {
     observedOn?: DateTimeWithAggregatesFilter<"CropLog"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"CropLog"> | Date | string
     plantingId?: IntWithAggregatesFilter<"CropLog"> | number
+  }
+
+  export type PlantingExpenseWhereInput = {
+    AND?: PlantingExpenseWhereInput | PlantingExpenseWhereInput[]
+    OR?: PlantingExpenseWhereInput[]
+    NOT?: PlantingExpenseWhereInput | PlantingExpenseWhereInput[]
+    id?: IntFilter<"PlantingExpense"> | number
+    category?: StringFilter<"PlantingExpense"> | string
+    amount?: DecimalFilter<"PlantingExpense"> | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFilter<"PlantingExpense"> | Date | string
+    note?: StringNullableFilter<"PlantingExpense"> | string | null
+    createdAt?: DateTimeFilter<"PlantingExpense"> | Date | string
+    plantingId?: IntFilter<"PlantingExpense"> | number
+    planting?: XOR<PlantingScalarRelationFilter, PlantingWhereInput>
+  }
+
+  export type PlantingExpenseOrderByWithRelationInput = {
+    id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    spentOn?: SortOrder
+    note?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    plantingId?: SortOrder
+    planting?: PlantingOrderByWithRelationInput
+  }
+
+  export type PlantingExpenseWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: PlantingExpenseWhereInput | PlantingExpenseWhereInput[]
+    OR?: PlantingExpenseWhereInput[]
+    NOT?: PlantingExpenseWhereInput | PlantingExpenseWhereInput[]
+    category?: StringFilter<"PlantingExpense"> | string
+    amount?: DecimalFilter<"PlantingExpense"> | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFilter<"PlantingExpense"> | Date | string
+    note?: StringNullableFilter<"PlantingExpense"> | string | null
+    createdAt?: DateTimeFilter<"PlantingExpense"> | Date | string
+    plantingId?: IntFilter<"PlantingExpense"> | number
+    planting?: XOR<PlantingScalarRelationFilter, PlantingWhereInput>
+  }, "id">
+
+  export type PlantingExpenseOrderByWithAggregationInput = {
+    id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    spentOn?: SortOrder
+    note?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    plantingId?: SortOrder
+    _count?: PlantingExpenseCountOrderByAggregateInput
+    _avg?: PlantingExpenseAvgOrderByAggregateInput
+    _max?: PlantingExpenseMaxOrderByAggregateInput
+    _min?: PlantingExpenseMinOrderByAggregateInput
+    _sum?: PlantingExpenseSumOrderByAggregateInput
+  }
+
+  export type PlantingExpenseScalarWhereWithAggregatesInput = {
+    AND?: PlantingExpenseScalarWhereWithAggregatesInput | PlantingExpenseScalarWhereWithAggregatesInput[]
+    OR?: PlantingExpenseScalarWhereWithAggregatesInput[]
+    NOT?: PlantingExpenseScalarWhereWithAggregatesInput | PlantingExpenseScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PlantingExpense"> | number
+    category?: StringWithAggregatesFilter<"PlantingExpense"> | string
+    amount?: DecimalWithAggregatesFilter<"PlantingExpense"> | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeWithAggregatesFilter<"PlantingExpense"> | Date | string
+    note?: StringNullableWithAggregatesFilter<"PlantingExpense"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PlantingExpense"> | Date | string
+    plantingId?: IntWithAggregatesFilter<"PlantingExpense"> | number
   }
 
   export type OrderWhereInput = {
@@ -40565,6 +41909,7 @@ export namespace Prisma {
     cropType: CropTypeCreateNestedOneWithoutPlantingsInput
     product?: ProductCreateNestedOneWithoutPlantingsInput
     logs?: CropLogCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingUncheckedCreateInput = {
@@ -40583,6 +41928,7 @@ export namespace Prisma {
     cropTypeId: number
     productId?: number | null
     logs?: CropLogUncheckedCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseUncheckedCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingUpdateInput = {
@@ -40600,6 +41946,7 @@ export namespace Prisma {
     cropType?: CropTypeUpdateOneRequiredWithoutPlantingsNestedInput
     product?: ProductUpdateOneWithoutPlantingsNestedInput
     logs?: CropLogUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateInput = {
@@ -40618,6 +41965,7 @@ export namespace Prisma {
     cropTypeId?: IntFieldUpdateOperationsInput | number
     productId?: NullableIntFieldUpdateOperationsInput | number | null
     logs?: CropLogUncheckedUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUncheckedUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingCreateManyInput = {
@@ -40722,6 +42070,72 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     note?: StringFieldUpdateOperationsInput | string
     observedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plantingId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PlantingExpenseCreateInput = {
+    category: string
+    amount: Decimal | DecimalJsLike | number | string
+    spentOn: Date | string
+    note?: string | null
+    createdAt?: Date | string
+    planting: PlantingCreateNestedOneWithoutExpensesInput
+  }
+
+  export type PlantingExpenseUncheckedCreateInput = {
+    id?: number
+    category: string
+    amount: Decimal | DecimalJsLike | number | string
+    spentOn: Date | string
+    note?: string | null
+    createdAt?: Date | string
+    plantingId: number
+  }
+
+  export type PlantingExpenseUpdateInput = {
+    category?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    planting?: PlantingUpdateOneRequiredWithoutExpensesNestedInput
+  }
+
+  export type PlantingExpenseUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    category?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plantingId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PlantingExpenseCreateManyInput = {
+    id?: number
+    category: string
+    amount: Decimal | DecimalJsLike | number | string
+    spentOn: Date | string
+    note?: string | null
+    createdAt?: Date | string
+    plantingId: number
+  }
+
+  export type PlantingExpenseUpdateManyMutationInput = {
+    category?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlantingExpenseUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    category?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     plantingId?: IntFieldUpdateOperationsInput | number
   }
@@ -43036,7 +44450,17 @@ export namespace Prisma {
     none?: CropLogWhereInput
   }
 
+  export type PlantingExpenseListRelationFilter = {
+    every?: PlantingExpenseWhereInput
+    some?: PlantingExpenseWhereInput
+    none?: PlantingExpenseWhereInput
+  }
+
   export type CropLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PlantingExpenseOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -43150,6 +44574,48 @@ export namespace Prisma {
 
   export type CropLogSumOrderByAggregateInput = {
     id?: SortOrder
+    plantingId?: SortOrder
+  }
+
+  export type PlantingExpenseCountOrderByAggregateInput = {
+    id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    spentOn?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+    plantingId?: SortOrder
+  }
+
+  export type PlantingExpenseAvgOrderByAggregateInput = {
+    id?: SortOrder
+    amount?: SortOrder
+    plantingId?: SortOrder
+  }
+
+  export type PlantingExpenseMaxOrderByAggregateInput = {
+    id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    spentOn?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+    plantingId?: SortOrder
+  }
+
+  export type PlantingExpenseMinOrderByAggregateInput = {
+    id?: SortOrder
+    category?: SortOrder
+    amount?: SortOrder
+    spentOn?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+    plantingId?: SortOrder
+  }
+
+  export type PlantingExpenseSumOrderByAggregateInput = {
+    id?: SortOrder
+    amount?: SortOrder
     plantingId?: SortOrder
   }
 
@@ -45434,11 +46900,25 @@ export namespace Prisma {
     connect?: CropLogWhereUniqueInput | CropLogWhereUniqueInput[]
   }
 
+  export type PlantingExpenseCreateNestedManyWithoutPlantingInput = {
+    create?: XOR<PlantingExpenseCreateWithoutPlantingInput, PlantingExpenseUncheckedCreateWithoutPlantingInput> | PlantingExpenseCreateWithoutPlantingInput[] | PlantingExpenseUncheckedCreateWithoutPlantingInput[]
+    connectOrCreate?: PlantingExpenseCreateOrConnectWithoutPlantingInput | PlantingExpenseCreateOrConnectWithoutPlantingInput[]
+    createMany?: PlantingExpenseCreateManyPlantingInputEnvelope
+    connect?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+  }
+
   export type CropLogUncheckedCreateNestedManyWithoutPlantingInput = {
     create?: XOR<CropLogCreateWithoutPlantingInput, CropLogUncheckedCreateWithoutPlantingInput> | CropLogCreateWithoutPlantingInput[] | CropLogUncheckedCreateWithoutPlantingInput[]
     connectOrCreate?: CropLogCreateOrConnectWithoutPlantingInput | CropLogCreateOrConnectWithoutPlantingInput[]
     createMany?: CropLogCreateManyPlantingInputEnvelope
     connect?: CropLogWhereUniqueInput | CropLogWhereUniqueInput[]
+  }
+
+  export type PlantingExpenseUncheckedCreateNestedManyWithoutPlantingInput = {
+    create?: XOR<PlantingExpenseCreateWithoutPlantingInput, PlantingExpenseUncheckedCreateWithoutPlantingInput> | PlantingExpenseCreateWithoutPlantingInput[] | PlantingExpenseUncheckedCreateWithoutPlantingInput[]
+    connectOrCreate?: PlantingExpenseCreateOrConnectWithoutPlantingInput | PlantingExpenseCreateOrConnectWithoutPlantingInput[]
+    createMany?: PlantingExpenseCreateManyPlantingInputEnvelope
+    connect?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
   }
 
   export type UserUpdateOneRequiredWithoutPlantingsNestedInput = {
@@ -45481,6 +46961,20 @@ export namespace Prisma {
     deleteMany?: CropLogScalarWhereInput | CropLogScalarWhereInput[]
   }
 
+  export type PlantingExpenseUpdateManyWithoutPlantingNestedInput = {
+    create?: XOR<PlantingExpenseCreateWithoutPlantingInput, PlantingExpenseUncheckedCreateWithoutPlantingInput> | PlantingExpenseCreateWithoutPlantingInput[] | PlantingExpenseUncheckedCreateWithoutPlantingInput[]
+    connectOrCreate?: PlantingExpenseCreateOrConnectWithoutPlantingInput | PlantingExpenseCreateOrConnectWithoutPlantingInput[]
+    upsert?: PlantingExpenseUpsertWithWhereUniqueWithoutPlantingInput | PlantingExpenseUpsertWithWhereUniqueWithoutPlantingInput[]
+    createMany?: PlantingExpenseCreateManyPlantingInputEnvelope
+    set?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    disconnect?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    delete?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    connect?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    update?: PlantingExpenseUpdateWithWhereUniqueWithoutPlantingInput | PlantingExpenseUpdateWithWhereUniqueWithoutPlantingInput[]
+    updateMany?: PlantingExpenseUpdateManyWithWhereWithoutPlantingInput | PlantingExpenseUpdateManyWithWhereWithoutPlantingInput[]
+    deleteMany?: PlantingExpenseScalarWhereInput | PlantingExpenseScalarWhereInput[]
+  }
+
   export type CropLogUncheckedUpdateManyWithoutPlantingNestedInput = {
     create?: XOR<CropLogCreateWithoutPlantingInput, CropLogUncheckedCreateWithoutPlantingInput> | CropLogCreateWithoutPlantingInput[] | CropLogUncheckedCreateWithoutPlantingInput[]
     connectOrCreate?: CropLogCreateOrConnectWithoutPlantingInput | CropLogCreateOrConnectWithoutPlantingInput[]
@@ -45495,6 +46989,20 @@ export namespace Prisma {
     deleteMany?: CropLogScalarWhereInput | CropLogScalarWhereInput[]
   }
 
+  export type PlantingExpenseUncheckedUpdateManyWithoutPlantingNestedInput = {
+    create?: XOR<PlantingExpenseCreateWithoutPlantingInput, PlantingExpenseUncheckedCreateWithoutPlantingInput> | PlantingExpenseCreateWithoutPlantingInput[] | PlantingExpenseUncheckedCreateWithoutPlantingInput[]
+    connectOrCreate?: PlantingExpenseCreateOrConnectWithoutPlantingInput | PlantingExpenseCreateOrConnectWithoutPlantingInput[]
+    upsert?: PlantingExpenseUpsertWithWhereUniqueWithoutPlantingInput | PlantingExpenseUpsertWithWhereUniqueWithoutPlantingInput[]
+    createMany?: PlantingExpenseCreateManyPlantingInputEnvelope
+    set?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    disconnect?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    delete?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    connect?: PlantingExpenseWhereUniqueInput | PlantingExpenseWhereUniqueInput[]
+    update?: PlantingExpenseUpdateWithWhereUniqueWithoutPlantingInput | PlantingExpenseUpdateWithWhereUniqueWithoutPlantingInput[]
+    updateMany?: PlantingExpenseUpdateManyWithWhereWithoutPlantingInput | PlantingExpenseUpdateManyWithWhereWithoutPlantingInput[]
+    deleteMany?: PlantingExpenseScalarWhereInput | PlantingExpenseScalarWhereInput[]
+  }
+
   export type PlantingCreateNestedOneWithoutLogsInput = {
     create?: XOR<PlantingCreateWithoutLogsInput, PlantingUncheckedCreateWithoutLogsInput>
     connectOrCreate?: PlantingCreateOrConnectWithoutLogsInput
@@ -45507,6 +47015,20 @@ export namespace Prisma {
     upsert?: PlantingUpsertWithoutLogsInput
     connect?: PlantingWhereUniqueInput
     update?: XOR<XOR<PlantingUpdateToOneWithWhereWithoutLogsInput, PlantingUpdateWithoutLogsInput>, PlantingUncheckedUpdateWithoutLogsInput>
+  }
+
+  export type PlantingCreateNestedOneWithoutExpensesInput = {
+    create?: XOR<PlantingCreateWithoutExpensesInput, PlantingUncheckedCreateWithoutExpensesInput>
+    connectOrCreate?: PlantingCreateOrConnectWithoutExpensesInput
+    connect?: PlantingWhereUniqueInput
+  }
+
+  export type PlantingUpdateOneRequiredWithoutExpensesNestedInput = {
+    create?: XOR<PlantingCreateWithoutExpensesInput, PlantingUncheckedCreateWithoutExpensesInput>
+    connectOrCreate?: PlantingCreateOrConnectWithoutExpensesInput
+    upsert?: PlantingUpsertWithoutExpensesInput
+    connect?: PlantingWhereUniqueInput
+    update?: XOR<XOR<PlantingUpdateToOneWithWhereWithoutExpensesInput, PlantingUpdateWithoutExpensesInput>, PlantingUncheckedUpdateWithoutExpensesInput>
   }
 
   export type UserCreateNestedOneWithoutOrdersInput = {
@@ -46603,6 +48125,7 @@ export namespace Prisma {
     cropType: CropTypeCreateNestedOneWithoutPlantingsInput
     product?: ProductCreateNestedOneWithoutPlantingsInput
     logs?: CropLogCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingUncheckedCreateWithoutFarmerInput = {
@@ -46620,6 +48143,7 @@ export namespace Prisma {
     cropTypeId: number
     productId?: number | null
     logs?: CropLogUncheckedCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseUncheckedCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingCreateOrConnectWithoutFarmerInput = {
@@ -48263,6 +49787,7 @@ export namespace Prisma {
     farmer: UserCreateNestedOneWithoutPlantingsInput
     cropType: CropTypeCreateNestedOneWithoutPlantingsInput
     logs?: CropLogCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingUncheckedCreateWithoutProductInput = {
@@ -48280,6 +49805,7 @@ export namespace Prisma {
     farmerId: number
     cropTypeId: number
     logs?: CropLogUncheckedCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseUncheckedCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingCreateOrConnectWithoutProductInput = {
@@ -48592,6 +50118,7 @@ export namespace Prisma {
     farmer: UserCreateNestedOneWithoutPlantingsInput
     product?: ProductCreateNestedOneWithoutPlantingsInput
     logs?: CropLogCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingUncheckedCreateWithoutCropTypeInput = {
@@ -48609,6 +50136,7 @@ export namespace Prisma {
     farmerId: number
     productId?: number | null
     logs?: CropLogUncheckedCreateNestedManyWithoutPlantingInput
+    expenses?: PlantingExpenseUncheckedCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingCreateOrConnectWithoutCropTypeInput = {
@@ -49183,6 +50711,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PlantingExpenseCreateWithoutPlantingInput = {
+    category: string
+    amount: Decimal | DecimalJsLike | number | string
+    spentOn: Date | string
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PlantingExpenseUncheckedCreateWithoutPlantingInput = {
+    id?: number
+    category: string
+    amount: Decimal | DecimalJsLike | number | string
+    spentOn: Date | string
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PlantingExpenseCreateOrConnectWithoutPlantingInput = {
+    where: PlantingExpenseWhereUniqueInput
+    create: XOR<PlantingExpenseCreateWithoutPlantingInput, PlantingExpenseUncheckedCreateWithoutPlantingInput>
+  }
+
+  export type PlantingExpenseCreateManyPlantingInputEnvelope = {
+    data: PlantingExpenseCreateManyPlantingInput | PlantingExpenseCreateManyPlantingInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutPlantingsInput = {
     update: XOR<UserUpdateWithoutPlantingsInput, UserUncheckedUpdateWithoutPlantingsInput>
     create: XOR<UserCreateWithoutPlantingsInput, UserUncheckedCreateWithoutPlantingsInput>
@@ -49431,6 +50986,35 @@ export namespace Prisma {
     plantingId?: IntFilter<"CropLog"> | number
   }
 
+  export type PlantingExpenseUpsertWithWhereUniqueWithoutPlantingInput = {
+    where: PlantingExpenseWhereUniqueInput
+    update: XOR<PlantingExpenseUpdateWithoutPlantingInput, PlantingExpenseUncheckedUpdateWithoutPlantingInput>
+    create: XOR<PlantingExpenseCreateWithoutPlantingInput, PlantingExpenseUncheckedCreateWithoutPlantingInput>
+  }
+
+  export type PlantingExpenseUpdateWithWhereUniqueWithoutPlantingInput = {
+    where: PlantingExpenseWhereUniqueInput
+    data: XOR<PlantingExpenseUpdateWithoutPlantingInput, PlantingExpenseUncheckedUpdateWithoutPlantingInput>
+  }
+
+  export type PlantingExpenseUpdateManyWithWhereWithoutPlantingInput = {
+    where: PlantingExpenseScalarWhereInput
+    data: XOR<PlantingExpenseUpdateManyMutationInput, PlantingExpenseUncheckedUpdateManyWithoutPlantingInput>
+  }
+
+  export type PlantingExpenseScalarWhereInput = {
+    AND?: PlantingExpenseScalarWhereInput | PlantingExpenseScalarWhereInput[]
+    OR?: PlantingExpenseScalarWhereInput[]
+    NOT?: PlantingExpenseScalarWhereInput | PlantingExpenseScalarWhereInput[]
+    id?: IntFilter<"PlantingExpense"> | number
+    category?: StringFilter<"PlantingExpense"> | string
+    amount?: DecimalFilter<"PlantingExpense"> | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFilter<"PlantingExpense"> | Date | string
+    note?: StringNullableFilter<"PlantingExpense"> | string | null
+    createdAt?: DateTimeFilter<"PlantingExpense"> | Date | string
+    plantingId?: IntFilter<"PlantingExpense"> | number
+  }
+
   export type PlantingCreateWithoutLogsInput = {
     plantedOn: Date | string
     harvestStart: Date | string
@@ -49445,6 +51029,7 @@ export namespace Prisma {
     farmer: UserCreateNestedOneWithoutPlantingsInput
     cropType: CropTypeCreateNestedOneWithoutPlantingsInput
     product?: ProductCreateNestedOneWithoutPlantingsInput
+    expenses?: PlantingExpenseCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingUncheckedCreateWithoutLogsInput = {
@@ -49462,6 +51047,7 @@ export namespace Prisma {
     farmerId: number
     cropTypeId: number
     productId?: number | null
+    expenses?: PlantingExpenseUncheckedCreateNestedManyWithoutPlantingInput
   }
 
   export type PlantingCreateOrConnectWithoutLogsInput = {
@@ -49494,6 +51080,7 @@ export namespace Prisma {
     farmer?: UserUpdateOneRequiredWithoutPlantingsNestedInput
     cropType?: CropTypeUpdateOneRequiredWithoutPlantingsNestedInput
     product?: ProductUpdateOneWithoutPlantingsNestedInput
+    expenses?: PlantingExpenseUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateWithoutLogsInput = {
@@ -49511,6 +51098,93 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: IntFieldUpdateOperationsInput | number
     productId?: NullableIntFieldUpdateOperationsInput | number | null
+    expenses?: PlantingExpenseUncheckedUpdateManyWithoutPlantingNestedInput
+  }
+
+  export type PlantingCreateWithoutExpensesInput = {
+    plantedOn: Date | string
+    harvestStart: Date | string
+    harvestEnd: Date | string
+    areaSqm?: number | null
+    expectedYield?: number | null
+    status?: string
+    harvestedOn?: Date | string | null
+    actualYield?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    farmer: UserCreateNestedOneWithoutPlantingsInput
+    cropType: CropTypeCreateNestedOneWithoutPlantingsInput
+    product?: ProductCreateNestedOneWithoutPlantingsInput
+    logs?: CropLogCreateNestedManyWithoutPlantingInput
+  }
+
+  export type PlantingUncheckedCreateWithoutExpensesInput = {
+    id?: number
+    plantedOn: Date | string
+    harvestStart: Date | string
+    harvestEnd: Date | string
+    areaSqm?: number | null
+    expectedYield?: number | null
+    status?: string
+    harvestedOn?: Date | string | null
+    actualYield?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    farmerId: number
+    cropTypeId: number
+    productId?: number | null
+    logs?: CropLogUncheckedCreateNestedManyWithoutPlantingInput
+  }
+
+  export type PlantingCreateOrConnectWithoutExpensesInput = {
+    where: PlantingWhereUniqueInput
+    create: XOR<PlantingCreateWithoutExpensesInput, PlantingUncheckedCreateWithoutExpensesInput>
+  }
+
+  export type PlantingUpsertWithoutExpensesInput = {
+    update: XOR<PlantingUpdateWithoutExpensesInput, PlantingUncheckedUpdateWithoutExpensesInput>
+    create: XOR<PlantingCreateWithoutExpensesInput, PlantingUncheckedCreateWithoutExpensesInput>
+    where?: PlantingWhereInput
+  }
+
+  export type PlantingUpdateToOneWithWhereWithoutExpensesInput = {
+    where?: PlantingWhereInput
+    data: XOR<PlantingUpdateWithoutExpensesInput, PlantingUncheckedUpdateWithoutExpensesInput>
+  }
+
+  export type PlantingUpdateWithoutExpensesInput = {
+    plantedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    harvestStart?: DateTimeFieldUpdateOperationsInput | Date | string
+    harvestEnd?: DateTimeFieldUpdateOperationsInput | Date | string
+    areaSqm?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedYield?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    actualYield?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    farmer?: UserUpdateOneRequiredWithoutPlantingsNestedInput
+    cropType?: CropTypeUpdateOneRequiredWithoutPlantingsNestedInput
+    product?: ProductUpdateOneWithoutPlantingsNestedInput
+    logs?: CropLogUpdateManyWithoutPlantingNestedInput
+  }
+
+  export type PlantingUncheckedUpdateWithoutExpensesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    plantedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    harvestStart?: DateTimeFieldUpdateOperationsInput | Date | string
+    harvestEnd?: DateTimeFieldUpdateOperationsInput | Date | string
+    areaSqm?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedYield?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    harvestedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    actualYield?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    farmerId?: IntFieldUpdateOperationsInput | number
+    cropTypeId?: IntFieldUpdateOperationsInput | number
+    productId?: NullableIntFieldUpdateOperationsInput | number | null
+    logs?: CropLogUncheckedUpdateManyWithoutPlantingNestedInput
   }
 
   export type UserCreateWithoutOrdersInput = {
@@ -53012,6 +54686,7 @@ export namespace Prisma {
     cropType?: CropTypeUpdateOneRequiredWithoutPlantingsNestedInput
     product?: ProductUpdateOneWithoutPlantingsNestedInput
     logs?: CropLogUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateWithoutFarmerInput = {
@@ -53029,6 +54704,7 @@ export namespace Prisma {
     cropTypeId?: IntFieldUpdateOperationsInput | number
     productId?: NullableIntFieldUpdateOperationsInput | number | null
     logs?: CropLogUncheckedUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUncheckedUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateManyWithoutFarmerInput = {
@@ -53320,6 +54996,7 @@ export namespace Prisma {
     farmer?: UserUpdateOneRequiredWithoutPlantingsNestedInput
     cropType?: CropTypeUpdateOneRequiredWithoutPlantingsNestedInput
     logs?: CropLogUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateWithoutProductInput = {
@@ -53337,6 +55014,7 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     cropTypeId?: IntFieldUpdateOperationsInput | number
     logs?: CropLogUncheckedUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUncheckedUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateManyWithoutProductInput = {
@@ -53481,6 +55159,7 @@ export namespace Prisma {
     farmer?: UserUpdateOneRequiredWithoutPlantingsNestedInput
     product?: ProductUpdateOneWithoutPlantingsNestedInput
     logs?: CropLogUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateWithoutCropTypeInput = {
@@ -53498,6 +55177,7 @@ export namespace Prisma {
     farmerId?: IntFieldUpdateOperationsInput | number
     productId?: NullableIntFieldUpdateOperationsInput | number | null
     logs?: CropLogUncheckedUpdateManyWithoutPlantingNestedInput
+    expenses?: PlantingExpenseUncheckedUpdateManyWithoutPlantingNestedInput
   }
 
   export type PlantingUncheckedUpdateManyWithoutCropTypeInput = {
@@ -53719,6 +55399,15 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type PlantingExpenseCreateManyPlantingInput = {
+    id?: number
+    category: string
+    amount: Decimal | DecimalJsLike | number | string
+    spentOn: Date | string
+    note?: string | null
+    createdAt?: Date | string
+  }
+
   export type CropLogUpdateWithoutPlantingInput = {
     type?: StringFieldUpdateOperationsInput | string
     note?: StringFieldUpdateOperationsInput | string
@@ -53739,6 +55428,32 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     note?: StringFieldUpdateOperationsInput | string
     observedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlantingExpenseUpdateWithoutPlantingInput = {
+    category?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlantingExpenseUncheckedUpdateWithoutPlantingInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    category?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlantingExpenseUncheckedUpdateManyWithoutPlantingInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    category?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    spentOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

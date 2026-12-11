@@ -42,6 +42,26 @@ export interface CropLog {
   observedOn: string
 }
 
+/** Money a farmer spent on a planting. */
+export interface PlantingExpense {
+  id: number
+  category: string
+  amount: number
+  spentOn: string
+  note: string | null
+}
+
+/** What expenses can be for, as the farmer reads them. */
+export const EXPENSE_LABELS: Record<string, string> = {
+  seeds: 'Seeds or seedlings',
+  fertilizer: 'Fertilizer',
+  pesticide: 'Pesticide',
+  labor: 'Labor',
+  equipment: 'Tools or equipment',
+  transport: 'Transport',
+  other: 'Other',
+}
+
 export const STATUS_STYLES: Record<string, { label: string; cls: string }> = {
   growing:   { label: 'Growing',   cls: 'bg-shoot text-paddy' },
   harvested: { label: 'Harvested', cls: 'bg-gray-100 text-gray-700' },

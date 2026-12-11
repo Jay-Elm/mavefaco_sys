@@ -64,7 +64,7 @@ const atPH = (d, hour = 9) => new Date(`${d}T${String(hour).padStart(2, "0")}:00
 // ---------- list ----------
 
 const TABLES = [
-  "User", "Product", "Order", "OrderItem", "Planting", "CropLog", "Review", "Message", "Notice",
+  "User", "Product", "Order", "OrderItem", "Planting", "CropLog", "PlantingExpense", "Review", "Message", "Notice",
   "Announcement", "IdSubmission", "AiReport", "AuditLog", "Category", "Banner", "Faq", "SiteContent",
   "CropType", "MarketPrice", "MarketProduction",
 ];
@@ -158,6 +158,7 @@ async function deleteUsersData(db, userIds, { everything = false } = {}) {
   n.OrderItem = await run(`DELETE FROM "OrderItem" WHERE "orderId" = ANY($1)`, [orderIds]);
   n.Order = await run(`DELETE FROM "Order" WHERE id = ANY($1)`, [orderIds]);
   n.CropLog = await run(`DELETE FROM "CropLog" WHERE "plantingId" IN (SELECT id FROM "Planting" WHERE "farmerId" = ANY($1))`);
+  n.PlantingExpense = await run(`DELETE FROM "PlantingExpense" WHERE "plantingId" IN (SELECT id FROM "Planting" WHERE "farmerId" = ANY($1) OR "productId" IN (${theirProducts}))`);
   n.Planting = await run(`DELETE FROM "Planting" WHERE "farmerId" = ANY($1) OR "productId" IN (${theirProducts})`);
   n.Product = await run(`DELETE FROM "Product" WHERE "farmerId" = ANY($1)`);
   n.IdSubmission = await run(`DELETE FROM "IdSubmission" WHERE "userId" = ANY($1)`);

@@ -8,13 +8,13 @@ import { useDialog } from '@/contexts/DialogContext'
 import { ArrowLeft, CheckCircle2, Coins, Loader2, Plus, Save, Sprout, Trash2, Wheat, XCircle } from 'lucide-react'
 import { daysBetween, todayPH } from '@/lib/planting'
 import {
-  INPUT, LOG_TYPES, fmtDate, fmtKg, fmtPerKg, fmtPesos, fmtWindow, plantingBadge,
-  type CropLog, type Planting,
+  EXPENSE_LABELS, INPUT, LOG_TYPES, fmtDate, fmtKg, fmtPerKg, fmtPesos, fmtWindow, plantingBadge,
+  type CropLog, type Planting, type PlantingExpense,
 } from '@/components/cropDisplay'
 import { PSA_AREA_LABEL } from '@/lib/income'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 
-type Detail = Planting & { logs: CropLog[] }
+type Detail = Planting & { logs: CropLog[]; expenses: PlantingExpense[] }
 interface Listing { id: number; name: string; unit: string }
 
 export default function PlantingPage() {
@@ -55,8 +55,8 @@ export default function PlantingPage() {
     return { ok: res.ok, data }
   }
 
-  // Keeps the log when the planting itself is updated.
-  const applyUpdate = (p: Planting) => setPlanting((prev) => (prev ? { ...p, logs: prev.logs } : prev))
+  // Keeps the log and expenses when the planting itself is updated.
+  const applyUpdate = (p: Planting) => setPlanting((prev) => (prev ? { ...p, logs: prev.logs, expenses: prev.expenses } : prev))
 
   async function changeStatus(status: 'failed' | 'growing') {
     const ok = await dialog.confirm(
@@ -130,6 +130,7 @@ export default function PlantingPage() {
 
       {p.status !== 'failed' && <IncomeCard planting={p} />}
 
+      <ExpenseSection planting={p} send={send} onChange={(expenses) => setPlanting((prev) => (prev ? { ...prev, expenses } : prev))} />
       <DetailsForm planting={p} listings={listings} send={send} onSaved={applyUpdate} />
       <LogSection planting={p} send={send} onChange={(logs) => setPlanting((prev) => (prev ? { ...prev, logs } : prev))} />
 
@@ -526,5 +527,99 @@ function LogSection({ planting: p, send, onChange }: { planting: Detail; send: S
         </div>
       )}
     </div>
+  )
+}
+
+/** Pesos with centavos, e.g. "₱1,480.50": expenses are exact amounts, not estimates. */
+const fmtMoney = (n: number) => `₱${n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
+function ExpenseSection({ planting: p, send, onChange }: { planting: Detail; send: Send; onChange: (expenses: PlantingExpense[]) => void }) {
+  const dialog = useDialog()
+  const [category, setCategory] = useState('seeds')
+  const [amount, setAmount] = useState('')
+  const [spentOn, setSpentOn] = useState(todayPH())
+  const [note, setNote] = useState('')
+  const [adding, setAdding] = useState(false)
+  const [error, setError] = useState('')
+  const [deletingId, setDeletingId] = useState<number | null>(null)
+  const total = p.expenses.reduce((sum, e) => sum + e.amount, 0)
+
+  async function add(e: React.FormEvent) {
+    e.preventDefault()
+    setAdding(true); setError('')
+    const { ok, data } = await send('/expenses', 'POST', { category, amount, spentOn, note: note.trim() || undefined })
+    setAdding(false)
+    if (!ok) { setError(data.error ?? 'Failed to add the expense'); return }
+    onChange([data, ...p.expenses].sort((a, b) => b.spentOn.localeCompare(a.spentOn) || b.id - a.id))
+    setAmount(''); setNote('')
+  }
+
+  async function remove(id: number) {
+    if (!(await dialog.confirm({ title: 'Delete this expense?', confirmLabel: 'Delete', tone: 'danger' }))) return
+    setDeletingId(id)
+    const { ok, data } = await send(`/expenses/${id}`, 'DELETE')
+    setDeletingId(null)
+    if (!ok) { await dialog.alert({ title: "Couldn't delete the expense", message: data.error ?? 'Please try again.' }); return }
+    onChange(p.expenses.filter((x) => x.id !== id))
+  }
+
+  return (
+    <section aria-labelledby="expenses-h" className="bg-white rounded-lg border border-gray-200 shadow-sm p-5 mb-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+        <h2 id="expenses-h" className="text-sm font-semibold text-gray-700">Expenses</h2>
+        {p.expenses.length > 0 && <p className="text-sm text-gray-700">Total <span className="font-semibold text-soil tabular">{fmtMoney(total)}</span></p>}
+      </div>
+      <p className="text-xs text-gray-500 mb-4">
+        Optional. What you spent on this planting. Reports subtract it from what the crop sold for to show your profit. Only you see the details;
+        staff see totals only.
+      </p>
+
+      <form onSubmit={add} className="grid grid-cols-1 sm:grid-cols-[1.2fr_1fr_1fr] gap-3 mb-5 pb-5 border-b border-gray-100">
+        <div>
+          <label htmlFor="exp-category" className="block text-xs font-medium text-gray-600 mb-1">Spent on</label>
+          <select id="exp-category" value={category} onChange={(e) => setCategory(e.target.value)} className={INPUT}>
+            {Object.entries(EXPENSE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="exp-amount" className="block text-xs font-medium text-gray-600 mb-1">Amount (₱)</label>
+          <input id="exp-amount" type="number" inputMode="decimal" min="0.01" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" className={INPUT} />
+        </div>
+        <div>
+          <label htmlFor="exp-date" className="block text-xs font-medium text-gray-600 mb-1">Date spent</label>
+          <input id="exp-date" type="date" required max={todayPH()} value={spentOn} onChange={(e) => setSpentOn(e.target.value)} className={INPUT} />
+        </div>
+        <div className="sm:col-span-3 flex flex-col sm:flex-row gap-3">
+          <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} placeholder="Note (optional), e.g. 2 sacks of urea" aria-label="Note" className={`${INPUT} flex-1`} />
+          <button
+            type="submit"
+            disabled={adding || !amount}
+            className="inline-flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-900 disabled:opacity-50 text-white text-xs font-medium px-3 py-2 rounded-lg"
+          >
+            {adding ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />} Add expense
+          </button>
+        </div>
+        {error && <p className="sm:col-span-3 text-red-500 text-xs">{error}</p>}
+      </form>
+
+      {p.expenses.length === 0 ? (
+        <p className="text-sm text-gray-500 text-center py-3">No expenses recorded.</p>
+      ) : (
+        <ul className="divide-y divide-gray-100">
+          {p.expenses.map((x) => (
+            <li key={x.id} className="flex items-start gap-3 py-2.5">
+              <div className="flex-1 min-w-0">
+                <p className="text-sm text-gray-800"><span className="font-medium">{EXPENSE_LABELS[x.category] ?? x.category}</span>{x.note && <span className="text-gray-600">: {x.note}</span>}</p>
+                <p className="text-xs text-gray-500">{fmtDate(x.spentOn)}</p>
+              </div>
+              <span className="text-sm font-semibold text-soil tabular">{fmtMoney(x.amount)}</span>
+              <button onClick={() => remove(x.id)} disabled={deletingId === x.id} aria-label="Delete expense" className="shrink-0 p-1 text-gray-500 hover:text-red-500 disabled:opacity-40">
+                {deletingId === x.id ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

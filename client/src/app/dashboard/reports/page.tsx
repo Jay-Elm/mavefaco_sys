@@ -21,6 +21,10 @@ interface ReportData {
     totalTransactions: number
     /** Every order placed, cancelled ones included. */
     totalOrders: number
+    /** What farmers recorded spending on plantings in the period. */
+    totalExpenses: number
+    /** Revenue minus those expenses. */
+    profit: number
     totalUsers: number
     totalProducts: number
     approvedProducts: number
@@ -32,7 +36,7 @@ interface ReportData {
   usersByRole: { role: string; count: number }[]
   topProducts: { name: string; category: string; farmer: string; unitsSold: number; revenue: number }[]
   salesByCategory: { category: string; unitsSold: number; revenue: number }[]
-  farmerPerformance: { id: number; name: string; email: string; productCount: number; unitsSold: number; revenue: number }[]
+  farmerPerformance: { id: number; name: string; email: string; productCount: number; unitsSold: number; revenue: number; expenses: number; profit: number }[]
 }
 
 type Tab = 'sales' | 'products' | 'users' | 'farmers'
@@ -57,7 +61,7 @@ interface PurchaseRow {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-const peso = (n: number) => `₱${n.toFixed(2)}`
+const peso = (n: number) => (n < 0 ? `−₱${Math.abs(n).toFixed(2)}` : `₱${n.toFixed(2)}`)
 
 function formatMonth(ym: string) {
   const [y, m] = ym.split('-')
@@ -124,6 +128,8 @@ function downloadFullReport(data: ReportData) {
   lines.push(row('Orders Placed (all statuses)', data.summary.totalOrders))
   lines.push(row('Average Transaction Value (PHP)', avgTransaction.toFixed(2)))
   lines.push(row('Completion Rate (%)', completionRate.toFixed(1)))
+  lines.push(row("Farmers' Recorded Expenses (PHP)", data.summary.totalExpenses.toFixed(2)))
+  lines.push(row('Profit (PHP)', data.summary.profit.toFixed(2)))
   lines.push('')
 
   lines.push(e(bd.title.toUpperCase()))
@@ -158,9 +164,9 @@ function downloadFullReport(data: ReportData) {
   lines.push('')
 
   lines.push(e('FARMER PERFORMANCE'))
-  lines.push(row('Farmer', 'Email', 'Products Listed', 'Units Sold', 'Revenue (PHP)'))
+  lines.push(row('Farmer', 'Email', 'Products Listed', 'Units Sold', 'Revenue (PHP)', 'Recorded Expenses (PHP)', 'Profit (PHP)'))
   for (const f of data.farmerPerformance)
-    lines.push(row(f.name, f.email, f.productCount, f.unitsSold, f.revenue.toFixed(2)))
+    lines.push(row(f.name, f.email, f.productCount, f.unitsSold, f.revenue.toFixed(2), f.expenses.toFixed(2), f.profit.toFixed(2)))
 
   triggerDownload(`mavefaco-report-${data.period ?? 'all-time'}.csv`, lines.join('\n'))
 }
@@ -415,6 +421,26 @@ export default function ReportsPage() {
             ))}
           </div>
 
+          {/* Profit */}
+          <Section title="Profit">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {[
+                { label: 'Revenue', value: peso(summary.totalRevenue), cls: 'text-soil' },
+                { label: "Farmers' recorded expenses", value: `− ${peso(summary.totalExpenses)}`, cls: 'text-soil' },
+                { label: 'Profit', value: peso(summary.profit), cls: summary.profit < 0 ? 'text-red-700' : 'text-paddy' },
+              ].map(({ label, value, cls }) => (
+                <div key={label}>
+                  <p className={`text-xl font-bold tabular ${cls}`}>{value}</p>
+                  <p className="text-sm text-gray-600">{label}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-gray-500">
+              Expenses are what farmers record on their plantings in Crop Monitor (seeds, fertilizer, labor...), by the date spent. Farmers
+              who record none count as zero, so profit is only as complete as their records. Each farmer&apos;s figures are under Farmers.
+            </p>
+          </Section>
+
           {/* Daily or monthly breakdown */}
           <Section title={bd.title}>
             <div className="flex justify-end mb-4">
@@ -652,8 +678,8 @@ export default function ReportsPage() {
               <button
                 onClick={() => downloadCSV(
                   'farmer-performance.csv',
-                  ['Farmer', 'Email', 'Products Listed', 'Units Sold', 'Revenue (₱)'],
-                  farmerPerformance.map((f) => [f.name, f.email, f.productCount, f.unitsSold, f.revenue.toFixed(2)])
+                  ['Farmer', 'Email', 'Products Listed', 'Units Sold', 'Revenue (₱)', 'Recorded Expenses (₱)', 'Profit (₱)'],
+                  farmerPerformance.map((f) => [f.name, f.email, f.productCount, f.unitsSold, f.revenue.toFixed(2), f.expenses.toFixed(2), f.profit.toFixed(2)])
                 )}
                 className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-700 border border-gray-300 rounded-lg px-3 py-1.5 transition-colors"
               >
@@ -672,6 +698,8 @@ export default function ReportsPage() {
                       <th className="pb-3 text-center">Products</th>
                       <th className="pb-3 text-center">Units Sold</th>
                       <th className="pb-3 text-right">Revenue</th>
+                      <th className="pb-3 text-right">Expenses</th>
+                      <th className="pb-3 text-right">Profit</th>
                       <th className="pb-3 text-left pl-4">Share</th>
                     </tr>
                   </thead>
@@ -688,6 +716,8 @@ export default function ReportsPage() {
                           <td className="py-3 text-center text-gray-600">{f.productCount}</td>
                           <td className="py-3 text-center text-gray-600">{f.unitsSold}</td>
                           <td className="py-3 text-right font-semibold text-paddy">{peso(f.revenue)}</td>
+                          <td className="py-3 text-right text-gray-600">{peso(f.expenses)}</td>
+                          <td className={`py-3 text-right font-semibold ${f.profit < 0 ? 'text-red-700' : 'text-soil'}`}>{peso(f.profit)}</td>
                           <td className="py-3 pl-4">
                             <div className="w-32 bg-gray-100 rounded-full h-3">
                               {pct > 0 && (

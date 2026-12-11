@@ -22,10 +22,10 @@ This document states what the system covers (**scope**) and the boundaries it de
 | Role | Use-case items | Implemented | Partial | Not implemented |
 |---|---|---|---|---|
 | Customer | 32 | 23 | 3 | 6 |
-| Farmer | 51 | 37 | 9 | 5 |
-| Manager | 17 | 7 | 8 | 2 |
-| Administrator | 29 | 20 | 5 | 4 |
-| **Total** | **129** | **87** | **25** | **17** |
+| Farmer | 51 | 38 | 8 | 5 |
+| Manager | 17 | 9 | 6 | 2 |
+| Administrator | 29 | 21 | 4 | 4 |
+| **Total** | **129** | **91** | **21** | **17** |
 
 The system fully supports the cooperative's core workflow: farmers list produce, staff review it, customers buy it, farmers and staff fulfil orders, and staff monitor the cooperative through reports and an audit log. The 17 items outside the scope fall into seven areas (see [section 4](#4-outside-the-current-scope)): payments, market intelligence, planning, customer convenience, farmer convenience, administration and localization.
 
@@ -129,14 +129,14 @@ The system has four roles, from most to least privileged: Administrator, Manager
 | Chat with admin | Not implemented | Staff have no message inbox |
 | Receive announcements | Partial | Shown on the farmer overview (announcements for everyone or for farmers only); no notifications |
 | **Reports** | | |
-| View sales history | Implemented | Orders list for the farmer's products |
-| View earnings summary | Implemented | Total revenue from delivered orders on the dashboard, and the expected income from growing crops (an estimate: expected yield × the farmer's price per kilo, or the PSA farmgate price) |
-| View sold crop reports | Partial | Order history and CSV export; no per-crop summary |
+| View sales history | Implemented | Orders list for the farmer's products, and a record of every sale line on the Reports page |
+| View earnings summary | Implemented | Revenue and transactions (delivered orders) on the dashboard; on Reports, revenue, transactions, orders placed and the completion rate for all time, a year, a month or one day, and profit: sales minus the expenses the farmer records on each planting (seeds, fertilizer, labor...); the expected income from growing crops is an estimate (expected yield × the farmer's price per kilo, or the PSA farmgate price) |
+| View sold crop reports | Implemented | Reports: quantity, transactions and revenue per product, profit per crop, a daily or monthly breakdown, the monthly demand forecast, what customers buy across the cooperative (by crop, without names) and the cooperative's expected harvests by week (without naming farms); CSV and print |
 | **Minor actions** | | |
 | Search buyers | Not implemented | |
 | Filter order history | Implemented | Search by customer, product or order number; filter by status; sort by date or total |
 | Print sales receipt | Implemented | A printable receipt for each order, for its customer, its farmer and staff; a record of the order, not an official receipt for tax purposes |
-| Download reports | Implemented | Orders and products as CSV |
+| Download reports | Implemented | Orders, products and every Reports table as CSV |
 | Enable notifications | Not implemented | |
 | Disable notifications | Not implemented | |
 | Change language | Not implemented | English only |
@@ -146,10 +146,10 @@ The system has four roles, from most to least privileged: Administrator, Manager
 | Use-case item | Status | How it is covered |
 |---|---|---|
 | **Strategic monitoring** | | |
-| View farmer performance | Implemented | Products, orders and revenue per farmer |
+| View farmer performance | Implemented | Products, transactions (delivered orders), revenue, recorded expenses and profit per farmer |
 | View crop supply forecast | Implemented | Upcoming Supply: expected harvest per crop for each of the next 8 weeks, from farmers' plantings and yield estimates |
 | View total cooperative sales | Implemented | Reports page |
-| View seasonal demand trends | Partial | Sales by month and by category; no forecasting |
+| View seasonal demand trends | Implemented | Sales by month, by day and by category; each crop's estimated demand per month for the last 5 years and a 12-month forecast (Holt-Winters seasonal smoothing, from PSA consumption and population figures) on the Market page |
 | **Decision making** | | |
 | Recommend crops to farmers | Implemented | Suggested by the system from sales and planned harvests; staff send them to farmers as an advisory announcement |
 | Set pricing guidance | Partial | Farmers see the latest Albay and Bicol farmgate prices beside the price box when listing a crop; managers don't set prices |
@@ -157,7 +157,7 @@ The system has four roles, from most to least privileged: Administrator, Manager
 | Approve farmer membership | Implemented | Managers review ID submissions (front, back and selfie side by side) and approve or reject them with reasons, or mark a farmer verified in person |
 | **Reports** | | |
 | Print executive reports | Implemented | Print view of the reports page |
-| Export annual analytics | Partial | Full report as CSV (all time, with a monthly breakdown); not per year |
+| Export annual analytics | Implemented | Full report as CSV for all time, a year, a month or one day, with a monthly or daily breakdown |
 | Compare yearly growth | Not implemented | |
 | **Communication** | | |
 | Broadcast meetings | Partial | Announcements can announce a meeting; no scheduling or RSVP |
@@ -196,10 +196,10 @@ Beyond the use cases, managers also approve, view and suspend product listings (
 | Publish advisories | Implemented | "Advisory" announcements |
 | Update homepage banners | Implemented | |
 | **Reports** | | |
-| Generate monthly reports | Implemented | Sales by month (Philippine time); every report can be limited to one month or one year, and that period's purchases (one row per item bought) downloaded as a spreadsheet; staff Orders filter by month |
+| Generate monthly reports | Implemented | Sales by month (Philippine time); every report can be limited to one year, one month or one day (a month or a day gets a daily breakdown), and that period's purchases (one row per item bought) downloaded as a spreadsheet; staff Orders filter by month |
 | Generate user reports | Implemented | Users by role, user list export |
-| Generate sales reports | Implemented | Revenue, top products, sales by category and farmer |
-| Generate crop demand reports | Partial | Top products, sales by category, and each crop's recent demand against planned harvests (Market page); no demand forecasting |
+| Generate sales reports | Implemented | Revenue, transactions (delivered orders), orders placed, average per transaction, completion rate, profit (revenue minus farmers' recorded expenses), top products, sales by category and farmer |
+| Generate crop demand reports | Implemented | Top products, sales by category, each crop's recent demand against planned harvests, and its estimated monthly demand with a 12-month forecast (Market page) |
 | **Security** | | |
 | Audit logs | Implemented | Administrators only; product, order, user, review and content changes, searchable, with paging and CSV export |
 | Monitor suspicious activity | Partial | Audit log, security emails (MFA and email changes), rate limiting and CSP violation logs; the same ID number can't verify two accounts and is flagged to staff; no automated anomaly detection |

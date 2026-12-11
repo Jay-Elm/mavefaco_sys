@@ -36,7 +36,7 @@ describe("GET /api/farmer/reports", () => {
     const res = await report(farmer);
     expect(res.status).toBe(200);
     const all = (await res.json()) as Report;
-    expect(all.summary).toEqual({ revenue: 90, transactions: 2, ordersPlaced: 3 });
+    expect(all.summary).toMatchObject({ revenue: 90, transactions: 2, ordersPlaced: 3 });
     expect(all.ordersByStatus).toEqual([{ status: "delivered", count: 2 }, { status: "cancelled", count: 1 }]);
     expect(all.productSales).toEqual([
       expect.objectContaining({ name: "Pechay", unitsSold: 3, revenue: 90, transactions: 2 }),
@@ -46,7 +46,7 @@ describe("GET /api/farmer/reports", () => {
     expect(JSON.stringify(all)).not.toContain("Secret Squash");
 
     const day = (await (await report(farmer, "2026-11-05")).json()) as Report;
-    expect(day.summary).toEqual({ revenue: 60, transactions: 1, ordersPlaced: 2 });
+    expect(day.summary).toMatchObject({ revenue: 60, transactions: 1, ordersPlaced: 2 });
     expect(day.salesByDay).toEqual([{ day: "2026-11-05", orders: 2, transactions: 1, revenue: 60 }]);
   });
 

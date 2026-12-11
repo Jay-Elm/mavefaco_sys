@@ -261,6 +261,16 @@ exports.Prisma.CropLogScalarFieldEnum = {
   plantingId: 'plantingId'
 };
 
+exports.Prisma.PlantingExpenseScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  amount: 'amount',
+  spentOn: 'spentOn',
+  note: 'note',
+  createdAt: 'createdAt',
+  plantingId: 'plantingId'
+};
+
 exports.Prisma.OrderScalarFieldEnum = {
   id: 'id',
   totalAmount: 'totalAmount',
@@ -502,6 +512,7 @@ exports.Prisma.ModelName = {
   CropType: 'CropType',
   Planting: 'Planting',
   CropLog: 'CropLog',
+  PlantingExpense: 'PlantingExpense',
   Order: 'Order',
   OrderItem: 'OrderItem',
   Announcement: 'Announcement',

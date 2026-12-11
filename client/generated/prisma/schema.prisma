@@ -293,7 +293,8 @@ model Planting {
   productId Int?
   product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
-  logs CropLog[]
+  logs     CropLog[]
+  expenses PlantingExpense[]
 
   @@index([farmerId, status])
   @@index([status, harvestStart])
@@ -315,6 +316,26 @@ model CropLog {
 
   @@index([plantingId])
   @@index([observedOn])
+}
+
+/// What a farmer spent on a planting (seeds, fertilizer, labor...), so
+/// Reports can show profit: sales of the crop minus these. Optional and
+/// private to the farmer; staff see only totals.
+model PlantingExpense {
+  id        Int      @id @default(autoincrement())
+  // seeds | fertilizer | pesticide | labor | equipment | transport | other
+  category  String
+  amount    Decimal  @db.Decimal(10, 2)
+  // When the money was spent (a calendar date, Philippine time).
+  spentOn   DateTime @db.Date
+  note      String?
+  createdAt DateTime @default(now())
+
+  plantingId Int
+  planting   Planting @relation(fields: [plantingId], references: [id], onDelete: Cascade)
+
+  @@index([plantingId])
+  @@index([spentOn])
 }
 
 model Order {

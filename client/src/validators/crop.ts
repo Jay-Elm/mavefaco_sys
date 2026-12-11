@@ -130,3 +130,18 @@ export const cropLogCreateSchema = z.object({
   observedOn: notInFuture("Date observed"),
 });
 export type CropLogCreateInput = z.infer<typeof cropLogCreateSchema>;
+
+/** What a farmer can record spending on a planting (for profit in Reports). */
+export const EXPENSE_CATEGORIES = ["seeds", "fertilizer", "pesticide", "labor", "equipment", "transport", "other"] as const;
+export const plantingExpenseCreateSchema = z.object({
+  category: z.enum(EXPENSE_CATEGORIES, { message: "Choose what the money was spent on" }),
+  amount: z.coerce
+    .number({ message: "Enter the amount spent" })
+    .positive("The amount must be more than zero")
+    .max(10_000_000, "That amount is too large")
+    // Centavos at most (allowing for floating-point noise like 0.1 + 0.2).
+    .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6, "Use at most two decimal places"),
+  spentOn: notInFuture("Date spent"),
+  note: z.string().trim().max(MAX.cropNote, tooLong("Note", MAX.cropNote)).optional(),
+});
+export type PlantingExpenseCreateInput = z.infer<typeof plantingExpenseCreateSchema>;
