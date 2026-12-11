@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
 import { Loader2, TrendingUp, Leaf, Users, BarChart2, Download, Printer, CalendarDays, FileSpreadsheet } from 'lucide-react'
 import { csvCell, csvRow, downloadCSV } from '@/lib/csv'
@@ -504,6 +505,11 @@ export default function ReportsPage() {
       {/* ── Crop Demand tab ────────────────────────────────────────────────── */}
       {tab === 'products' && (
         <div className="space-y-6">
+          <p className="rounded-lg border border-paddy/20 bg-shoot/40 px-4 py-3 text-sm text-gray-700">
+            These are sales on MaVeFaCo. For each crop&apos;s estimated consumer demand per month and its 12-month forecast
+            (Holt-Winters), see the{' '}
+            <Link href="/dashboard/market#forecast-h" className="font-medium text-paddy hover:underline">demand forecast on Market</Link>.
+          </p>
           {/* Top 10 products */}
           <Section title="Top 10 Products by Units Sold">
             <div className="flex justify-end mb-4">

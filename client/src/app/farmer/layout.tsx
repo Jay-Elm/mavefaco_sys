@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { MenuDot, NavBadge, useNavBadges } from '@/components/NavBadge'
-import { Loader2, LayoutDashboard, Package, ShoppingCart, User, Sprout, MessageCircle, Menu, TrendingUp } from 'lucide-react'
+import { Loader2, LayoutDashboard, Package, ShoppingCart, User, Sprout, MessageCircle, Menu, TrendingUp, BarChart2 } from 'lucide-react'
 
 const NAV = [
   { href: '/farmer', label: 'Overview', icon: LayoutDashboard, exact: true },
@@ -13,6 +13,7 @@ const NAV = [
   { href: '/farmer/orders', label: 'Orders', icon: ShoppingCart },
   { href: '/farmer/crops', label: 'Crop Monitor', icon: Sprout },
   { href: '/farmer/market', label: 'Market', icon: TrendingUp },
+  { href: '/farmer/reports', label: 'Reports', icon: BarChart2 },
   { href: '/farmer/messages', label: 'Messages', icon: MessageCircle },
   { href: '/farmer/profile', label: 'Profile', icon: User },
 ]
