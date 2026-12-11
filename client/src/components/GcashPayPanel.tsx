@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { AlertTriangle, CheckCircle, Clock, Loader2, Undo2 } from 'lucide-react'
+import { AlertTriangle, CheckCircle, Clock, ImageIcon, Loader2, Undo2, X } from 'lucide-react'
 import { CAN_SUBMIT, PAYABLE_ORDER_STATUSES, fmtMobile, referenceInput } from '@/lib/payment'
 import { CopyButton, QrViewer } from '@/components/PayHelpers'
 
@@ -12,6 +12,8 @@ export interface PayableOrder {
   paymentStatus: string
   gcashReference: string | null
   refundReference?: string | null
+  /** The customer's GCash receipt screenshot, if they sent one. */
+  receiptUrl?: string | null
   farmer: { id: number; name: string } | null
   payTo: { name: string | null; number: string; qrUrl: string | null } | null
 }
@@ -33,12 +35,14 @@ export default function GcashPayPanel({
   token: string | null
   /** The customer's saved GCash details. */
   payer: { name: string; number: string }
-  onChanged: (paymentStatus: string, reference: string) => void
+  onChanged: (paymentStatus: string, reference: string, receiptUrl: string | null) => void
 }) {
   const [reference, setReference] = useState('')
   const [otherAccount, setOtherAccount] = useState(false)
   const [name, setName] = useState('')
   const [number, setNumber] = useState('')
+  // Optional screenshot of the GCash receipt, sent with the reference.
+  const [receipt, setReceipt] = useState<File | null>(null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const amount = `₱${order.totalAmount.toFixed(2)}`
@@ -54,11 +58,23 @@ export default function GcashPayPanel({
     const payerName = askAccount ? name.trim() : payer.name
     const payerNumber = askAccount ? number : payer.number
     try {
-      const res = await fetch(`/api/customer/orders/${order.id}/payment`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ reference, payerName, payerNumber }),
-      })
+      // With a screenshot the fields go as form data; without, as JSON.
+      let init: RequestInit
+      if (receipt) {
+        const form = new FormData()
+        form.set('reference', reference)
+        form.set('payerName', payerName)
+        form.set('payerNumber', payerNumber)
+        form.set('receipt', receipt)
+        init = { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: form }
+      } else {
+        init = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ reference, payerName, payerNumber }),
+        }
+      }
+      const res = await fetch(`/api/customer/orders/${order.id}/payment`, init)
       const data = await res.json()
       if (!res.ok) { setError(data.error ?? 'Could not send'); return }
       // First GCash payment: remember the account for next time.
@@ -69,7 +85,7 @@ export default function GcashPayPanel({
           body: JSON.stringify({ name: payerName, number: payerNumber }),
         }).catch(() => {})
       }
-      onChanged(data.paymentStatus, reference.replace(/\s/g, ''))
+      onChanged(data.paymentStatus, reference.replace(/\s/g, ''), data.receiptUrl ?? null)
     } catch {
       setError('Could not send. Please try again.')
     } finally {
@@ -84,6 +100,7 @@ export default function GcashPayPanel({
     return (
       <Note tone="wait" icon={<Clock size={15} />}>
         Payment sent (reference {order.gcashReference}). Waiting for {order.farmer?.name ?? 'the farmer'} to check their GCash.
+        {order.receiptUrl && <> <ReceiptLink url={order.receiptUrl} /></>}
       </Note>
     )
   if (s === 'refund_due')
@@ -168,6 +185,8 @@ export default function GcashPayPanel({
             </div>
           </div>
 
+          <ReceiptPicker file={receipt} onChange={setReceipt} id={`receipt-${order.id}`} />
+
           {askAccount ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <label className="text-xs text-gray-600">
@@ -195,6 +214,70 @@ export default function GcashPayPanel({
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         </form>
       )}
+    </div>
+  )
+}
+
+/** Opens the screenshot the customer sent, in a new tab. */
+export function ReceiptLink({ url, label = 'View receipt screenshot' }: { url: string; label?: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium underline underline-offset-2">
+      <ImageIcon size={13} aria-hidden="true" /> {label}
+    </a>
+  )
+}
+
+const PICTURE_TYPES = 'image/png,image/jpeg,image/webp'
+const PICTURE_MAX = 4 * 1024 * 1024
+
+/**
+ * An optional picture to send along (a GCash receipt screenshot, or a photo
+ * with the farmer's note): PNG, JPEG or WEBP up to 4 MB, checked again on
+ * the server. Shows the chosen file's name with a button to remove it.
+ */
+export function ReceiptPicker({
+  file, onChange, id, label = 'Receipt screenshot', hint = 'Optional. A screenshot of your GCash receipt helps the farmer find your payment.',
+}: {
+  file: File | null
+  onChange: (file: File | null) => void
+  id: string
+  label?: string
+  hint?: string
+}) {
+  const [error, setError] = useState('')
+  return (
+    <div className="text-xs text-gray-600">
+      <span className="block">{label} <span className="text-gray-500">(optional)</span></span>
+      {file ? (
+        <span className="mt-1 inline-flex max-w-full items-center gap-2 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-soil">
+          <ImageIcon size={14} className="shrink-0 text-paddy" aria-hidden="true" />
+          <span className="truncate">{file.name}</span>
+          <button type="button" onClick={() => onChange(null)} aria-label="Remove the picture" className="shrink-0 rounded p-0.5 text-gray-500 hover:bg-gray-100 hover:text-gray-700">
+            <X size={14} />
+          </button>
+        </span>
+      ) : (
+        <label htmlFor={id} className="mt-1 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-gray-400 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:border-paddy hover:text-paddy focus-within:ring-2 focus-within:ring-paddy">
+          <ImageIcon size={14} aria-hidden="true" /> Add a picture
+          <input
+            id={id}
+            type="file"
+            accept={PICTURE_TYPES}
+            className="sr-only"
+            onChange={(e) => {
+              const f = e.target.files?.[0] ?? null
+              e.target.value = ''
+              if (!f) return
+              if (f.size > PICTURE_MAX) { setError('That picture is over 4 MB. Choose a smaller one.'); return }
+              if (!PICTURE_TYPES.split(',').includes(f.type)) { setError('Choose a PNG, JPEG or WEBP picture.'); return }
+              setError('')
+              onChange(f)
+            }}
+          />
+        </label>
+      )}
+      <span className="mt-0.5 block text-gray-500">{hint}</span>
+      {error && <span role="alert" className="mt-0.5 block text-red-600">{error}</span>}
     </div>
   )
 }

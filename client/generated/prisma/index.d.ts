@@ -16415,6 +16415,7 @@ export namespace Prisma {
     deliveryMethod: string | null
     paymentStatus: string | null
     gcashReference: string | null
+    gcashReceiptPath: string | null
     payerName: string | null
     payerNumber: string | null
     paidAt: Date | null
@@ -16440,6 +16441,7 @@ export namespace Prisma {
     deliveryMethod: string | null
     paymentStatus: string | null
     gcashReference: string | null
+    gcashReceiptPath: string | null
     payerName: string | null
     payerNumber: string | null
     paidAt: Date | null
@@ -16465,6 +16467,7 @@ export namespace Prisma {
     deliveryMethod: number
     paymentStatus: number
     gcashReference: number
+    gcashReceiptPath: number
     payerName: number
     payerNumber: number
     paidAt: number
@@ -16508,6 +16511,7 @@ export namespace Prisma {
     deliveryMethod?: true
     paymentStatus?: true
     gcashReference?: true
+    gcashReceiptPath?: true
     payerName?: true
     payerNumber?: true
     paidAt?: true
@@ -16533,6 +16537,7 @@ export namespace Prisma {
     deliveryMethod?: true
     paymentStatus?: true
     gcashReference?: true
+    gcashReceiptPath?: true
     payerName?: true
     payerNumber?: true
     paidAt?: true
@@ -16558,6 +16563,7 @@ export namespace Prisma {
     deliveryMethod?: true
     paymentStatus?: true
     gcashReference?: true
+    gcashReceiptPath?: true
     payerName?: true
     payerNumber?: true
     paidAt?: true
@@ -16670,6 +16676,7 @@ export namespace Prisma {
     deliveryMethod: string
     paymentStatus: string
     gcashReference: string | null
+    gcashReceiptPath: string | null
     payerName: string | null
     payerNumber: string | null
     paidAt: Date | null
@@ -16714,6 +16721,7 @@ export namespace Prisma {
     deliveryMethod?: boolean
     paymentStatus?: boolean
     gcashReference?: boolean
+    gcashReceiptPath?: boolean
     payerName?: boolean
     payerNumber?: boolean
     paidAt?: boolean
@@ -16743,6 +16751,7 @@ export namespace Prisma {
     deliveryMethod?: boolean
     paymentStatus?: boolean
     gcashReference?: boolean
+    gcashReceiptPath?: boolean
     payerName?: boolean
     payerNumber?: boolean
     paidAt?: boolean
@@ -16769,6 +16778,7 @@ export namespace Prisma {
     deliveryMethod?: boolean
     paymentStatus?: boolean
     gcashReference?: boolean
+    gcashReceiptPath?: boolean
     payerName?: boolean
     payerNumber?: boolean
     paidAt?: boolean
@@ -16795,6 +16805,7 @@ export namespace Prisma {
     deliveryMethod?: boolean
     paymentStatus?: boolean
     gcashReference?: boolean
+    gcashReceiptPath?: boolean
     payerName?: boolean
     payerNumber?: boolean
     paidAt?: boolean
@@ -16812,7 +16823,7 @@ export namespace Prisma {
     customerId?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "status" | "paymentMethod" | "deliveryMethod" | "paymentStatus" | "gcashReference" | "payerName" | "payerNumber" | "paidAt" | "refundReference" | "refundDueAt" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt" | "customerNotifiedAt" | "customerSeenAt" | "expectedOn" | "customerId", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "totalAmount" | "status" | "paymentMethod" | "deliveryMethod" | "paymentStatus" | "gcashReference" | "gcashReceiptPath" | "payerName" | "payerNumber" | "paidAt" | "refundReference" | "refundDueAt" | "deliveryLat" | "deliveryLng" | "deliveryAddress" | "deliveryTown" | "createdAt" | "updatedAt" | "customerNotifiedAt" | "customerSeenAt" | "expectedOn" | "customerId", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
@@ -16841,6 +16852,7 @@ export namespace Prisma {
       deliveryMethod: string
       paymentStatus: string
       gcashReference: string | null
+      gcashReceiptPath: string | null
       payerName: string | null
       payerNumber: string | null
       paidAt: Date | null
@@ -17289,6 +17301,7 @@ export namespace Prisma {
     readonly deliveryMethod: FieldRef<"Order", 'String'>
     readonly paymentStatus: FieldRef<"Order", 'String'>
     readonly gcashReference: FieldRef<"Order", 'String'>
+    readonly gcashReceiptPath: FieldRef<"Order", 'String'>
     readonly payerName: FieldRef<"Order", 'String'>
     readonly payerNumber: FieldRef<"Order", 'String'>
     readonly paidAt: FieldRef<"Order", 'DateTime'>
@@ -36997,6 +37010,7 @@ export namespace Prisma {
     deliveryMethod: 'deliveryMethod',
     paymentStatus: 'paymentStatus',
     gcashReference: 'gcashReference',
+    gcashReceiptPath: 'gcashReceiptPath',
     payerName: 'payerName',
     payerNumber: 'payerNumber',
     paidAt: 'paidAt',
@@ -38358,6 +38372,7 @@ export namespace Prisma {
     deliveryMethod?: StringFilter<"Order"> | string
     paymentStatus?: StringFilter<"Order"> | string
     gcashReference?: StringNullableFilter<"Order"> | string | null
+    gcashReceiptPath?: StringNullableFilter<"Order"> | string | null
     payerName?: StringNullableFilter<"Order"> | string | null
     payerNumber?: StringNullableFilter<"Order"> | string | null
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
@@ -38386,6 +38401,7 @@ export namespace Prisma {
     deliveryMethod?: SortOrder
     paymentStatus?: SortOrder
     gcashReference?: SortOrderInput | SortOrder
+    gcashReceiptPath?: SortOrderInput | SortOrder
     payerName?: SortOrderInput | SortOrder
     payerNumber?: SortOrderInput | SortOrder
     paidAt?: SortOrderInput | SortOrder
@@ -38417,6 +38433,7 @@ export namespace Prisma {
     paymentMethod?: StringFilter<"Order"> | string
     deliveryMethod?: StringFilter<"Order"> | string
     paymentStatus?: StringFilter<"Order"> | string
+    gcashReceiptPath?: StringNullableFilter<"Order"> | string | null
     payerName?: StringNullableFilter<"Order"> | string | null
     payerNumber?: StringNullableFilter<"Order"> | string | null
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
@@ -38445,6 +38462,7 @@ export namespace Prisma {
     deliveryMethod?: SortOrder
     paymentStatus?: SortOrder
     gcashReference?: SortOrderInput | SortOrder
+    gcashReceiptPath?: SortOrderInput | SortOrder
     payerName?: SortOrderInput | SortOrder
     payerNumber?: SortOrderInput | SortOrder
     paidAt?: SortOrderInput | SortOrder
@@ -38478,6 +38496,7 @@ export namespace Prisma {
     deliveryMethod?: StringWithAggregatesFilter<"Order"> | string
     paymentStatus?: StringWithAggregatesFilter<"Order"> | string
     gcashReference?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    gcashReceiptPath?: StringNullableWithAggregatesFilter<"Order"> | string | null
     payerName?: StringNullableWithAggregatesFilter<"Order"> | string | null
     payerNumber?: StringNullableWithAggregatesFilter<"Order"> | string | null
     paidAt?: DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
@@ -40714,6 +40733,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -40741,6 +40761,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -40767,6 +40788,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -40794,6 +40816,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -40821,6 +40844,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -40845,6 +40869,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -40869,6 +40894,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -43135,6 +43161,7 @@ export namespace Prisma {
     deliveryMethod?: SortOrder
     paymentStatus?: SortOrder
     gcashReference?: SortOrder
+    gcashReceiptPath?: SortOrder
     payerName?: SortOrder
     payerNumber?: SortOrder
     paidAt?: SortOrder
@@ -43168,6 +43195,7 @@ export namespace Prisma {
     deliveryMethod?: SortOrder
     paymentStatus?: SortOrder
     gcashReference?: SortOrder
+    gcashReceiptPath?: SortOrder
     payerName?: SortOrder
     payerNumber?: SortOrder
     paidAt?: SortOrder
@@ -43193,6 +43221,7 @@ export namespace Prisma {
     deliveryMethod?: SortOrder
     paymentStatus?: SortOrder
     gcashReference?: SortOrder
+    gcashReceiptPath?: SortOrder
     payerName?: SortOrder
     payerNumber?: SortOrder
     paidAt?: SortOrder
@@ -46232,6 +46261,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -46258,6 +46288,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -46742,6 +46773,7 @@ export namespace Prisma {
     deliveryMethod?: StringFilter<"Order"> | string
     paymentStatus?: StringFilter<"Order"> | string
     gcashReference?: StringNullableFilter<"Order"> | string | null
+    gcashReceiptPath?: StringNullableFilter<"Order"> | string | null
     payerName?: StringNullableFilter<"Order"> | string | null
     payerNumber?: StringNullableFilter<"Order"> | string | null
     paidAt?: DateTimeNullableFilter<"Order"> | Date | string | null
@@ -49772,6 +49804,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -49798,6 +49831,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -49895,6 +49929,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -49921,6 +49956,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -50522,6 +50558,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -50548,6 +50585,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -50781,6 +50819,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -50807,6 +50846,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52393,6 +52433,7 @@ export namespace Prisma {
     deliveryMethod?: string
     paymentStatus?: string
     gcashReference?: string | null
+    gcashReceiptPath?: string | null
     payerName?: string | null
     payerNumber?: string | null
     paidAt?: Date | string | null
@@ -52623,6 +52664,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52649,6 +52691,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52675,6 +52718,7 @@ export namespace Prisma {
     deliveryMethod?: StringFieldUpdateOperationsInput | string
     paymentStatus?: StringFieldUpdateOperationsInput | string
     gcashReference?: NullableStringFieldUpdateOperationsInput | string | null
+    gcashReceiptPath?: NullableStringFieldUpdateOperationsInput | string | null
     payerName?: NullableStringFieldUpdateOperationsInput | string | null
     payerNumber?: NullableStringFieldUpdateOperationsInput | string | null
     paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

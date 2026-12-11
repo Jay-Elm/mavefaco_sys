@@ -269,6 +269,7 @@ exports.Prisma.OrderScalarFieldEnum = {
   deliveryMethod: 'deliveryMethod',
   paymentStatus: 'paymentStatus',
   gcashReference: 'gcashReference',
+  gcashReceiptPath: 'gcashReceiptPath',
   payerName: 'payerName',
   payerNumber: 'payerNumber',
   paidAt: 'paidAt',

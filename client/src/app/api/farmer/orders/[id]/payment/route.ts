@@ -5,6 +5,7 @@ import { ROLES } from "@/lib/roles";
 import { NextRequest, NextResponse } from "next/server";
 import { farmerPaymentActionSchema } from "@/validators/payment";
 import { notifyCustomer, orderNoteSchema } from "@/lib/orderUpdates";
+import { deletePrivateImages } from "@/lib/privateImages";
 
 /**
  * POST /api/farmer/orders/[id]/payment — the farmer's answer about a GCash
@@ -70,8 +71,9 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
         data: {
           paymentStatus: move.to,
           ...(move.to === "confirmed" && { paidAt: new Date() }),
-          // A rejected reference is freed so the customer can enter the right one.
-          ...(move.to === "rejected" && { gcashReference: null }),
+          // A rejected reference is freed so the customer can enter the right
+          // one; its receipt screenshot goes with it.
+          ...(move.to === "rejected" && { gcashReference: null, gcashReceiptPath: null }),
           ...(refundReference && { refundReference }),
         },
       });
@@ -83,5 +85,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
     if (err instanceof StaleOrderError) return NextResponse.json({ error: "The order changed, please refresh" }, { status: 409 });
     return NextResponse.json({ error: "Failed to update the payment" }, { status: 500 });
   }
+  // Best effort: the order no longer points at it either way.
+  if (move.to === "rejected" && order.gcashReceiptPath) await deletePrivateImages([order.gcashReceiptPath]);
   return NextResponse.json({ id: orderId, paymentStatus: move.to });
 }

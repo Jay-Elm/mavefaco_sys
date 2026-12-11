@@ -115,7 +115,7 @@ export async function PATCH(
       return tx.order.findUniqueOrThrow({
         where: { id: orderId },
         // The delivery spot and the customer's GCash details are for the order's farmer only.
-        omit: { deliveryLat: true, deliveryLng: true, deliveryAddress: true, gcashReference: true, payerNumber: true },
+        omit: { deliveryLat: true, deliveryLng: true, deliveryAddress: true, gcashReference: true, gcashReceiptPath: true, payerNumber: true },
       });
     });
 

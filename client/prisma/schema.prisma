@@ -329,6 +329,11 @@ model Order {
   // The 13-digit GCash reference the customer entered, and the GCash
   // account they say they paid from.
   gcashReference  String?      @unique
+  // Optional screenshot of the customer's GCash receipt, sent with the
+  // reference (private bucket, src/lib/privateImages.ts). Only the customer
+  // and the order's farmer see it; cleared when the farmer rejects the
+  // payment, like the reference.
+  gcashReceiptPath String?
   payerName       String?
   payerNumber     String?
   // When the farmer confirmed the money arrived.

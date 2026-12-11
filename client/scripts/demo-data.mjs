@@ -130,9 +130,10 @@ async function imagesOf(db, userIds) {
   const qrs = await q(`SELECT "gcashQrUrl" AS p, "gcashQrPath" AS priv FROM "User" WHERE id = ANY($1)`);
   const chat = await q(`SELECT "imagePath" AS p FROM "Message" WHERE "imagePath" IS NOT NULL AND ("senderId" = ANY($1) OR "receiverId" = ANY($1))`);
   const ids = await q(`SELECT "frontPath", "backPath", "selfiePath" FROM "IdSubmission" WHERE "userId" = ANY($1)`);
+  const receipts = await q(`SELECT "gcashReceiptPath" AS p FROM "Order" WHERE "gcashReceiptPath" IS NOT NULL AND "customerId" = ANY($1)`);
   return {
     [PRODUCT_BUCKET]: [...products.map((r) => publicPath(r.p)), ...qrs.map((r) => publicPath(r.p))],
-    [PRIVATE_BUCKET]: [...qrs.map((r) => r.priv), ...chat.map((r) => r.p)],
+    [PRIVATE_BUCKET]: [...qrs.map((r) => r.priv), ...chat.map((r) => r.p), ...receipts.map((r) => r.p)],
     [ID_BUCKET]: ids.flatMap((r) => [r.frontPath, r.backPath, r.selfiePath]),
   };
 }

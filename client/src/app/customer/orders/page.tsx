@@ -303,8 +303,8 @@ export default function CustomerOrdersPage() {
                       order={order}
                       token={token}
                       payer={payer}
-                      onChanged={(paymentStatus, gcashReference) =>
-                        setOrders(prev => prev.map(o => (o.id === order.id ? { ...o, paymentStatus, gcashReference } : o)))
+                      onChanged={(paymentStatus, gcashReference, receiptUrl) =>
+                        setOrders(prev => prev.map(o => (o.id === order.id ? { ...o, paymentStatus, gcashReference, receiptUrl } : o)))
                       }
                     />
                   )}

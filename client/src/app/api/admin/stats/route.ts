@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
           take: 5,
           orderBy: { createdAt: "desc" },
           // Delivery spot and GCash details are for the order's farmer only.
-          omit: { deliveryLat: true, deliveryLng: true, deliveryAddress: true, gcashReference: true, payerNumber: true },
+          omit: { deliveryLat: true, deliveryLng: true, deliveryAddress: true, gcashReference: true, gcashReceiptPath: true, payerNumber: true },
           include: { customer: { select: { name: true, email: true } } },
         }),
       ]);

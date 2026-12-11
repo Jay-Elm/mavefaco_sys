@@ -31,10 +31,13 @@ export async function GET(req: NextRequest) {
     // customer paid from, else their saved GCash, and their private QR.
     const owing = orders.filter((o) => o.paymentStatus === "refund_due");
     const qrUrls = await signPrivateImages(owing.map((o) => o.customer.gcashQrPath).filter((p): p is string => !!p));
+    // The customer's GCash receipt screenshots, when they sent one.
+    const receiptUrls = await signPrivateImages(orders.map((o) => o.gcashReceiptPath).filter((p): p is string => !!p));
 
     return NextResponse.json(
-      orders.map(({ customer: { gcashName, gcashNumber, gcashQrPath, ...customer }, ...o }) => ({
+      orders.map(({ customer: { gcashName, gcashNumber, gcashQrPath, ...customer }, gcashReceiptPath, ...o }) => ({
         ...o,
+        receiptUrl: gcashReceiptPath ? (receiptUrls.get(gcashReceiptPath) ?? null) : null,
         customer,
         totalAmount: Number(o.totalAmount),
         expectedOn: o.expectedOn ? o.expectedOn.toISOString().slice(0, 10) : null,

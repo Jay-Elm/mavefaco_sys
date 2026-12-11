@@ -7,6 +7,9 @@ import { DELETE as removeQr, POST as uploadQr } from "@/app/api/users/me/gcash-q
 import { GET as me } from "@/app/api/users/me/route";
 import { GET as farmerOrders } from "@/app/api/farmer/orders/route";
 import { POST as farmerPayment } from "@/app/api/farmer/orders/[id]/payment/route";
+import { POST as submitPayment } from "@/app/api/customer/orders/[id]/payment/route";
+import { GET as customerOrders } from "@/app/api/customer/orders/route";
+import { GET as staffOrders } from "@/app/api/admin/orders/route";
 import { prisma } from "@/lib/prisma";
 import { deleteUserAccount } from "@/lib/deleteAccount";
 import { createUser, params, request, sessionToken, type SessionUser } from "@/test-utils/integration/helpers";
@@ -163,5 +166,87 @@ describe("deleting an account", () => {
     await photoTo(customer, farmer.id, { file: png() });
     expect((await deleteUserAccount(customer.id)).ok).toBe(false);
     expect(await prisma.message.count()).toBe(1);
+  });
+});
+
+describe("GCash receipt screenshots", () => {
+  const PAYMENT = { reference: "1234567891234", payerName: "Juan Dela Cruz", payerNumber: "09171234567" };
+  const payWith = (as: SessionUser, orderId: number, fields: Record<string, string | File>) =>
+    submitPayment(formRequest(`/api/customer/orders/${orderId}/payment`, as, fields), params({ id: String(orderId) }));
+
+  it("is optional, stored privately, and shown only to the customer and the order's farmer", async () => {
+    const calls = fakeStorage();
+    const { farmer, customer, order } = await placedOrder({ paymentMethod: "gcash" });
+
+    const res = await payWith(customer, order.id, { ...PAYMENT, receipt: png() });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    const [path] = uploads(calls);
+    expect(path).toMatch(new RegExp(`^receipts/${order.id}/[0-9a-f-]{36}\\.png$`));
+    expect(body.receiptUrl).toContain(path);
+    expect(await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).toMatchObject({ paymentStatus: "submitted", gcashReceiptPath: path });
+
+    const mine = (await (await customerOrders(request("/api/customer/orders", { as: customer }))).json()) as { id: number; receiptUrl: string | null }[];
+    expect(mine.find((o) => o.id === order.id)!.receiptUrl).toContain(path);
+    const farmers = (await (await farmerOrders(request("/api/farmer/orders", { as: farmer }))).json()) as { id: number; receiptUrl: string | null }[];
+    expect(farmers.find((o) => o.id === order.id)!.receiptUrl).toContain(path);
+    // Staff never get it, nor its storage path.
+    const staff = await (await staffOrders(request("/api/admin/orders", { as: await createUser({ role: "manager" }) }))).text();
+    expect(staff).not.toContain("receipts/");
+    expect(staff).not.toContain("gcashReceiptPath");
+  });
+
+  it("still takes the payment as form data without a screenshot", async () => {
+    const calls = fakeStorage();
+    const { customer, order } = await placedOrder({ paymentMethod: "gcash" });
+    expect((await payWith(customer, order.id, PAYMENT)).status).toBe(200);
+    expect(uploads(calls)).toEqual([]);
+    expect(await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).toMatchObject({ paymentStatus: "submitted", gcashReceiptPath: null });
+  });
+
+  it("refuses a file that isn't a picture, and saves nothing when the upload fails", async () => {
+    fakeStorage({ uploadOk: false });
+    const { customer, order } = await placedOrder({ paymentMethod: "gcash" });
+    const bad = await payWith(customer, order.id, { ...PAYMENT, receipt: new File(["<svg/>"], "r.png") });
+    expect(bad.status).toBe(400);
+    expect((await bad.json()).error).toMatch(/Receipt screenshot/);
+    expect((await payWith(customer, order.id, { ...PAYMENT, receipt: png() })).status).toBe(502);
+    expect(await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).toMatchObject({ paymentStatus: "unpaid", gcashReference: null });
+  });
+
+  it("is removed when the payment is refused, or the reference was already used", async () => {
+    const calls = fakeStorage();
+    const { farmer, customer, order } = await placedOrder({ paymentMethod: "gcash" });
+    await payWith(customer, order.id, { ...PAYMENT, receipt: png() });
+    const [path] = uploads(calls);
+
+    const reject = await farmerPayment(
+      request(`/api/farmer/orders/${order.id}/payment`, { method: "POST", as: farmer, body: { action: "reject" } }),
+      params({ id: String(order.id) }),
+    );
+    expect(reject.status).toBe(200);
+    expect(await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).toMatchObject({ gcashReference: null, gcashReceiptPath: null });
+    expect(calls.some((c) => c.method === "DELETE" && c.paths?.includes(path))).toBe(true);
+
+    // Same reference on another order: refused, and its new screenshot dropped.
+    const other = await placedOrder({ paymentMethod: "gcash" });
+    await payWith(other.customer, other.order.id, PAYMENT);
+    const dup = await payWith(customer, order.id, { ...PAYMENT, receipt: png() });
+    expect(dup.status).toBe(409);
+    const second = uploads(calls).at(-1)!;
+    expect(calls.some((c) => c.method === "DELETE" && c.paths?.includes(second))).toBe(true);
+  });
+
+  it("goes when the customer deletes their account", async () => {
+    const calls = fakeStorage();
+    const { customer, order } = await placedOrder({ paymentMethod: "gcash" });
+    await payWith(customer, order.id, { ...PAYMENT, receipt: png() });
+    const [path] = uploads(calls);
+    // Accounts with open orders can't be deleted; this one was delivered.
+    await prisma.order.update({ where: { id: order.id }, data: { status: "delivered", paymentStatus: "confirmed" } });
+
+    expect((await deleteUserAccount(customer.id)).ok).toBe(true);
+    expect(calls.some((c) => c.method === "DELETE" && c.paths?.includes(path))).toBe(true);
+    expect((await prisma.order.findUniqueOrThrow({ where: { id: order.id } })).gcashReceiptPath).toBeNull();
   });
 });

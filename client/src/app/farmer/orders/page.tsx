@@ -11,6 +11,7 @@ import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import ListToolbar from '@/components/ListToolbar'
 import { PAYMENT_METHOD_LABELS, fmtMobile, referenceInput, shipBlockedReason } from '@/lib/payment'
 import { CopyButton, QrViewer } from '@/components/PayHelpers'
+import { ReceiptLink, ReceiptPicker } from '@/components/GcashPayPanel'
 import ExpectedDateBox from '@/components/ExpectedDateBox'
 import { fmtExpected } from '@/lib/orderUpdates'
 import { handsOver, nextOrderStatuses, orderActionLabel, orderStatusLabel } from '@/lib/orderStatus'
@@ -36,6 +37,8 @@ interface OrderRow {
   expectedOn: string | null
   customer: { id: number; name: string; email: string }
   items: { id: number; quantity: number; price: number; product: { id: number; name: string; unit: string } }[]
+  /** The customer's GCash receipt screenshot, if they sent one. */
+  receiptUrl: string | null
   /** Only while a refund is owed: where to send it. */
   refundTo: { name: string | null; number: string | null; qrUrl: string | null } | null
 }
@@ -93,6 +96,11 @@ export default function FarmerOrdersPage() {
   const [refundRefs, setRefundRefs] = useState<Record<number, string>>({})
   const noteFor = (id: number) => notes[id]?.trim() || undefined
   const clearNote = (id: number) => setNotes((prev) => { const next = { ...prev }; delete next[id]; return next })
+  // An optional photo per order, sent to the customer in Messages right
+  // after the next update goes through (e.g. a refund receipt).
+  const [photos, setPhotos] = useState<Record<number, File>>({})
+  const setPhoto = (id: number, file: File | null) =>
+    setPhotos((prev) => { const next = { ...prev }; if (file) next[id] = file; else delete next[id]; return next })
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('all')
   const [sort, setSort] = useState<Sort>('newest')
@@ -137,6 +145,25 @@ export default function FarmerOrdersPage() {
       .finally(() => setLoading(false))
   }, [token, live])
 
+  /** After an update: clears the note and sends the photo, if any. */
+  async function afterUpdate(orderId: number) {
+    clearNote(orderId)
+    const photo = photos[orderId]
+    const customerId = orders.find((o) => o.id === orderId)?.customer.id
+    if (!photo || !customerId || !token) return
+    const form = new FormData()
+    form.set('file', photo)
+    form.set('caption', `Photo for order #${orderId}`)
+    try {
+      const res = await fetch(`/api/messages/${customerId}/image`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: form })
+      if (res.ok) { setPhoto(orderId, null); return }
+      const data = await res.json().catch(() => ({}))
+      setUpdateError({ id: orderId, msg: `The order was updated, but the photo wasn't sent: ${data.error ?? 'please try again'}` })
+    } catch {
+      setUpdateError({ id: orderId, msg: "The order was updated, but the photo wasn't sent. Please try again." })
+    }
+  }
+
   async function handleStatusChange(orderId: number, status: string) {
     if (!token) return
     const ps = orders.find((o) => o.id === orderId)?.paymentStatus
@@ -158,7 +185,7 @@ export default function FarmerOrdersPage() {
       })
       const data = await res.json()
       if (!res.ok) { setUpdateError({ id: orderId, msg: data.error ?? 'Failed to update order' }); return }
-      clearNote(orderId)
+      await afterUpdate(orderId)
       setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)))
       refreshNavBadges()
     } catch {
@@ -198,7 +225,7 @@ export default function FarmerOrdersPage() {
       })
       const data = await res.json()
       if (!res.ok) { setUpdateError({ id: order.id, msg: data.error ?? 'Failed to update the payment' }); return }
-      clearNote(order.id)
+      await afterUpdate(order.id)
       setOrders((prev) => prev.map((o) => (o.id === order.id ? { ...o, paymentStatus: data.paymentStatus, ...(action === 'confirm' && { paidAt: new Date().toISOString() }) } : o)))
     } catch {
       setUpdateError({ id: order.id, msg: 'Request failed' })
@@ -430,6 +457,9 @@ export default function FarmerOrdersPage() {
                                 {order.payerNumber && <> ({fmtMobile(order.payerNumber)})</>}
                               </p>
                             )}
+                            {order.paymentMethod === 'gcash' && order.receiptUrl && (
+                              <p className="text-xs text-paddy"><ReceiptLink url={order.receiptUrl} label="Customer's receipt screenshot" /></p>
+                            )}
                           </div>
                           <div>
                             <p className="text-xs font-semibold text-paddy-deep">{order.deliveryMethod === 'delivery' ? 'Deliver to' : 'Fulfillment'}</p>
@@ -498,7 +528,7 @@ export default function FarmerOrdersPage() {
                             token={token}
                             note={noteFor(order.id)}
                             onSaved={(expectedOn) => {
-                              clearNote(order.id)
+                              void afterUpdate(order.id)
                               setOrders((prev) => prev.map((o) => (o.id === order.id ? { ...o, expectedOn } : o)))
                             }}
                           />
@@ -525,8 +555,17 @@ export default function FarmerOrdersPage() {
                               placeholder="e.g. Ready after 3 pm at the barangay hall."
                               className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-paddy"
                             />
-                            <p className="text-xs text-gray-500">
-                              The customer gets a message whenever you update this order; this note is added to the next one.
+                            <div className="mt-2">
+                              <ReceiptPicker
+                                id={`note-photo-${order.id}`}
+                                file={photos[order.id] ?? null}
+                                onChange={(f) => setPhoto(order.id, f)}
+                                label="Photo"
+                                hint="Optional, e.g. your refund receipt. Sent to the customer in Messages with your next update."
+                              />
+                            </div>
+                            <p className="mt-2 text-xs text-gray-500">
+                              The customer gets a message whenever you update this order; this note and photo are added to the next one.
                             </p>
                           </div>
                         ) : null}

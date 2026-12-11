@@ -87,12 +87,23 @@ export async function deleteUserAccount(userId: number): Promise<DeleteAccountRe
   }
 
   // The same for private photos: those in the conversations being deleted
-  // (sent by either side) and the customer's own GCash QR.
+  // (sent by either side), the customer's own GCash QR and the GCash
+  // receipt screenshots they sent with their orders.
   const chatImages = await prisma.message.findMany({
     where: { OR: [{ senderId: userId }, { receiverId: userId }], imagePath: { not: null } },
     select: { imagePath: true },
   });
-  if (!(await deletePrivateImages([target.gcashQrPath, ...chatImages.map((m) => m.imagePath)]))) {
+  const receipts = await prisma.order.findMany({
+    where: { customerId: userId, gcashReceiptPath: { not: null } },
+    select: { gcashReceiptPath: true },
+  });
+  if (
+    !(await deletePrivateImages([
+      target.gcashQrPath,
+      ...chatImages.map((m) => m.imagePath),
+      ...receipts.map((o) => o.gcashReceiptPath),
+    ]))
+  ) {
     return {
       ok: false,
       status: 502,
@@ -120,7 +131,7 @@ export async function deleteUserAccount(userId: number): Promise<DeleteAccountRe
     // paid from, are personal; the orders themselves stay.
     prisma.order.updateMany({
       where: { customerId: userId },
-      data: { deliveryLat: null, deliveryLng: null, deliveryAddress: null, payerName: null, payerNumber: null },
+      data: { deliveryLat: null, deliveryLng: null, deliveryAddress: null, payerName: null, payerNumber: null, gcashReceiptPath: null },
     }),
     prisma.product.updateMany({ where: { farmerId: userId, archivedAt: null }, data: { archivedAt: now } }),
     prisma.user.update({

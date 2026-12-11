@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma'
 import { getActiveAuthUser } from '@/lib/getActiveAuthUser'
+import { signPrivateImages } from '@/lib/privateImages'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function GET(req: NextRequest) {
@@ -17,6 +18,7 @@ export async function GET(req: NextRequest) {
         paymentMethod: true,
         paymentStatus: true,
         gcashReference: true,
+        gcashReceiptPath: true,
         payerName: true,
         payerNumber: true,
         paidAt: true,
@@ -44,13 +46,17 @@ export async function GET(req: NextRequest) {
       },
     })
 
+    // The customer's own GCash receipt screenshots, when they sent one.
+    const receiptUrls = await signPrivateImages(orders.map((o) => o.gcashReceiptPath).filter((p): p is string => !!p))
+
     return NextResponse.json(
-      orders.map(({ items, customerNotifiedAt, customerSeenAt, ...o }) => {
+      orders.map(({ items, customerNotifiedAt, customerSeenAt, gcashReceiptPath, ...o }) => {
         // One farmer per order. Their GCash details go only with GCash orders.
         const farmer = items[0]?.product.farmer
         return {
           ...o,
           totalAmount: Number(o.totalAmount),
+          receiptUrl: gcashReceiptPath ? (receiptUrls.get(gcashReceiptPath) ?? null) : null,
           // The day the farmer expects it ready or delivered, "YYYY-MM-DD".
           expectedOn: o.expectedOn ? o.expectedOn.toISOString().slice(0, 10) : null,
           // Changed by the farmer or staff since the customer last opened My Orders.
