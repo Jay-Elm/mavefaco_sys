@@ -5,6 +5,7 @@ import { AREAS, PSA_CREDIT, type Area, type SyncArea } from "@/lib/psa";
 import { demandSeries, type ConsumptionYear } from "@/lib/demandEstimate";
 import { monthGap, monthKey, monthlyDemand, quartersToMonths, type MonthGap } from "@/lib/monthlyDemand";
 import { MIN_SEASONAL_YEARS, SEASONAL_YEARS, plantNow, type MonthPoint } from "@/lib/plantNow";
+import { demandRanking } from "@/lib/demandRanking";
 import { POPULATION_SOURCE } from "@/lib/population";
 
 /**
@@ -100,6 +101,14 @@ export async function loadMarket(now: Date = new Date()) {
       forecast: forecasts.get(r.crop.id) ?? null,
     })),
     plantNow: plantNowList,
+    // Every crop's demand forecast for the next 12 months, in Albay, for ranking.
+    demandRanking: demandRanking(
+      rows.flatMap((r) => {
+        const d = forecasts.get(r.crop.id)?.demandMonthly;
+        return d ? [{ cropTypeId: r.crop.id, name: r.crop.name, area: d.area, points: d.points }] : [];
+      }),
+      today,
+    ),
     forecastSource: { prices: PSA_CREDIT, population: POPULATION_SOURCE },
     psa: psa.summary,
     alerts: marketAlerts(rows),

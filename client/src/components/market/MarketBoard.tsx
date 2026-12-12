@@ -13,6 +13,7 @@ import SignalBadge from './SignalBadge'
 import PriceTrend from './PriceTrend'
 import PlantNowList from './PlantNowList'
 import ForecastPanel, { hasForecast } from './ForecastPanel'
+import DemandPrediction from './DemandPrediction'
 import { fmtDate, fmtMonth, lastMonths, otherUnits, type MarketData, type MarketRow } from './marketTypes'
 
 /**
@@ -177,6 +178,16 @@ export default function MarketBoard({ forStaff }: { forStaff: boolean }) {
       <section aria-labelledby="plant-h">
         <h2 id="plant-h" className="text-lg font-semibold text-soil mb-1">{forStaff ? 'What to recommend planting now' : 'What to plant now'}</h2>
         <PlantNowList data={data} forStaff={forStaff} onShowForecast={showForecast} />
+      </section>
+
+      {/* Every crop ranked by its demand forecast */}
+      <section id="demand-prediction" aria-labelledby="ranking-h" className="scroll-mt-4">
+        <h2 id="ranking-h" className="text-lg font-semibold text-soil mb-1">Demand Prediction</h2>
+        <p className="text-xs text-gray-500 mb-2 max-w-3xl">
+          Every crop ranked by its predicted demand in Albay. Tap a month to rank that month alone, or a crop to see its forecast below.
+          Crops forecast from Bicol or national figures are put on Albay&apos;s population so all can be compared. Estimated, not measured.
+        </p>
+        <DemandPrediction ranking={data.demandRanking} onShowForecast={showForecast} />
       </section>
 
       {/* Demand forecast */}

@@ -105,5 +105,24 @@ describe("loadMarket forecasts and what to plant now", () => {
     const market = await loadMarket(NOW);
     expect(market.plantNow).toEqual([]);
     expect(market.rows[0].forecast).toBeNull();
+    expect(market.demandRanking).toEqual({ months: [], crops: [] });
+  });
+
+  it("ranks every crop's demand forecast for the next 12 months on Albay's population", async () => {
+    const corn = await createCropType({ name: "Corn ranked" });
+    const potato = await createCropType({ name: "Potato ranked" });
+    await storeForecast(corn.id, "demand", "albay", pricePoints("2027-02", 200)); // 50 t a month, 200 t in February
+    await storeForecast(potato.id, "demand", "philippines", pricePoints("2027-01", 9000)); // national: 9,000 t in January, about 110 t in Albay
+
+    const { demandRanking } = await loadMarket(NOW);
+
+    expect(demandRanking.months[0]).toBe("2026-12");
+    expect(demandRanking.months).toHaveLength(12);
+    expect(demandRanking.crops.map((c) => c.name)).toEqual(["Corn ranked", "Potato ranked"]);
+    expect(demandRanking.crops[0]).toMatchObject({ cropTypeId: corn.id, total: 750 });
+    expect(demandRanking.crops[0].values[2]).toBe(200);
+    const albayShare = populationIn("albay", 2027) / populationIn("philippines", 2027);
+    expect(demandRanking.crops[1].values[1]).toBeCloseTo(9000 * albayShare, 0);
+    expect(demandRanking.crops[1].values[0]).toBeCloseTo(50 * populationIn("albay", 2026) / populationIn("philippines", 2026), 0);
   });
 });

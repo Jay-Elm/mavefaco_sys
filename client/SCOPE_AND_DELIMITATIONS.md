@@ -149,7 +149,7 @@ The system has four roles, from most to least privileged: Administrator, Manager
 | View farmer performance | Implemented | Products, transactions (delivered orders), revenue, recorded expenses and profit per farmer |
 | View crop supply forecast | Implemented | Upcoming Supply: expected harvest per crop for each of the next 8 weeks, from farmers' plantings and yield estimates |
 | View total cooperative sales | Implemented | Reports page |
-| View seasonal demand trends | Implemented | Sales by month, by day and by category; each crop's estimated demand per month for the last 5 years and a 12-month forecast (Holt-Winters seasonal smoothing, from PSA consumption and population figures) on the Market page |
+| View seasonal demand trends | Implemented | Sales by month, by day and by category; each crop's estimated demand per month for the last 5 years and a 12-month forecast (Holt-Winters seasonal smoothing, from PSA consumption and population figures) on the Market page, and Demand Prediction: every crop ranked by its forecast demand in Albay for the next 12 months together or for one month (top 5 on the farmer overview) |
 | **Decision making** | | |
 | Recommend crops to farmers | Implemented | Suggested by the system from sales and planned harvests; staff send them to farmers as an advisory announcement |
 | Set pricing guidance | Partial | Farmers see the latest Albay and Bicol farmgate prices beside the price box when listing a crop; managers don't set prices |

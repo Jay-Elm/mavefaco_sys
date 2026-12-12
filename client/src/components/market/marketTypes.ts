@@ -1,6 +1,7 @@
 import type { Signal } from '@/lib/market'
 import type { CropForecastView } from '@/lib/marketQuery'
 import type { PlantNowPick } from '@/lib/plantNow'
+import type { DemandRanking } from '@/lib/demandRanking'
 
 /** GET /api/market, as the pages receive it. */
 export interface MarketRow {
@@ -42,6 +43,8 @@ export interface MarketData {
   psa: { source: string; latestMonth: string | null; updatedAt: string | null }
   /** Crops worth planting today, best first. */
   plantNow: PlantNowPick[]
+  /** Every crop's forecast demand in Albay for the next 12 months (Demand Prediction). */
+  demandRanking: DemandRanking
   forecastSource: { prices: string; population: string }
 }
 
