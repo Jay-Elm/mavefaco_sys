@@ -94,7 +94,8 @@ export default function FarmerLayout({ children }: { children: React.ReactNode }
       </aside>
 
       {/* Main content */}
-      <div className="flex-1 overflow-y-auto min-w-0">
+      {/* relative: screen-reader-only text (absolute) stays inside this scroll area instead of stretching the page */}
+      <div className="relative flex-1 overflow-y-auto min-w-0">
         {/* Mobile top bar */}
         <div className="lg:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-200 sticky top-0 z-10">
           <button

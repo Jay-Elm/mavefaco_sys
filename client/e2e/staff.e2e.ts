@@ -138,5 +138,7 @@ test.describe.serial("Staff: crops, products and the Market", () => {
     await expect(page.getByText(/off by 13% on average \(same month last year: 20%\)/)).toBeVisible();
     await page.getByText("Month by month").click();
     await expect(page.getByRole("cell", { name: "₱50.00–₱70.00" }).first()).toBeVisible();
+    // Only the content area scrolls: hidden screen-reader text must not make the whole page taller than the window.
+    expect(await page.evaluate(() => document.scrollingElement!.scrollHeight - innerHeight)).toBeLessThanOrEqual(1);
   });
 });
