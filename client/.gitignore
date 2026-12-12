@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Database copies written by scripts/demo-data.mjs reset (hold account data).
 backups/
+
+# Project notes, the manuscript outline and AI-assistant files: kept locally, not published.
+/*.md

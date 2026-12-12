@@ -2,6 +2,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { POST } from "./route";
 
+// Unit tests have no database. The rate limiter's database call fails at once
+// here, so it counts in memory as it does on CI, instead of waiting on a local
+// server for each of the 31 requests below.
+vi.mock("@/lib/prisma", () => {
+  const offline = () => Promise.reject(new Error("no database in unit tests"));
+  return { prisma: { $queryRaw: offline, $executeRaw: offline } };
+});
+
 let ipSeq = 0;
 const report = (body: string, ip = `10.9.0.${++ipSeq}`) =>
   POST(new NextRequest("http://localhost:3000/api/csp-report", {
@@ -46,6 +54,7 @@ describe("POST /api/csp-report", () => {
 
   it("rate-limits each IP", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {}); // "database unavailable, counting in memory"
     const statuses = [];
     for (let i = 0; i < 31; i++) statuses.push((await report("[]", "10.9.9.9")).status);
 
