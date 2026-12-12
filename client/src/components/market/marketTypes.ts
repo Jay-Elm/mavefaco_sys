@@ -5,7 +5,7 @@ import type { DemandRanking } from '@/lib/demandRanking'
 
 /** GET /api/market, as the pages receive it. */
 export interface MarketRow {
-  crop: { id: number; name: string; daysToHarvestMin: number | null; daysToHarvestMax: number | null; source?: string | null; category?: string; aliases?: string[]; plantingMonths?: number[] }
+  crop: { id: number; name: string; daysToHarvestMin: number | null; daysToHarvestMax: number | null; source?: string | null; category?: string; aliases?: string[]; plantingMonths?: number[]; psaConsumption?: string | null }
   demand: { kg: number; other: Record<string, number>; orders: number }
   supply: { kg: number; farms: number }
   signal: Signal

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import ForecastChart from './ForecastChart'
 import type { MarketData, MarketRow } from './marketTypes'
+import { MILLED_RICE_PER_PALAY, PALAY_EQUIVALENT_SERIES } from '@/lib/palayEquivalent'
 
 /**
  * The Market page's "Demand forecast" (Plan A for SOP 4): for the chosen
@@ -214,6 +215,8 @@ function DemandView({ row, h, today, population }: { row: MarketRow; h: History;
       <p className="text-xs text-gray-600">
         <strong className="font-semibold text-gray-700">How it is estimated:</strong> no agency publishes crop demand by month, so it is estimated. A year&apos;s demand is PSA&apos;s food consumption per person (Supply Utilization Accounts, national, published yearly up to {lastPublished(row) ?? 'its latest year'}; later years follow the last 5 years&apos; trend) times the {area} population ({population})
         {yearNow && `, for ${yearNow.year} about ${yearNow.perCapitaKg} kg × ${yearNow.population.toLocaleString('en-PH')} people = ${yearNow.tonnes.toLocaleString('en-PH')} t`}.
+        {row.crop.psaConsumption && PALAY_EQUIVALENT_SERIES.has(row.crop.psaConsumption) &&
+          ` PSA counts the rice eaten as milled rice; it is shown here as palay (milled rice ÷ ${MILLED_RICE_PER_PALAY}, the share PSA's own rice and palay figures give), so it compares with palay harvests.`}
         {' '}It is spread over the months the way the country harvests the crop (PSA quarterly production, Philippines), since vegetables are eaten soon after harvest. Production is PSA&apos;s quarterly volume for {area}, spread over its months the same way; after the latest PSA quarter it is forecast too
         {f.production && ` (tested on the last 4 quarters: off by ${Math.round(f.production.mape)}% on average)`}.
       </p>

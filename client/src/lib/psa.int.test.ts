@@ -102,6 +102,25 @@ describe("syncPsaMarket", () => {
     expect(await prisma.marketConsumption.count()).toBe(2);
   });
 
+  it("saves PSA's rice consumption for palay as palay equivalent", async () => {
+    const palay = await createCropType({ name: "Palay" });
+    await prisma.cropType.update({ where: { id: palay.id }, data: { psaConsumptionTable: "2B/AA/SU/0012B5ESUA0.px", psaConsumption: "Rice" } });
+    const vars = [
+      { code: "Commodity", text: "Commodity", values: ["1", "2"], valueTexts: ["Rice", "Corn"] },
+      { code: "Year", text: "Year", values: ["32"], valueTexts: ["2022"] },
+      { code: "Item", text: "Item", values: ["9", "10"], valueTexts: ["UT Total Net Food Disposable", "UT Per Capita (kg/yr)"] },
+    ];
+    const impl = vi.fn(async (_url: string | URL | Request, init?: RequestInit) =>
+      !init?.method || init.method === "GET"
+        ? Response.json({ variables: vars })
+        : Response.json({ data: [{ key: ["1", "32", "9"], values: ["15200"] }, { key: ["1", "32", "10"], values: ["136"] }] }),
+    ) as unknown as typeof fetch;
+
+    expect(await syncPsaMarket(impl)).toMatchObject({ consumption: 1, errors: [] });
+    const saved = await prisma.marketConsumption.findMany({ where: { cropTypeId: palay.id } });
+    expect(saved.map((c) => [c.year, c.perCapitaKg, c.netFoodTonnes])).toEqual([[2022, 207.95, 23241.59]]);
+  });
+
   it("keeps what arrived when one PSA table fails", async () => {
     await psaCrop("Tomato");
     await psaCrop("Eggplant");

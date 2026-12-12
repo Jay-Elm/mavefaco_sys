@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import catalogue from "@/lib/cropCatalogue.json";
+import { asCropWeight } from "@/lib/palayEquivalent";
 
 /**
  * Outside market data from the Philippine Statistics Authority's OpenSTAT
@@ -382,7 +383,7 @@ export async function syncPsaMarket(fetchImpl: Fetch = fetch) {
       const rows = cells.flatMap((cell) =>
         cell.perCapitaKg === null
           ? []
-          : (names.get(cell.commodity) ?? []).map((cropTypeId) => ({ cropTypeId, year: cell.year, perCapitaKg: cell.perCapitaKg!, netFoodTonnes: cell.netFoodTonnes })),
+          : (names.get(cell.commodity) ?? []).map((cropTypeId) => ({ cropTypeId, year: cell.year, perCapitaKg: asCropWeight(cell.commodity, cell.perCapitaKg)!, netFoodTonnes: asCropWeight(cell.commodity, cell.netFoodTonnes) })),
       );
       await saveConsumption(rows);
       consumption += rows.length;
