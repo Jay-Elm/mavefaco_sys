@@ -5,10 +5,9 @@
  *
  * 2020: 2020 Census of Population and Housing (as of May 1, 2020).
  * 2024: 2024 Census of Population (as of July 1, 2024; Proclamation No. 973,
- * July 11, 2025). The Philippines figure is the proclaimed total; Albay's is
- * as PSA Bicol reported it, and Bicol's is the 2020 count less the 17,739
- * decrease PSA reported. TO VERIFY against PSA's own 2024 provincial table
- * before the manuscript cites them.
+ * July 11, 2025). The Philippines figure is the proclaimed total; Albay's and
+ * Bicol's are as PSA's Bicol regional office reported them. All six figures
+ * were checked against PSA's releases on December 12, 2026.
  */
 import type { SyncArea } from "@/lib/psa";
 
