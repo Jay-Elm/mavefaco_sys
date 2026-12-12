@@ -109,7 +109,8 @@ const sections: LegalSection[] = [
         <p>The marketplace&apos;s market and crop information is a guide for planning, not advice you can rely on as certain.</p>
         <ul>
           <li><strong>Expected harvests and restock dates</strong> are estimates from farmers&apos; own records and typical growing times taken from Department of Agriculture guides.</li>
-          <li><strong>Market signals</strong> (demand against planned supply, alerts, crops worth planting) are calculated from the marketplace&apos;s own sales of the last eight weeks and the plantings members recorded. They cover only this marketplace.</li>
+          <li><strong>Market signals</strong> (demand against planned supply and the alerts) are calculated from the marketplace&apos;s own sales of the last eight weeks and the plantings members recorded. They cover only this marketplace.</li>
+          <li><strong>Demand forecasts, Demand Prediction and &ldquo;What to plant now&rdquo;</strong> also use public figures: each crop&apos;s monthly demand is estimated from the Philippine Statistics Authority&apos;s food consumption per person and census population, then forecast from past years. No one measures the area&apos;s actual demand, so these are estimates with a stated error, not promises of demand or price.</li>
           <li><strong>Farmgate prices and production volumes</strong> come from the Philippine Statistics Authority&apos;s OpenSTAT, which runs about two months behind. They are a reference; each farmer sets their own price.</li>
           <li><strong>The AI crop report</strong> for staff is written by Google Gemini from farmers&apos; crop-log notes. It is not expert agronomic advice and does not recommend pesticides or doses; staff review it before posting anything.</li>
           <li><strong>Weather</strong> on the farmer dashboard comes from Open-Meteo for Tabaco City.</li>
