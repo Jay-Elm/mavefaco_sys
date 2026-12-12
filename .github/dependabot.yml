@@ -4,7 +4,10 @@ updates:
     directory: "/client"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 10
+    # Paused (0) from December 12, 2026 until the manuscript is hardbound, so no
+    # routine update lands during the panel's review. Set back to 10 afterwards.
+    # Security updates are a separate repository setting and are not affected.
+    open-pull-requests-limit: 0
     ignore:
       # v13 is a ground-up rewrite (functional/plugin-based API) that the
       # TOTP code in src/lib/totp.ts is not written against — pinned to
