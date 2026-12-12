@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { AlertTriangle, BarChart3, Sprout, TrendingUp } from 'lucide-react'
 import { useLiveVersion } from '@/contexts/LiveUpdatesContext'
 import type { MarketAlertRow, MarketData } from './marketTypes'
+import DemandBar from './DemandBar'
+import { barScale } from '@/lib/demandRanking'
 
 /** Crops shown from Demand Prediction. */
 const TOP_DEMAND = 5
@@ -72,7 +74,7 @@ export default function MarketAlertsCard({ token }: { token: string | null }) {
                 <span className="w-4 shrink-0 text-right text-xs tabular-nums text-gray-500">{i + 1}</span>
                 <span className="w-24 shrink-0 truncate font-semibold">{c.name}</span>
                 <span className="flex-1 min-w-0" aria-hidden>
-                  <span className={`block h-2.5 rounded-r ${i < 3 ? 'bg-paddy' : 'bg-paddy/40'}`} style={{ width: `${Math.max(1, (c.total / top[0].total) * 100)}%` }} />
+                  <DemandBar value={c.total} scale={barScale(top.map((t) => t.total))} dark={i < 3} thin />
                 </span>
                 <span className="w-20 shrink-0 text-right tabular-nums">{Math.round(c.total).toLocaleString('en-PH')} t</span>
               </li>

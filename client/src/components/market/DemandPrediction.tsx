@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import type { DemandRanking } from '@/lib/demandRanking'
+import { barScale, type DemandRanking } from '@/lib/demandRanking'
+import DemandBar from './DemandBar'
 
 /** Crops shown before "Show all". */
 const SHOWN = 15
@@ -32,7 +33,8 @@ export default function DemandPrediction({ ranking, onShowForecast }: { ranking:
     : crops.flatMap((c) => (c.values[month] !== null ? [{ c, value: c.values[month]! }] : [])).sort((a, b) => b.value - a.value || a.c.name.localeCompare(b.c.name))
   ).filter((x) => x.value > 0)
   const shown = showAll ? list : list.slice(0, SHOWN)
-  const max = list[0]?.value ?? 1
+  const scale = barScale(list.map((x) => x.value))
+  const cut = list.filter((x) => x.value > scale).map((x) => x.c.name)
   const period = month === null ? `${monthLong(months[0])} to ${monthLong(months[months.length - 1])}` : monthLong(months[month])
 
   const chip = (active: boolean) =>
@@ -53,6 +55,7 @@ export default function DemandPrediction({ ranking, onShowForecast }: { ranking:
       <p className="text-xs text-gray-500 mb-3">
         {month === null ? 'Total predicted demand' : 'Predicted demand'}, {period}
         {month !== null && '. Arrows: places moved from the 12-month rank'}
+        {cut.length > 0 && `. ${cut.join(' and ')}'s bar is cut (//) so the others stay readable`}
       </p>
 
       <ol className="space-y-1" aria-label={`Crops ranked by predicted demand, ${period}`}>
@@ -70,10 +73,7 @@ export default function DemandPrediction({ ranking, onShowForecast }: { ranking:
                 <span className="w-6 shrink-0 text-right text-xs tabular-nums text-gray-400">{rank}</span>
                 <span className="w-24 sm:w-28 shrink-0 truncate text-soil">{c.name}</span>
                 <span className="flex-1 min-w-0" aria-hidden>
-                  <span
-                    className={`block h-3.5 rounded-r ${rank <= LEADERS ? 'bg-paddy' : 'bg-paddy/40'}`}
-                    style={{ width: `${Math.max(0.5, (value / max) * 100)}%` }}
-                  />
+                  <DemandBar value={value} scale={scale} dark={rank <= LEADERS} />
                 </span>
                 <span className="w-20 shrink-0 text-right tabular-nums text-gray-800">{tonnes(value)}</span>
                 {month === null ? (

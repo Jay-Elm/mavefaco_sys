@@ -71,3 +71,17 @@ export function demandRanking(forecasts: DemandRankingInput[], today: string): D
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
   return { months, crops };
 }
+
+/** A bar over this many times the next one is cut, so the rest stay readable. */
+export const CUT_RATIO = 3;
+
+/**
+ * The value a full-width bar stands for: the largest, or, when the largest is
+ * over CUT_RATIO times the next (rice against everything else), 1.25 times
+ * the next, and the bars above it are drawn cut.
+ */
+export function barScale(values: number[]): number {
+  const [first, second] = values.filter((v) => v > 0).sort((a, b) => b - a);
+  if (!first) return 1;
+  return second && first > CUT_RATIO * second ? second * 1.25 : first;
+}

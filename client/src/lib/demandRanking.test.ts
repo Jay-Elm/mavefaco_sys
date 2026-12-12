@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { demandRanking, nextMonths, toAlbay } from "./demandRanking";
+import { barScale, demandRanking, nextMonths, toAlbay } from "./demandRanking";
 import { populationIn } from "./population";
 
 const pt = (year: number, period: number, value: number) => ({ year, period, value, lower: value, upper: value });
@@ -65,5 +65,18 @@ describe("demandRanking", () => {
       "2026-12-01",
     );
     expect(r.crops[1]).toEqual({ cropTypeId: 2, name: "Gabi", values: [null, 2], total: 2 });
+  });
+});
+
+describe("barScale", () => {
+  it("is the largest value when no bar towers over the next", () => {
+    expect(barScale([300, 120, 50])).toBe(300);
+  });
+  it("cuts a bar over three times the next: the scale is 1.25 times the next", () => {
+    expect(barScale([313205, 31764, 13842])).toBeCloseTo(39705);
+  });
+  it("copes with one or no values", () => {
+    expect(barScale([5])).toBe(5);
+    expect(barScale([])).toBe(1);
   });
 });
