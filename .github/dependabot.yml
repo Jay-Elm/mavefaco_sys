@@ -48,3 +48,5 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Paused with the npm updates above until the manuscript is hardbound; remove this line afterwards.
+    open-pull-requests-limit: 0
